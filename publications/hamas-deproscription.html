@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamas Deproscription</title>
+<meta name="description" content="Placeholder. Planetary Council is preparing its position on the UK deproscription of Hamas, written in public.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://planetarycouncil.org/publications/hamas-deproscription.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0B5CC4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same look as People Are People: one reading column on white and sky blue, scripture in warm yellow panels. */
+:root{
+  color-scheme:light;
+  --bg:#eef6ff; --sky:#f7fbff; --surface:#FFFFFF; --fg:#0a1b33; --muted:#45607e; --rule:#cfe2fa;
+  --blue:#0a7cff; --cyan:#38c6f4; --soft:#e8f3ff; --scripture:#FFF6DA; --scripture-line:#F2C230;
+  --display:"Space Grotesk", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg); background-image:linear-gradient(rgba(10,124,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(10,124,255,.06) 1px, transparent 1px); background-size:64px 64px; color:var(--fg); font-family:var(--body); font-size:19px; line-height:1.6; margin:0}
+.band{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.sky{background:rgba(255,255,255,.55)}
+.wrap{max-width:820px; margin:0 auto}
+a{color:var(--blue); text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--cyan); outline-offset:2px; border-radius:2px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; line-height:1.05; margin:0; color:var(--fg)}
+.top{display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:16px; font-family:var(--mono); font-size:.8rem}
+.top a{text-decoration:none}
+header{padding-block:40px 44px}
+h1{font-size:clamp(2.6rem, 9vw, 5.4rem); font-weight:700; letter-spacing:-0.02em}
+h1 em{font-style:normal; color:var(--blue)}
+.line{height:3px; width:120px; background:var(--cyan); border-radius:2px; margin:22px 0}
+.lede{font-size:1.25rem; max-width:60ch; margin:0}
+.lede + .lede{margin-top:16px}
+section{padding-block:52px; border-top:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); margin:0 0 10px}
+h2{font-size:clamp(1.9rem, 5vw, 2.7rem); font-weight:700; margin-bottom:14px}
+p{max-width:62ch}
+.intro{margin:0 0 24px}
+blockquote{margin:0 0 6px; font-family:"Spectral", Georgia, serif; font-style:italic; font-size:1.3rem; line-height:1.45; background:var(--scripture); border-left:3px solid var(--scripture-line); border-radius:4px; padding:14px 18px; max-width:62ch}
+.ref{font-family:var(--display); font-weight:700; font-size:.85rem; color:var(--blue); margin:18px 0 6px}
+.fn{font-size:.85rem; line-height:1.5; color:var(--muted); margin:10px 0 0; padding-left:12px; border-left:2px solid var(--rule); overflow-wrap:anywhere}
+.archive{margin:28px 0 0; max-width:100%; background:var(--surface); border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+.archive a.image-link{display:block; background:#e8e0ca}
+.archive img{display:block; width:100%; height:auto}
+.archive figcaption{font-size:.9rem; line-height:1.55; color:var(--muted); padding:16px 20px}
+.archive figcaption strong{color:var(--fg)}
+.archive .credit{display:block; font-size:.8rem; margin-top:8px}
+.lead-photo{margin-top:32px}
+.meme{max-width:680px; margin-inline:auto}
+.share-links{display:flex; flex-wrap:wrap; gap:8px 20px; margin:12px 0 0; font-family:var(--display); font-size:.9rem}
+.source-document{margin-top:20px; border-top:1px solid var(--rule); padding-top:14px}
+.source-document summary{cursor:pointer; color:var(--blue); font-family:var(--display); font-weight:600; font-size:1rem}
+.source-document summary:focus-visible{outline:2px solid var(--cyan); outline-offset:4px}
+.source-document .archive{margin:16px auto 0; max-width:500px}
+.event .archive figcaption{padding:12px 14px}
+.scope{background:var(--soft); border-left:3px solid var(--cyan); padding:14px 18px; margin:24px 0 0; font-size:.95rem}
+.fn::before{content:"Source: "; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase}
+.list{list-style:none; padding:0; margin:0; max-width:62ch; border-top:1px solid var(--rule)}
+.list li{display:grid; grid-template-columns:7.5rem 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--rule)}
+.list .when{font-family:var(--display); font-weight:700; color:var(--blue)}
+.list p{margin:0}
+.disclaimer{display:inline-block; font-family:var(--mono); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; background:var(--soft); border:1px dashed var(--blue); color:var(--blue); border-radius:999px; padding:6px 14px; margin:0 0 22px}
+.timeline{display:grid; gap:16px; max-width:62ch}
+.event{background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--cyan); border-radius:8px; padding:20px 22px}
+.event h3{font-size:1.4rem}
+.event .when{font-family:var(--mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:4px 0 10px}
+.event p{margin:0}
+.event p + p{margin-top:10px}
+.closing{font-family:var(--display); font-weight:700; font-size:clamp(1.6rem, 4.5vw, 2.3rem); line-height:1.2; max-width:26ch; margin:0 0 20px; color:var(--blue)}
+.btn{display:inline-block; font-family:var(--display); font-weight:700; font-size:1rem; background:var(--blue); color:#FFFFFF; border-radius:999px; padding:12px 22px; text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+footer{padding-block:28px 56px; font-size:.95rem; color:var(--muted); border-top:3px solid var(--cyan); text-align:center}
+footer p{margin:0 auto 8px}
+.footer-links{font-family:var(--display); font-weight:700; font-size:1.05rem}
+@media (max-width:640px){
+  body{font-size:17px}
+  header{padding-block:24px 32px}
+  .lede{font-size:1.1rem}
+  blockquote{font-size:1.2rem; padding:12px 14px}
+  .list li{grid-template-columns:1fr; gap:2px}
+  .event{padding:16px}
+}
+</style>
+<style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
+</head>
+<body>
+<div class="pc-pillars-strip"><div><span class="pc-pillars">Peace · Justice · Climate</span></div></div>
+
+<div class="band sky"><div class="wrap">
+<nav class="top" aria-label="Site"><a href="/">← Planetary Council</a><a href="palestine-we-were-there-first.html">Palestine: we were there first →</a></nav>
+<header>
+  <p class="eyebrow">Draft · Placeholder · <time datetime="2026-11-28">28 November 2026</time></p>
+  <h1>Hamas <em>deproscription</em></h1>
+  <div class="line"></div>
+  <p class="lede">We are likely to take part in the process to deproscribe Hamas in the UK. The wording of our position is being written now, and this page will change as it improves.</p>
+  <p class="scope">We are building in public. We welcome criticism, especially constructive criticism. Obstacle-driven development: every objection we hear shapes the next draft.</p>
+</header>
+</div></div>
+
+<div class="band"><div class="wrap">
+<section>
+  <p class="eyebrow">What deproscription is</p>
+  <h2>A legal process, not a slogan</h2>
+  <p>Proscription is set out in the Terrorism Act 2000. Section 4 lets an organisation, or anyone affected by a proscription, apply to the Home Secretary to remove it from the list. If the Home Secretary refuses, Section 5 allows an appeal to the Proscribed Organisations Appeal Commission.</p>
+  <p class="fn">Source: <a href="https://www.legislation.gov.uk/ukpga/2000/11/part/II">Terrorism Act 2000, Part II (legislation.gov.uk)</a>.</p>
+</section>
+<section>
+  <p class="eyebrow">Our position</p>
+  <h2>Coming soon</h2>
+  <p>The full wording will be published here. Until then, nothing on this page should be read as support for any armed group or for violence against anyone. Our position is the same as everywhere else on this site: people are people, and peace needs everyone at the table.</p>
+  <p><a href="people-are-people.html">Read People Are People →</a></p>
+</section>
+<footer>
+  <p class="footer-links"><a href="https://planetarycouncil.org">planetarycouncil.org</a> · <a href="https://independenttribunal.org">independenttribunal.org</a> · <a href="https://basex.com">basex.com</a></p>
+  <p>Part of the planetary regeneration in the age of exponential AI.</p>
+</footer>
+</div></div>
+</body>
+</html>

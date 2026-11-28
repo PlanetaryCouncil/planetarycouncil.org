@@ -33,15 +33,15 @@ a:hover{color:var(--pc-accent2);}
 @keyframes pc-pulse{0%,100%{opacity:.45;}50%{opacity:1;}}
 </style>
 <style>[hidden]{display:none!important;}
-.interaction-1:hover{transform:translateY(-1px) !important;}
-.interaction-2:hover{transform:translateY(-2px) !important;box-shadow:0 16px 34px -14px var(--pc-accent) !important;}
+.interaction-1:hover{opacity:.85;}
+.interaction-2:hover{box-shadow:0 10px 26px -14px var(--pc-accent) !important;filter:brightness(1.06);}
 .interaction-3:hover{border-color:var(--pc-accent) !important;}
 .interaction-4:hover{background:color-mix(in srgb, var(--pc-accent) 22%, transparent) !important;}
-.interaction-5:hover{border-color:var(--pc-accent) !important;transform:translateY(-2px) !important;}
+.interaction-5:hover{border-color:var(--pc-accent) !important;}
 .interaction-6:hover{color:var(--pc-accent) !important;}
 .interaction-7:hover{background:var(--pc-panel) !important;}
 .interaction-8:focus{border-color:var(--pc-accent) !important;}
-.interaction-9:hover{transform:translateY(-2px) !important;}</style><style>
+.interaction-9:hover{opacity:.85;}</style><style>
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px;margin:0 0 28px;}
 .footer-links a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:8px;color:var(--pc-dim);transition:color .18s;}
 .footer-links a:hover{color:var(--pc-accent);}
@@ -49,8 +49,38 @@ a:hover{color:var(--pc-accent2);}
 .footer-links svg{display:block;width:32px;height:32px;}
 @media (max-width:760px){.pc-split{grid-template-columns:1fr !important;}#food-reserve .pc-split{padding:22px !important;}}
 </style><style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
+<style id="pc-v2-css">
+.pc-ext{display:inline-block;width:.8em;height:.8em;margin-left:.3em;vertical-align:-0.02em;flex:none;}
+.pc-say{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:36px 0 0;}
+.pc-vote{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:999px;background:#15803d;color:#fff !important;font-weight:600;font-size:16px;box-shadow:0 8px 22px -12px rgba(21,128,61,.9);transition:background .15s;}
+.pc-vote:hover{background:#166534;}
+.pc-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;}
+.pc-key a{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border-radius:16px;border:1.5px solid var(--pc-accent);background:var(--pc-panel);color:var(--pc-ink);transition:border-color .15s,background .15s;}
+.pc-key a:hover{background:#fff;}
+.pc-cyber{background:#040a16;border:1px solid rgba(0,229,255,.35);border-radius:20px;padding:20px;color:#d9e7ff;box-shadow:0 0 0 1px rgba(255,0,200,.08),0 24px 60px -30px rgba(0,229,255,.55);}
+.pc-cyber h2{color:#fff;}
+.pc-fade{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#000;}
+.pc-fade img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s ease;}
+.pc-fade img.on{opacity:1;}
+.pc-rotor{display:inline-grid;vertical-align:bottom;}
+.pc-rotor span{grid-area:1/1;opacity:0;transition:opacity .6s ease;color:#00e5ff;text-shadow:0 0 6px rgba(0,229,255,.8),0 0 22px rgba(0,229,255,.5),0 0 44px rgba(255,0,200,.35);}
+.pc-rotor span.on{opacity:1;}
+.pc-neon-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid #00e5ff;color:#00e5ff !important;font-size:14.5px;font-weight:600;box-shadow:0 0 14px -4px rgba(0,229,255,.7);transition:background .15s;}
+.pc-neon-btn:hover{background:rgba(0,229,255,.12);}
+.pc-slides{position:relative;margin-top:16px;}
+.pc-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;}
+.pc-track::-webkit-scrollbar{display:none;}
+.pc-track a{flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start;}
+.pc-track img{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:12px;border:1px solid rgba(0,229,255,.25);}
+.pc-slide-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;color:#9fb6d9;}
+.pc-slide-nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:transparent;color:#00e5ff;font-size:18px;cursor:pointer;}
+.pc-slide-nav button:hover{background:rgba(0,229,255,.12);}
+@media (max-width:760px){.pc-track a{flex-basis:calc((100% - 12px)/2);}}
+@media (prefers-reduced-motion:reduce){.pc-fade img,.pc-rotor span{transition:none;}}
+</style>
 </head>
 <body style="background:#eef6ff;">
+<script src="loader/latest.js" data-content="#site-root"></script>
 <div id="site-root" style="--pc-bg:#eef6ff;--pc-bg2:#ffffff;--pc-ink:#0a1b33;--pc-dim:#45607e;--pc-panel:rgba(255,255,255,0.75);--pc-line:rgba(10,124,255,0.22);--pc-accent:#0a7cff;--pc-accent2:#38c6f4;--pc-head:'Space Grotesk', sans-serif;--pc-grid-op:0.6;--pc-glow-op:1;--pc-rings-op:1;--pc-play:running;position:relative;min-height:100vh;background:var(--pc-bg);color:var(--pc-ink);font-family:'IBM Plex Sans', system-ui, sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;">
 <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
 <div style="position:absolute;inset:0;background:radial-gradient(125% 95% at 82% -5%, var(--pc-bg2), var(--pc-bg) 58%);"></div>
@@ -70,17 +100,35 @@ a:hover{color:var(--pc-accent2);}
 <span class="pc-pillars" style="margin-left:auto;">Peace · Justice · Climate</span>
 </div>
 </div>
+<!-- KEY PROJECTS + BUILDING IN PUBLIC -->
+<section id="key" style="padding:28px 28px 0;">
+<div style="max-width:1060px;margin:0 auto;">
+<p style="margin:0 0 14px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--pc-dim);line-height:1.7;">We are building in public · We welcome criticism, especially constructive criticism · Obstacle-driven development</p>
+<div class="pc-key">
+<a href="https://basex.com" rel="noopener" target="_blank">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">Key project · True cost</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:24px;line-height:1.2;">BaseX.com<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
+<span style="font-size:15px;line-height:1.5;color:var(--pc-dim);">The full cost of a product, externalities included.</span>
+</a>
+<a href="https://independenttribunal.org/" rel="noopener" target="_blank">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">Key project · Accountability</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:24px;line-height:1.2;">Independent <span style="white-space:nowrap;">Tribunal<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
+<span style="font-size:15px;line-height:1.5;color:var(--pc-dim);">Independent accountability for crimes against humanity and the planet.</span>
+</a>
+</div>
+</div>
+</section>
 <!-- HERO / INTRO -->
-<section id="top" style="padding:104px 28px 76px;">
+<section id="top" style="padding:72px 28px 76px;">
 <div style="max-width:1060px;margin:0 auto;position:relative;">
 <div style="position:absolute;right:-24px;top:-56px;width:min(42vw,420px);aspect-ratio:1;opacity:calc(var(--pc-rings-op)*0.4);pointer-events:none;animation:pc-spin 120s linear infinite;animation-play-state:var(--pc-play);">
 <svg height="100%" viewbox="0 0 200 200" width="100%"><g fill="none" stroke="var(--pc-accent)" stroke-width="0.8"><circle cx="100" cy="100" r="34"></circle><circle cx="134" cy="100" r="34"></circle><circle cx="66" cy="100" r="34"></circle><circle cx="117" cy="70.6" r="34"></circle><circle cx="117" cy="129.4" r="34"></circle><circle cx="83" cy="70.6" r="34"></circle><circle cx="83" cy="129.4" r="34"></circle></g></svg>
 </div>
 <h1 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(42px,6.6vw,92px);line-height:0.98;letter-spacing:-0.03em;margin:0 0 24px;max-width:17ch;text-wrap:balance;">Peace<br/>Justice<br/>Climate</h1>
 <p style="font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:var(--pc-dim);margin:0;max-width:54ch;text-wrap:pretty;">Architecting a new world.<br/>Operating system for the planet.<br/>Governance in the age of AI.</p>
-<p style="font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-0.01em;color:var(--pc-ink);margin:36px 0 18px;">Please have your say in the new system.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;">
-<a class="interaction-2" href="/vote/" style="display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:999px;background:var(--pc-accent);color:#ffffff;font-weight:600;font-size:15px;">Vote<span style="font-family:'IBM Plex Mono',monospace;">→</span></a>
+<div class="pc-say">
+<p style="font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-0.01em;color:var(--pc-ink);margin:0;">Please have your say in the new system</p>
+<a class="pc-vote" href="/vote/">Vote<span style="font-family:'IBM Plex Mono',monospace;">→</span></a>
 </div>
 <a href="/vote/" style="display:block;width:min(100%,380px);margin-top:28px;border-radius:50%;" title="I voted. Vote and get your own badge"><img alt="My I Voted badge: Mars Robertson, 14 November 2026. New system, peaceful revolution. Planetarycouncil.org/vote" decoding="async" height="720" src="uploads/i-voted-badge-mars.webp" style="width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 12px 30px rgba(10,68,36,0.18);" width="720"/></a>
 </div>
@@ -125,8 +173,8 @@ a:hover{color:var(--pc-accent2);}
 <p style="margin:0 0 14px;font-size:16.5px;line-height:1.55;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">Britain has no national food reserve, only just-in-time supply chains running on imported fertiliser, feed and energy. Our one-pager sets out a plan: grow a reliable surplus, make farming a skilled career, and insure the harvest with a national food reserve.</p>
 <p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">The pages after it are footnotes: every number has a source. Paste it into any AI and ask it to fact-check us.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;">
-<a class="interaction-2" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:var(--pc-accent);color:#ffffff;font-size:14.5px;font-weight:600;" target="_blank">Read the one-pager (PDF) ↗</a>
-<a class="interaction-3" href="https://github.com/planetarycouncil/food-security-climate-regeneration" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid var(--pc-line);color:var(--pc-ink);font-size:14.5px;" target="_blank">Models and evidence ↗</a>
+<a class="interaction-2" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:var(--pc-accent);color:#ffffff;font-size:14.5px;font-weight:600;" target="_blank">Read the one-pager (PDF)<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="interaction-3" href="https://github.com/planetarycouncil/food-security-climate-regeneration" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid var(--pc-line);color:var(--pc-ink);font-size:14.5px;" target="_blank">Models and evidence<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
 </div>
 </div>
 </div>
@@ -183,34 +231,18 @@ a:hover{color:var(--pc-accent2);}
 <!-- PAYLOAD STRIP -->
 <section id="payload" style="padding:20px 28px 60px;">
 <div style="max-width:1060px;margin:0 auto;">
-<div class="pc-split" style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center;border:1px solid var(--pc-line);border-radius:20px;padding:20px;background:var(--pc-panel);">
-<img alt="You are not merely in the simulation — you are part of its source code" decoding="async" height="1254" loading="lazy" src="uploads/source-code.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:14px;display:block;" width="1254"/>
+<div class="pc-cyber">
+<div class="pc-split" style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center;">
+<div class="pc-fade" data-interval="3500"><img alt="You are not merely in the simulation — you are part of its source code" decoding="async" height="1254" loading="lazy" src="uploads/source-code.webp" width="1254" class="on"/><img alt="Singularity moment now — system change" decoding="async" height="1254" loading="lazy" src="uploads/singularity-moment.webp" width="1254"/><img alt="New system, new beginning" decoding="async" height="1254" loading="lazy" src="uploads/new-system-new-beginning.webp" width="1254"/><img alt="You are the source, you are the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/you-are-the-source.webp" width="1254"/><img alt="Reality is participatory — join our version of reality" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-participatory.webp" width="1254"/><img alt="Ready for upgrade" decoding="async" height="1254" loading="lazy" src="uploads/ready-for-upgrade.webp" width="1254"/><img alt="The system was hacked — I was the glitch" decoding="async" height="1254" loading="lazy" src="uploads/system-hack-love.webp" width="1254"/><img alt="Time and space is just a meme — reality is negotiable" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-negotiable.webp" width="1254"/><img alt="Love is the operating system — cooperation is the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/love-is-the-operating-system.webp" width="1254"/></div>
 <div style="padding:8px 12px 8px 4px;">
-<h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.06;letter-spacing:-0.02em;margin:0 0 14px;max-width:20ch;">Changing the world through culture, memes and storytelling.</h2>
-<p style="margin:0 0 20px;font-size:16.5px;line-height:1.55;color:var(--pc-dim);max-width:42ch;text-wrap:pretty;">We call this genre the memetic virus: images that enter through the eyes and upgrade thoughtware and heartware.<br/><br/>You are free to use them: they are meant to be shared.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;">
-<a class="interaction-4" href="https://planetarycouncil.org/payload/" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid var(--pc-accent);background:color-mix(in srgb, var(--pc-accent) 14%, transparent);color:var(--pc-accent);font-size:14.5px;font-weight:600;" target="_blank">See 20 images payload ↗</a>
+<h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px;max-width:20ch;">Changing the world through <span class="pc-rotor" aria-label="culture, memes and storytelling"><span aria-hidden="true" class="on">culture</span><span aria-hidden="true">memes</span><span aria-hidden="true">storytelling</span></span></h2>
+<p style="margin:0 0 20px;font-size:16.5px;line-height:1.55;color:#a9bddc;max-width:42ch;text-wrap:pretty;">You are not merely in the simulation: you are part of its source code.<br/><br/>We call this genre the memetic virus: images that enter through the eyes and upgrade thoughtware and heartware. Take them, spread them. No credit needed, no permission required.</p>
+<a class="pc-neon-btn" href="/payload/">See the 20 images payload →</a>
 </div>
 </div>
-</div>
-<div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-<img alt="Singularity moment now — system change" decoding="async" height="1254" loading="lazy" src="uploads/singularity-moment.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-<img alt="New system, new beginning" decoding="async" height="1254" loading="lazy" src="uploads/new-system-new-beginning.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-<img alt="You are the source, you are the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/you-are-the-source.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-<img alt="Reality is participatory — join our version of reality" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-participatory.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-<img alt="Ready for upgrade" decoding="async" height="1254" loading="lazy" src="uploads/ready-for-upgrade.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-<img alt="The system was hacked — I was the glitch" decoding="async" height="1254" loading="lazy" src="uploads/system-hack-love.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-<img alt="Time and space is just a meme — reality is negotiable" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-negotiable.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-<img alt="Love is the operating system — cooperation is the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/love-is-the-operating-system.webp" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px;border:1px solid var(--pc-line);display:block;" width="1254"/>
-<div style="border:1px dashed var(--pc-accent);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:color-mix(in srgb, var(--pc-accent) 7%, transparent);">
-<div style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.2;">Take them. Spread them.</div>
-<div style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);">They are viruses — meant to be shared. No credit needed, no permission required.</div>
-</div>
+<div class="pc-slides" data-interval="3000">
+<div class="pc-track"><a href="/payload/"><img alt="1 of 20: global peace ceasefire now" decoding="async" height="720" loading="lazy" src="uploads/payload/01_global_peace_ceasefire_now.webp" width="720"/></a><a href="/payload/"><img alt="2 of 20: be the source you want to see" decoding="async" height="720" loading="lazy" src="uploads/payload/02_be_the_source_you_want_to_see.webp" width="720"/></a><a href="/payload/"><img alt="3 of 20: hacker glitches matrix" decoding="async" height="720" loading="lazy" src="uploads/payload/03_hacker_glitches_matrix.webp" width="720"/></a><a href="/payload/"><img alt="4 of 20: glitch in the matrix" decoding="async" height="720" loading="lazy" src="uploads/payload/04_glitch_in_the_matrix.webp" width="720"/></a><a href="/payload/"><img alt="5 of 20: blueprint" decoding="async" height="720" loading="lazy" src="uploads/payload/05_blueprint.webp" width="720"/></a><a href="/payload/"><img alt="6 of 20: withdraw consent" decoding="async" height="720" loading="lazy" src="uploads/payload/06_withdraw_consent.webp" width="720"/></a><a href="/payload/"><img alt="7 of 20: jerusalem" decoding="async" height="720" loading="lazy" src="uploads/payload/07_jerusalem.webp" width="720"/></a><a href="/payload/"><img alt="8 of 20: global principles" decoding="async" height="720" loading="lazy" src="uploads/payload/08_global_principles.webp" width="720"/></a><a href="/payload/"><img alt="9 of 20: swords into plowshares" decoding="async" height="720" loading="lazy" src="uploads/payload/09_swords_into_plowshares.webp" width="720"/></a><a href="/payload/"><img alt="10 of 20: full cost accounting" decoding="async" height="720" loading="lazy" src="uploads/payload/10_full_cost_accounting.webp" width="720"/></a><a href="/payload/"><img alt="11 of 20: mdma ptsd" decoding="async" height="720" loading="lazy" src="uploads/payload/11_mdma_ptsd.webp" width="720"/></a><a href="/payload/"><img alt="12 of 20: hemp carbon drawdown" decoding="async" height="720" loading="lazy" src="uploads/payload/12_hemp_carbon_drawdown.webp" width="720"/></a><a href="/payload/"><img alt="13 of 20: global internet" decoding="async" height="720" loading="lazy" src="uploads/payload/13_global_internet.webp" width="720"/></a><a href="/payload/"><img alt="14 of 20: current war policy" decoding="async" height="720" loading="lazy" src="uploads/payload/14_current_war_policy.webp" width="720"/></a><a href="/payload/"><img alt="15 of 20: gaza content" decoding="async" height="720" loading="lazy" src="uploads/payload/15_gaza_content.webp" width="720"/></a><a href="/payload/"><img alt="16 of 20: piece of cake" decoding="async" height="720" loading="lazy" src="uploads/payload/16_piece_of_cake.webp" width="720"/></a><a href="/payload/"><img alt="17 of 20: global peace" decoding="async" height="720" loading="lazy" src="uploads/payload/17_global_peace.webp" width="720"/></a><a href="/payload/"><img alt="18 of 20: you have my vote" decoding="async" height="720" loading="lazy" src="uploads/payload/18_you_have_my_vote.webp" width="720"/></a><a href="/payload/"><img alt="19 of 20: memetically seeding" decoding="async" height="720" loading="lazy" src="uploads/payload/19_memetically_seeding.webp" width="720"/></a><a href="/payload/"><img alt="20 of 20: be the news" decoding="async" height="720" loading="lazy" src="uploads/payload/20_be_the_news.webp" width="720"/></a></div>
+<div class="pc-slide-nav"><button aria-label="Previous images" data-dir="-1" type="button">‹</button><span>The 20 images payload. Free to share.</span><button aria-label="Next images" data-dir="1" type="button">›</button></div>
 </div>
 </div>
 </div>
@@ -224,9 +256,9 @@ a:hover{color:var(--pc-accent2);}
 <span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Gaia Land Commons →</span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Anthropic IPO shares into land held in common, every purchase evaluated on BaseX.com. Water, food and warmth first.</span>
 </a>
-<a class="interaction-5" href="https://planetarycouncil.org/vote/" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
+<a class="interaction-5" href="/vote/" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">01 · Vote</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Vote ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Vote →</span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Cast your vote for planetary governance.</span>
 </a>
 <a class="interaction-5" href="treaty.html" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;">
@@ -241,52 +273,52 @@ a:hover{color:var(--pc-accent2);}
 </a>
 <a class="interaction-5" href="https://planetarycouncil.github.io/ministry-of-memes-and-better-propaganda/" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">04 · Ministry of Memes</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Ministry of Memes and Better Propaganda ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Ministry of Memes and Better Propaganda<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Better propaganda — ending war by changing public perception.</span>
 </a>
 <a class="interaction-5" href="https://map.planetarycouncil.org/" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">05 · Map</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Global revolution threshold ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Global revolution threshold<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">How close each region is to the threshold for change.</span>
 </a>
 <a class="interaction-5" href="https://independenttribunal.org/" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">06 · Tribunal</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Independent tribunal ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Independent tribunal<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Independent accountability for crimes against humanity and the planet.</span>
 </a>
 <a class="interaction-5" href="https://basex.com" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">07 · True cost</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">BaseX.com ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">BaseX.com<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">The full cost of a product, externalities included.</span>
 </a>
-<a class="interaction-5" href="https://planetarycouncil.org/payload/" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
+<a class="interaction-5" href="/payload/" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">08 · Payload</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">20 images to change the world ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">20 images to change the world →</span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">The visual payload — plus large-format collages.</span>
 </a>
 <a class="interaction-5" href="https://planetarycouncil.org/singularity.pdf" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">09 · Paper</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">singularity.pdf ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">singularity.pdf<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Meta-singularity, LIFE alignment, metacrisis pressure points.</span>
 </a>
 <a class="interaction-5" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">10 · Writing</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Mirror blog ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Mirror blog<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Essays and long-form writing.</span>
 </a>
 <a class="interaction-5" href="https://docs.google.com/presentation/d/17avFTw7ylP-NYZjJDPkzxm7Isq2UMkNtxwOwhPzK4No/edit?usp=sharing" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">11 · Slides</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Meme realism ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Meme realism<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Memes as a tool for real-world change.</span>
 </a>
 <a class="interaction-5" href="https://planetarycouncil.substack.com" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">12 · Newsletter</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Subscribe on Substack ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Subscribe on Substack<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Dispatches as the Council emerges.</span>
 </a>
 <a class="interaction-5" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">13 · Food security</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">UK Strategic Food Reserve ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">UK Strategic Food Reserve<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">A one-pager, every number footnoted: a national food reserve for about 4p a person a day.</span>
 </a>
 <a class="interaction-5" href="/medical-doctors-for-palestine.html" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;">
@@ -305,18 +337,23 @@ a:hover{color:var(--pc-accent2);}
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">A win-win-win game of miracle engineering. There is no impossible, only the number of miracles required.</span>
 </a>
 <a class="interaction-5" href="/publications/palestine-we-were-there-first.html" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;">
-<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">16 · Peace</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">17 · Peace</span>
 <span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Palestine: we were there first →</span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Why “we were there first” is a silly excuse, whoever says it.</span>
 </a>
+<a class="interaction-5" href="/publications/hamas-deproscription.html" style="border:1px dashed var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">18 · Law · Draft</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Hamas deproscription →</span>
+<span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Placeholder. Wording in progress, written in public.</span>
+</a>
 <a class="interaction-5" href="https://warcrimes.planetarycouncil.org/" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">17 · Accountability</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">The War Crimes Safari ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">The War Crimes Safari<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">Documented war crimes in Gaza and the West Bank, every claim dated and sourced, with the official excuses beside them.</span>
 </a>
 <a class="interaction-5" href="/publications/psychology-of-war-crimes-and-genocide.pdf" rel="noopener" style="border:1px solid var(--pc-line);border-radius:16px;padding:22px 24px;background:var(--pc-panel);color:var(--pc-ink);display:flex;flex-direction:column;gap:9px;min-height:150px;" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">18 · Booklet</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Psychology of War Crimes and Genocide ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;">Psychology of War Crimes and Genocide<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;">How ordinary people come to commit atrocities, and how institutions excuse them: 28 cases from Melos to Gaza. Working draft (PDF).</span>
 </a>
 </div>
@@ -333,31 +370,31 @@ a:hover{color:var(--pc-accent2);}
 <p style="margin:0 0 18px;font-size:15.5px;line-height:1.55;color:var(--pc-dim);">Large-format, print-ready files.</p>
 <div style="display:flex;flex-direction:column;border-top:1px solid var(--pc-line);">
 <a class="interaction-6" href="https://planetarycouncil.org/simple.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Simple ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Simple<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">3072 × 3072 · 5.7 MB</span>
 </a>
 <a class="interaction-6" href="https://planetarycouncil.org/singularity.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Singularity ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Singularity<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">5118 × 4089 · 6.1 MB</span>
 </a>
 <a class="interaction-6" href="https://planetarycouncil.org/realism.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Meme realism ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Meme realism<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">5427 × 3567 · 10.3 MB</span>
 </a>
 <a class="interaction-6" href="https://planetarycouncil.org/vibe.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Vibe ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Vibe<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">4890 × 4486 · 13.5 MB</span>
 </a>
 <a class="interaction-6" href="https://planetarycouncil.org/collage.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Collage ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Collage<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">8890 × 6600 · 30.6 MB</span>
 </a>
 <a class="interaction-6" href="https://planetarycouncil.org/propaganda.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Propaganda ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Propaganda<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">6301 × 6073 · 16.9 MB</span>
 </a>
 <a class="interaction-6" href="https://planetarycouncil.org/all.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">All ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">All<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">13780 × 12345 · 60.2 MB</span>
 </a>
 </div>
@@ -372,31 +409,31 @@ a:hover{color:var(--pc-accent2);}
 <div style="display:flex;flex-direction:column;border-top:1px solid var(--pc-line);">
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/k5-H4FT2RceFwNoxiVTspXjiI5ZXuLCtmy22clsENug" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">01</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">The simplest explanation ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">The simplest explanation<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/4MexJuw-6W10cgkoWFoWD8fJyoe68q6CSVl6XcJs-ns" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">02</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Meta-singularity (solution to metacrisis) ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Meta-singularity (solution to metacrisis)<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/ETK6RXnmgeNcALabcIE3k3-d-NqOHqEj8dU1_0J6cUg" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">03</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">AI alignment metric: LIFE ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">AI alignment metric: LIFE<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/SJkyOyJt4bceRMvEUkB54Ox3Gd1YvhV43MASMsnzZn8" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">04</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Paradigm shapeshifting climate action ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Paradigm shapeshifting climate action<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/gjz2660vgDtWHh6_en971lwuteghUQZLKzWsRo9izHw" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">05</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Reasons for urgent action. Strategic Food Reserve. ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Reasons for urgent action. Strategic Food Reserve.<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/tESv4DzpC2IwDPMgj8SCqyN71na_4GG1lH0c6kz146w" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">06</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Singularity Activation ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Singularity Activation<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-6" href="https://mirror.xyz/0x315f80C7cAaCBE7Fb1c14E65A634db89A33A9637/jvJw-qvCj857j3F9IOvYMzyo5Nxc6TdwrOg9o7LGp3g" rel="noopener" style="display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
 <span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-accent);">07</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Metacrisis pressure points ↗</span>
+<span style="font-family:var(--pc-head);font-weight:600;font-size:18px;line-height:1.3;">Metacrisis pressure points<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 </div>
 </div>
@@ -434,13 +471,13 @@ a:hover{color:var(--pc-accent2);}
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:18px;">Aligned initiatives</div>
 <div style="display:flex;flex-direction:column;gap:1px;background:var(--pc-line);border:1px solid var(--pc-line);border-radius:14px;overflow:hidden;">
 <a class="interaction-7" href="https://iefworld.org/PlanetaryCouncil" rel="noopener" style="background:var(--pc-bg);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--pc-ink);" target="_blank">
-<span style="font-size:15.5px;">Institute for Economic Democracy — Planetary Council proposal</span><span style="color:var(--pc-accent);">↗</span>
+<span style="font-size:15.5px;">Institute for Economic Democracy — Planetary Council proposal</span><span style="color:var(--pc-accent);"><svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-7" href="https://theelders.org/news/un-planetary-council-could-help-tackle-global-climate-and-nature-crisis" rel="noopener" style="background:var(--pc-bg);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--pc-ink);" target="_blank">
-<span style="font-size:15.5px;">The Elders — a UN Planetary Council</span><span style="color:var(--pc-accent);">↗</span>
+<span style="font-size:15.5px;">The Elders — a UN Planetary Council</span><span style="color:var(--pc-accent);"><svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 <a class="interaction-7" href="https://www.flagofplanetearth.com/" rel="noopener" style="background:var(--pc-bg);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--pc-ink);" target="_blank">
-<span style="font-size:15.5px;">The International Flag of Planet Earth</span><span style="color:var(--pc-accent);">↗</span>
+<span style="font-size:15.5px;">The International Flag of Planet Earth</span><span style="color:var(--pc-accent);"><svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
 </div>
 <p style="margin:18px 0 0;font-size:15px;line-height:1.55;color:var(--pc-dim);max-width:42ch;">We are the original Planetary Council, and we agree with the need for change.</p>
@@ -472,6 +509,22 @@ a:hover{color:var(--pc-accent2);}
 </footer>
 </div>
 </div>
+<script>
+(function(){
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cycle(nodes,ms){var i=0;if(still||nodes.length<2)return;setInterval(function(){if(document.hidden)return;nodes[i].classList.remove('on');i=(i+1)%nodes.length;nodes[i].classList.add('on');},ms);}
+document.querySelectorAll('.pc-fade').forEach(function(el){cycle(el.querySelectorAll('img'),+el.dataset.interval||3500);});
+document.querySelectorAll('.pc-rotor').forEach(function(el){cycle(el.querySelectorAll('span'),2200);});
+document.querySelectorAll('.pc-slides').forEach(function(box){
+var t=box.querySelector('.pc-track'),paused=false;
+function step(d){var w=t.querySelector('a').offsetWidth+12,max=t.scrollWidth-t.clientWidth;var x=t.scrollLeft+d*w;if(x>max+4)x=0;if(x<-4)x=max;t.scrollTo({left:x,behavior:'smooth'});}
+box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.dir);});});
+['mouseenter','focusin','touchstart'].forEach(function(e){box.addEventListener(e,function(){paused=true;},{passive:true});});
+box.addEventListener('mouseleave',function(){paused=false;});
+if(!still)setInterval(function(){if(!paused&&!document.hidden)step(1);},+box.dataset.interval||3000);
+});
+})();
+</script>
 </body>
 </html>
 
