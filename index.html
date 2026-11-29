@@ -47,7 +47,7 @@ a:hover{color:var(--pc-accent2);}
 .footer-links a:hover{color:var(--pc-accent);}
 .footer-links a:focus-visible{outline:2px solid var(--pc-accent);outline-offset:4px;}
 .footer-links svg{display:block;width:32px;height:32px;}
-@media (max-width:760px){.pc-split{grid-template-columns:1fr !important;}#food-reserve .pc-split{padding:22px !important;}}
+@media (max-width:760px){.pc-split{grid-template-columns:1fr !important;}}
 </style><style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
 <style id="pc-v2-css">
 .pc-ext{display:inline-block;width:.8em;height:.8em;margin-left:.3em;vertical-align:-0.02em;flex:none;}
@@ -76,7 +76,44 @@ a:hover{color:var(--pc-accent2);}
 .pc-slide-nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:transparent;color:#00e5ff;font-size:18px;cursor:pointer;}
 .pc-slide-nav button:hover{background:rgba(0,229,255,.12);}
 @media (max-width:760px){.pc-track a{flex-basis:calc((100% - 12px)/2);}}
-@media (prefers-reduced-motion:reduce){.pc-fade img,.pc-rotor span{transition:none;}}
+
+.pc-pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;}
+.pc-pubs > a,.pc-pubs > div{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border-radius:16px;border:1px solid var(--pc-line);background:var(--pc-panel);color:var(--pc-ink);transition:border-color .15s,background .15s;}
+.pc-pubs > a:hover,.pc-pubs > div:hover{background:#fff;border-color:var(--pc-accent);}
+.pc-pubs .pc-pub-kicker{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);}
+.pc-pubs .pc-pub-title{font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;color:var(--pc-ink);}
+.pc-pubs p{margin:0;font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;}
+.pc-pubs .pc-pub-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+.pc-pubs .pc-pub-actions a{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;font-size:13.5px;color:var(--pc-ink);border:1px solid var(--pc-line);}
+.pc-pubs .pc-pub-actions a.pc-pub-primary{background:var(--pc-accent);color:#fff;border-color:transparent;font-weight:600;}
+.pc-collage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px;}
+.pc-collage-grid button{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:1px solid var(--pc-line);border-radius:16px;background:var(--pc-panel);color:var(--pc-ink);cursor:pointer;text-align:left;overflow:hidden;font:inherit;display:flex;flex-direction:column;width:100%;}
+.pc-collage-grid button:hover{border-color:var(--pc-accent);}
+.pc-collage-grid button:focus-visible{outline:2px solid var(--pc-accent);outline-offset:3px;}
+.pc-collage-grid img{width:100%;aspect-ratio:1;object-fit:contain;background:#f4f8fd;display:block;}
+.pc-collage-meta{display:block;padding:10px 12px 4px;font-family:var(--pc-head);font-weight:600;font-size:15px;line-height:1.3;}
+.pc-collage-size{display:block;padding:0 12px 12px;font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--pc-dim);}
+.pc-lb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px 64px 88px;background:rgba(4,14,28,.92);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,visibility .18s;}
+.pc-lb.on{opacity:1;visibility:visible;pointer-events:auto;}
+.pc-lb-img{max-width:min(92vw,1400px);max-height:calc(100vh - 140px);width:auto;height:auto;object-fit:contain;border-radius:12px;}
+.pc-lb-cap{position:absolute;left:0;right:0;bottom:0;padding:16px 24px 22px;text-align:center;color:#d9e7ff;font-size:15px;line-height:1.45;}
+.pc-lb-cap a{color:#38c6f4;}
+.pc-lb-btn{position:absolute;border:1px solid rgba(56,198,244,.45);background:transparent;color:#eef6ff;cursor:pointer;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px;line-height:1;}
+.pc-lb-btn:hover{background:rgba(56,198,244,.12);}
+.pc-lb-btn:focus-visible{outline:2px solid #38c6f4;outline-offset:3px;}
+.pc-lb-x{top:16px;right:16px;width:44px;height:44px;font-size:24px;}
+.pc-lb-prev,.pc-lb-next{top:50%;width:48px;height:48px;transform:translateY(-50%);}
+.pc-lb-prev{left:16px;}
+.pc-lb-next{right:16px;}
+.pc-aligned-note{margin:18px 0 0;font-size:16.5px;line-height:1.58;color:var(--pc-dim);max-width:62ch;text-wrap:pretty;}
+.pc-aligned-note a{color:var(--pc-ink);font-weight:600;}
+.pc-aligned-note a:hover{color:var(--pc-accent);}
+.pc-join-invite{margin:36px 0 0;font-size:clamp(16px,1.5vw,20px);line-height:1.55;color:var(--pc-dim);}
+.pc-join-invite .pc-vote{margin-top:18px;}
+.pc-footer-sig{max-width:1060px;margin:0 auto;text-align:center;font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);display:flex;flex-direction:column;gap:10px;align-items:center;}
+.pc-footer-sig a{color:var(--pc-accent);}
+@media (max-width:760px){.pc-lb{padding:72px 12px 96px;}.pc-lb-prev{left:6px;}.pc-lb-next{right:6px;}}
+@media (prefers-reduced-motion:reduce){.pc-fade img,.pc-rotor span,.pc-lb{transition:none;}}
 </style>
 </head>
 <body style="background:#eef6ff;">
@@ -202,15 +239,11 @@ a:hover{color:var(--pc-accent2);}
 <div style="padding:8px 12px 8px 4px;">
 <h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px;max-width:20ch;">Changing the world through <span class="pc-rotor" aria-label="culture, memes and storytelling"><span aria-hidden="true" class="on">culture</span><span aria-hidden="true">memes</span><span aria-hidden="true">storytelling</span></span></h2>
 <p style="margin:0 0 20px;font-size:16.5px;line-height:1.55;color:#a9bddc;max-width:42ch;text-wrap:pretty;">You are not merely in the simulation: you are part of its source code.<br/><br/>We call this genre the memetic virus: images that enter through the eyes and upgrade thoughtware and heartware. Take them, spread them. No credit needed, no permission required.</p>
-<a class="pc-neon-btn" href="/payload/">See the 20 images payload →</a>
 </div>
 </div>
-<div class="pc-slides" data-interval="3200" data-auto="-1">
-<div class="pc-track"><a href="/payload/"><img alt="Singularity moment now — system change" decoding="async" height="1254" loading="lazy" src="uploads/singularity-moment.webp" width="1254"/></a><a href="/payload/"><img alt="New system, new beginning" decoding="async" height="1254" loading="lazy" src="uploads/new-system-new-beginning.webp" width="1254"/></a><a href="/payload/"><img alt="You are the source, you are the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/you-are-the-source.webp" width="1254"/></a><a href="/payload/"><img alt="Reality is participatory — join our version of reality" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-participatory.webp" width="1254"/></a><a href="/payload/"><img alt="Ready for upgrade" decoding="async" height="1254" loading="lazy" src="uploads/ready-for-upgrade.webp" width="1254"/></a><a href="/payload/"><img alt="The system was hacked — I was the glitch" decoding="async" height="1254" loading="lazy" src="uploads/system-hack-love.webp" width="1254"/></a><a href="/payload/"><img alt="Time and space is just a meme — reality is negotiable" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-negotiable.webp" width="1254"/></a><a href="/payload/"><img alt="Love is the operating system — cooperation is the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/love-is-the-operating-system.webp" width="1254"/></a></div>
-</div>
-<div class="pc-slides" data-interval="3000" data-auto="1">
-<div class="pc-track"><a href="/payload/"><img alt="1 of 20: global peace ceasefire now" decoding="async" height="720" loading="lazy" src="uploads/payload/01_global_peace_ceasefire_now.webp" width="720"/></a><a href="/payload/"><img alt="2 of 20: be the source you want to see" decoding="async" height="720" loading="lazy" src="uploads/payload/02_be_the_source_you_want_to_see.webp" width="720"/></a><a href="/payload/"><img alt="3 of 20: hacker glitches matrix" decoding="async" height="720" loading="lazy" src="uploads/payload/03_hacker_glitches_matrix.webp" width="720"/></a><a href="/payload/"><img alt="4 of 20: glitch in the matrix" decoding="async" height="720" loading="lazy" src="uploads/payload/04_glitch_in_the_matrix.webp" width="720"/></a><a href="/payload/"><img alt="5 of 20: blueprint" decoding="async" height="720" loading="lazy" src="uploads/payload/05_blueprint.webp" width="720"/></a><a href="/payload/"><img alt="6 of 20: withdraw consent" decoding="async" height="720" loading="lazy" src="uploads/payload/06_withdraw_consent.webp" width="720"/></a><a href="/payload/"><img alt="7 of 20: jerusalem" decoding="async" height="720" loading="lazy" src="uploads/payload/07_jerusalem.webp" width="720"/></a><a href="/payload/"><img alt="8 of 20: global principles" decoding="async" height="720" loading="lazy" src="uploads/payload/08_global_principles.webp" width="720"/></a><a href="/payload/"><img alt="9 of 20: swords into plowshares" decoding="async" height="720" loading="lazy" src="uploads/payload/09_swords_into_plowshares.webp" width="720"/></a><a href="/payload/"><img alt="10 of 20: full cost accounting" decoding="async" height="720" loading="lazy" src="uploads/payload/10_full_cost_accounting.webp" width="720"/></a><a href="/payload/"><img alt="11 of 20: mdma ptsd" decoding="async" height="720" loading="lazy" src="uploads/payload/11_mdma_ptsd.webp" width="720"/></a><a href="/payload/"><img alt="12 of 20: hemp carbon drawdown" decoding="async" height="720" loading="lazy" src="uploads/payload/12_hemp_carbon_drawdown.webp" width="720"/></a><a href="/payload/"><img alt="13 of 20: global internet" decoding="async" height="720" loading="lazy" src="uploads/payload/13_global_internet.webp" width="720"/></a><a href="/payload/"><img alt="14 of 20: current war policy" decoding="async" height="720" loading="lazy" src="uploads/payload/14_current_war_policy.webp" width="720"/></a><a href="/payload/"><img alt="15 of 20: gaza content" decoding="async" height="720" loading="lazy" src="uploads/payload/15_gaza_content.webp" width="720"/></a><a href="/payload/"><img alt="16 of 20: piece of cake" decoding="async" height="720" loading="lazy" src="uploads/payload/16_piece_of_cake.webp" width="720"/></a><a href="/payload/"><img alt="17 of 20: global peace" decoding="async" height="720" loading="lazy" src="uploads/payload/17_global_peace.webp" width="720"/></a><a href="/payload/"><img alt="18 of 20: you have my vote" decoding="async" height="720" loading="lazy" src="uploads/payload/18_you_have_my_vote.webp" width="720"/></a><a href="/payload/"><img alt="19 of 20: memetically seeding" decoding="async" height="720" loading="lazy" src="uploads/payload/19_memetically_seeding.webp" width="720"/></a><a href="/payload/"><img alt="20 of 20: be the news" decoding="async" height="720" loading="lazy" src="uploads/payload/20_be_the_news.webp" width="720"/></a></div>
-<div class="pc-slide-nav"><button aria-label="Previous images" data-dir="-1" type="button">‹</button><span>The 20 images payload. Free to share.</span><button aria-label="Next images" data-dir="1" type="button">›</button></div>
+<div class="pc-slides" data-interval="3200" data-auto="1">
+<div class="pc-track"><a href="/payload/"><img alt="1 of 20: global peace ceasefire now" decoding="async" height="720" loading="lazy" src="uploads/payload/01_global_peace_ceasefire_now.webp" width="720"/></a><a href="/payload/"><img alt="2 of 20: be the source you want to see" decoding="async" height="720" loading="lazy" src="uploads/payload/02_be_the_source_you_want_to_see.webp" width="720"/></a><a href="/payload/"><img alt="3 of 20: hacker glitches matrix" decoding="async" height="720" loading="lazy" src="uploads/payload/03_hacker_glitches_matrix.webp" width="720"/></a><a href="/payload/"><img alt="4 of 20: glitch in the matrix" decoding="async" height="720" loading="lazy" src="uploads/payload/04_glitch_in_the_matrix.webp" width="720"/></a><a href="/payload/"><img alt="5 of 20: blueprint" decoding="async" height="720" loading="lazy" src="uploads/payload/05_blueprint.webp" width="720"/></a><a href="/payload/"><img alt="6 of 20: withdraw consent" decoding="async" height="720" loading="lazy" src="uploads/payload/06_withdraw_consent.webp" width="720"/></a><a href="/payload/"><img alt="7 of 20: jerusalem" decoding="async" height="720" loading="lazy" src="uploads/payload/07_jerusalem.webp" width="720"/></a><a href="/payload/"><img alt="8 of 20: global principles" decoding="async" height="720" loading="lazy" src="uploads/payload/08_global_principles.webp" width="720"/></a><a href="/payload/"><img alt="9 of 20: swords into plowshares" decoding="async" height="720" loading="lazy" src="uploads/payload/09_swords_into_plowshares.webp" width="720"/></a><a href="/payload/"><img alt="10 of 20: full cost accounting" decoding="async" height="720" loading="lazy" src="uploads/payload/10_full_cost_accounting.webp" width="720"/></a><a href="/payload/"><img alt="11 of 20: mdma ptsd" decoding="async" height="720" loading="lazy" src="uploads/payload/11_mdma_ptsd.webp" width="720"/></a><a href="/payload/"><img alt="12 of 20: hemp carbon drawdown" decoding="async" height="720" loading="lazy" src="uploads/payload/12_hemp_carbon_drawdown.webp" width="720"/></a><a href="/payload/"><img alt="13 of 20: global internet" decoding="async" height="720" loading="lazy" src="uploads/payload/13_global_internet.webp" width="720"/></a><a href="/payload/"><img alt="14 of 20: current war policy" decoding="async" height="720" loading="lazy" src="uploads/payload/14_current_war_policy.webp" width="720"/></a><a href="/payload/"><img alt="15 of 20: gaza content" decoding="async" height="720" loading="lazy" src="uploads/payload/15_gaza_content.webp" width="720"/></a><a href="/payload/"><img alt="16 of 20: piece of cake" decoding="async" height="720" loading="lazy" src="uploads/payload/16_piece_of_cake.webp" width="720"/></a><a href="/payload/"><img alt="17 of 20: global peace" decoding="async" height="720" loading="lazy" src="uploads/payload/17_global_peace.webp" width="720"/></a><a href="/payload/"><img alt="18 of 20: you have my vote" decoding="async" height="720" loading="lazy" src="uploads/payload/18_you_have_my_vote.webp" width="720"/></a><a href="/payload/"><img alt="19 of 20: memetically seeding" decoding="async" height="720" loading="lazy" src="uploads/payload/19_memetically_seeding.webp" width="720"/></a><a href="/payload/"><img alt="20 of 20: be the news" decoding="async" height="720" loading="lazy" src="uploads/payload/20_be_the_news.webp" width="720"/></a><a href="/payload/"><img alt="Singularity moment now — system change" decoding="async" height="1254" loading="lazy" src="uploads/singularity-moment.webp" width="1254"/></a><a href="/payload/"><img alt="New system, new beginning" decoding="async" height="1254" loading="lazy" src="uploads/new-system-new-beginning.webp" width="1254"/></a><a href="/payload/"><img alt="You are the source, you are the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/you-are-the-source.webp" width="1254"/></a><a href="/payload/"><img alt="Reality is participatory — join our version of reality" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-participatory.webp" width="1254"/></a><a href="/payload/"><img alt="Ready for upgrade" decoding="async" height="1254" loading="lazy" src="uploads/ready-for-upgrade.webp" width="1254"/></a><a href="/payload/"><img alt="The system was hacked — I was the glitch" decoding="async" height="1254" loading="lazy" src="uploads/system-hack-love.webp" width="1254"/></a><a href="/payload/"><img alt="Time and space is just a meme — reality is negotiable" decoding="async" height="1254" loading="lazy" src="uploads/reality-is-negotiable.webp" width="1254"/></a><a href="/payload/"><img alt="Love is the operating system — cooperation is the upgrade" decoding="async" height="1254" loading="lazy" src="uploads/love-is-the-operating-system.webp" width="1254"/></a></div>
+<div class="pc-slide-nav"><button aria-label="Previous images" data-dir="-1" type="button">‹</button><span>The 20 images payload, and more. Free to share.</span><button aria-label="Next images" data-dir="1" type="button">›</button></div>
 </div>
 </div>
 </div>
@@ -228,37 +261,45 @@ a:hover{color:var(--pc-accent2);}
 </div>
 </div>
 </section>
-<!-- NEW PUBLICATION: PEOPLE ARE PEOPLE -->
-<section id="people-are-people" style="padding:0 28px 28px;">
+<!-- PUBLICATIONS -->
+<section id="publications" style="padding:0 28px 60px;">
 <div style="max-width:1060px;margin:0 auto;">
-<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:30px;background:var(--pc-panel);">
-<div>
-<div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:14px;">New publication · November 2026</div>
-<h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.06;letter-spacing:-0.02em;margin:0 0 14px;max-width:30ch;text-wrap:balance;">People Are People</h2>
-<p style="margin:0 0 14px;font-size:16.5px;line-height:1.55;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">Not neutral. The agenda: educating people who say “it says in the book”. Every tradition already says people are people, in its own words. The same books also make exceptions, and people choose which one wins.</p>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">Inspired by Israel's war on Gaza. Every quote links to its source. Paste it into any AI and ask it to fact-check us.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;">
-<a class="interaction-2" href="/publications/people-are-people.html" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:var(--pc-accent);color:#ffffff;font-size:14.5px;font-weight:600;">Read People Are People →</a>
-<a class="interaction-3" href="/publications/palestine-we-were-there-first.html" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid var(--pc-line);color:var(--pc-ink);font-size:14.5px;">Palestine: we were there first →</a>
+<div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:18px;">Publications</div>
+<div class="pc-pubs">
+<a id="people-are-people" href="/publications/people-are-people.html">
+<span class="pc-pub-kicker">Essay · November 2026</span>
+<span class="pc-pub-title">People Are People</span>
+<p>Not neutral. The agenda: educating people who say “it says in the book”. Every tradition already says people are people, in its own words. The same books also make exceptions, and people choose which one wins.</p>
+</a>
+<div id="food-reserve">
+<span class="pc-pub-kicker">One-pager · November 2026 · PDF</span>
+<span class="pc-pub-title">Strategic Food Reserve and Food Independence</span>
+<p>Britain has no national food reserve, only just-in-time supply chains running on imported fertiliser, feed and energy. A plan to grow a reliable surplus, make farming a skilled career, and insure the harvest with a national food reserve.</p>
+<div class="pc-pub-actions">
+<a class="pc-pub-primary" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" target="_blank">Read the one-pager (PDF)<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+<a href="https://github.com/planetarycouncil/food-security-climate-regeneration" rel="noopener" target="_blank">Models and evidence<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
 </div>
 </div>
-</div>
-</div>
-</section>
-<!-- NEW PUBLICATION -->
-<section id="food-reserve" style="padding:0 28px 60px;">
-<div style="max-width:1060px;margin:0 auto;">
-<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:30px;background:var(--pc-panel);">
-<div>
-<div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:14px;">New publication · November 2026</div>
-<h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.06;letter-spacing:-0.02em;margin:0 0 14px;max-width:30ch;text-wrap:balance;">Strategic Food Reserve and Food Independence</h2>
-<p style="margin:0 0 14px;font-size:16.5px;line-height:1.55;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">Britain has no national food reserve, only just-in-time supply chains running on imported fertiliser, feed and energy. Our one-pager sets out a plan: grow a reliable surplus, make farming a skilled career, and insure the harvest with a national food reserve.</p>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">The pages after it are footnotes: every number has a source. Paste it into any AI and ask it to fact-check us.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;">
-<a class="interaction-2" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:var(--pc-accent);color:#ffffff;font-size:14.5px;font-weight:600;" target="_blank">Read the one-pager (PDF)<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-<a class="interaction-3" href="https://github.com/planetarycouncil/food-security-climate-regeneration" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid var(--pc-line);color:var(--pc-ink);font-size:14.5px;" target="_blank">Models and evidence<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-</div>
-</div>
+<a href="singularity.pdf" rel="noopener" target="_blank">
+<span class="pc-pub-kicker">Paper · PDF</span>
+<span class="pc-pub-title">Singularity Proof<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
+<p>Meta-singularity, LIFE alignment, metacrisis pressure points.</p>
+</a>
+<a href="/publications/palestine-we-were-there-first.html">
+<span class="pc-pub-kicker">Essay</span>
+<span class="pc-pub-title">Palestine: We Were There First</span>
+<p>“We were there first” is used to justify taking land, and taking lives. The name is in the book and on the maps, nobody alive was first anyway, and the last hundred years matter more than the last three thousand.</p>
+</a>
+<a href="publications/psychology-of-war-crimes-and-genocide.pdf" rel="noopener" target="_blank">
+<span class="pc-pub-kicker">Research dataset · PDF</span>
+<span class="pc-pub-title">Psychology of War Crimes and Genocide<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
+<p>From first principles. A reading copy of the research dataset. Working draft — figures for live conflicts change; check before quoting.</p>
+</a>
+<a href="/publications/hamas-deproscription.html">
+<span class="pc-pub-kicker">Draft · 28 November 2026</span>
+<span class="pc-pub-title">Hamas Deproscription</span>
+<p>We are likely to take part in the process to deproscribe Hamas in the UK. The wording of our position is being written now. This page will change as it improves.</p>
+</a>
 </div>
 </div>
 </section>
@@ -371,44 +412,13 @@ a:hover{color:var(--pc-accent2);}
 </section>
 <!-- COLLAGES -->
 <section id="collages" style="padding:60px 28px;border-top:1px solid var(--pc-line);">
-<div style="max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:40px;align-items:start;">
-<a href="https://planetarycouncil.github.io/ministry-of-memes-and-better-propaganda/" rel="noopener" style="display:block;" target="_blank">
-<img alt="Planetary Council — Ministry of Memes and Better Propaganda" loading="lazy" src="https://planetarycouncil.github.io/ministry-of-memes-and-better-propaganda/preview-image.jpg" style="width:100%;display:block;border-radius:16px;border:1px solid var(--pc-line);"/>
-</a>
-<div>
+<div style="max-width:1060px;margin:0 auto;">
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:12px;">Collages</div>
-<p style="margin:0 0 18px;font-size:15.5px;line-height:1.55;color:var(--pc-dim);">Large-format, print-ready files.</p>
-<div style="display:flex;flex-direction:column;border-top:1px solid var(--pc-line);">
-<a class="interaction-6" href="https://planetarycouncil.org/simple.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Simple<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">3072 × 3072 · 5.7 MB</span>
-</a>
-<a class="interaction-6" href="https://planetarycouncil.org/singularity.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Singularity<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">5118 × 4089 · 6.1 MB</span>
-</a>
-<a class="interaction-6" href="https://planetarycouncil.org/realism.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Meme realism<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">5427 × 3567 · 10.3 MB</span>
-</a>
-<a class="interaction-6" href="https://planetarycouncil.org/vibe.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Vibe<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">4890 × 4486 · 13.5 MB</span>
-</a>
-<a class="interaction-6" href="https://planetarycouncil.org/collage.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Collage<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">8890 × 6600 · 30.6 MB</span>
-</a>
-<a class="interaction-6" href="https://planetarycouncil.org/propaganda.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">Propaganda<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">6301 × 6073 · 16.9 MB</span>
-</a>
-<a class="interaction-6" href="https://planetarycouncil.org/all.jpg" rel="noopener" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px;border-bottom:1px solid var(--pc-line);color:var(--pc-ink);" target="_blank">
-<span style="font-family:var(--pc-head);font-weight:600;font-size:17px;">All<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);white-space:nowrap;">13780 × 12345 · 60.2 MB</span>
-</a>
+<p style="margin:0 0 22px;font-size:15.5px;line-height:1.55;color:var(--pc-dim);max-width:62ch;">Large-format, print-ready files. Click any collage to look around — arrows, swipe, or Escape to close.</p>
+<div class="pc-collage-grid">
+<button type="button" data-full="uploads/collages/simple-lg.webp" data-orig="simple.jpg" data-title="Simple" data-meta="3072 × 3072 · 5.7 MB"><img alt="Simple" decoding="async" loading="lazy" src="uploads/collages/simple-thumb.webp"/><span class="pc-collage-meta">Simple</span><span class="pc-collage-size">3072 × 3072 · 5.7 MB</span></button><button type="button" data-full="uploads/collages/singularity-lg.webp" data-orig="singularity.jpg" data-title="Singularity" data-meta="5118 × 4089 · 6.1 MB"><img alt="Singularity" decoding="async" loading="lazy" src="uploads/collages/singularity-thumb.webp"/><span class="pc-collage-meta">Singularity</span><span class="pc-collage-size">5118 × 4089 · 6.1 MB</span></button><button type="button" data-full="uploads/collages/realism-lg.webp" data-orig="realism.jpg" data-title="Meme realism" data-meta="5427 × 3567 · 10.3 MB"><img alt="Meme realism" decoding="async" loading="lazy" src="uploads/collages/realism-thumb.webp"/><span class="pc-collage-meta">Meme realism</span><span class="pc-collage-size">5427 × 3567 · 10.3 MB</span></button><button type="button" data-full="uploads/collages/vibe-lg.webp" data-orig="vibe.jpg" data-title="Vibe" data-meta="4890 × 4486 · 13.5 MB"><img alt="Vibe" decoding="async" loading="lazy" src="uploads/collages/vibe-thumb.webp"/><span class="pc-collage-meta">Vibe</span><span class="pc-collage-size">4890 × 4486 · 13.5 MB</span></button><button type="button" data-full="uploads/collages/collage-lg.webp" data-orig="collage.jpg" data-title="Collage" data-meta="8890 × 6600 · 30.6 MB"><img alt="Collage" decoding="async" loading="lazy" src="uploads/collages/collage-thumb.webp"/><span class="pc-collage-meta">Collage</span><span class="pc-collage-size">8890 × 6600 · 30.6 MB</span></button><button type="button" data-full="uploads/collages/propaganda-lg.webp" data-orig="propaganda.jpg" data-title="Propaganda" data-meta="6301 × 6073 · 16.9 MB"><img alt="Propaganda" decoding="async" loading="lazy" src="uploads/collages/propaganda-thumb.webp"/><span class="pc-collage-meta">Propaganda</span><span class="pc-collage-size">6301 × 6073 · 16.9 MB</span></button><button type="button" data-full="uploads/collages/all-lg.webp" data-orig="all.jpg" data-title="All" data-meta="13780 × 12345 · 60.2 MB"><img alt="All" decoding="async" loading="lazy" src="uploads/collages/all-thumb.webp"/><span class="pc-collage-meta">All</span><span class="pc-collage-size">13780 × 12345 · 60.2 MB</span></button>
 </div>
-</div>
+<p style="margin:22px 0 0;font-size:15px;line-height:1.55;color:var(--pc-dim);">Also: <a href="https://planetarycouncil.github.io/ministry-of-memes-and-better-propaganda/" rel="noopener" target="_blank">Ministry of Memes and Better Propaganda<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></p>
 </div>
 </section>
 <!-- NOTABLE BLOG POSTS -->
@@ -450,23 +460,11 @@ a:hover{color:var(--pc-accent2);}
 </section>
 <!-- ALIGNED + LINEAGE, condensed -->
 <section id="aligned" style="padding:76px 28px;border-top:1px solid var(--pc-line);">
-<div class="pc-split" style="max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:44px;">
-<div>
+<div style="max-width:1060px;margin:0 auto;">
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:18px;">Aligned initiatives</div>
-<div style="display:flex;flex-direction:column;gap:1px;background:var(--pc-line);border:1px solid var(--pc-line);border-radius:14px;overflow:hidden;">
-<a class="interaction-7" href="https://iefworld.org/PlanetaryCouncil" rel="noopener" style="background:var(--pc-bg);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--pc-ink);" target="_blank">
-<span style="font-size:15.5px;">Institute for Economic Democracy — Planetary Council proposal</span><span style="color:var(--pc-accent);"><svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-</a>
-<a class="interaction-7" href="https://theelders.org/news/un-planetary-council-could-help-tackle-global-climate-and-nature-crisis" rel="noopener" style="background:var(--pc-bg);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--pc-ink);" target="_blank">
-<span style="font-size:15.5px;">The Elders — a UN Planetary Council</span><span style="color:var(--pc-accent);"><svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-</a>
-<a class="interaction-7" href="https://www.flagofplanetearth.com/" rel="noopener" style="background:var(--pc-bg);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--pc-ink);" target="_blank">
-<span style="font-size:15.5px;">The International Flag of Planet Earth</span><span style="color:var(--pc-accent);"><svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-</a>
-</div>
-<p style="margin:18px 0 0;font-size:15px;line-height:1.55;color:var(--pc-dim);max-width:42ch;">We are the original Planetary Council, and we agree with the need for change.</p>
-</div>
-<div>
+<p class="pc-aligned-note" style="margin-top:0;"><a href="https://theelders.org/news/un-planetary-council-could-help-tackle-global-climate-and-nature-crisis" rel="noopener" target="_blank">Planetary Council by The Elders<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></p>
+<p class="pc-aligned-note">We found you as the first result on Google when we searched for Planetary Council. We have very aligned goals. We are on the same team. This is an open invitation.</p>
+<div style="margin-top:48px;">
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:18px;">The invitation</div>
 <p style="margin:0 0 16px;font-size:16.5px;line-height:1.58;color:var(--pc-dim);text-wrap:pretty;">Secretaries-General, presidents and prime ministers past and present, foreign ministers, stewards of capital and of civil society — António Guterres, Ban Ki-moon, Mary Robinson, Lech Wałęsa. Legitimacy is built together.</p>
 <p style="margin:0;font-size:16.5px;line-height:1.58;color:var(--pc-dim);text-wrap:pretty;">We serve a moral lineage: Gandhi, Mandela, Tutu, Barghouti, Annan — and the teachers of every people, held in one collective consciousness.</p>
@@ -482,16 +480,26 @@ a:hover{color:var(--pc-accent2);}
 <h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(28px,4.2vw,52px);line-height:1.03;letter-spacing:-0.03em;margin:0 0 18px;text-wrap:balance;">Planetary Council is activated</h2>
 <p style="font-size:clamp(16px,1.5vw,20px);line-height:1.55;color:var(--pc-dim);margin:0 auto 32px;max-width:44ch;">We are building the future starting in the present</p>
 <div style="max-width:480px;margin:0 auto;"><iframe height="320" loading="lazy" src="https://planetarycouncil.substack.com/embed" style="display:block;width:100%;max-width:480px;height:320px;border:1px solid var(--pc-line);border-radius:12px;background:rgba(255,255,255,0.7);" title="Subscribe to the Planetary Council newsletter" width="480"></iframe></div>
-
+<div class="pc-join-invite">
+<p style="margin:0 0 18px;">This is an open invitation to join.</p>
+<a class="pc-vote" href="/vote/">Vote</a>
+</div>
 </div>
 </section>
-<footer id="footer" style="padding:36px 28px;border-top:1px solid var(--pc-line);"><nav aria-label="Social and contact links" class="footer-links"><a aria-label="Twitter" href="https://twitter.com/PlanetCouncil" rel="noopener" target="_blank" title="Twitter"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723 9.99 9.99 0 0 1-3.127 1.195 4.916 4.916 0 0 0-8.384 4.482A13.944 13.944 0 0 1 1.64 3.162a4.916 4.916 0 0 0 1.523 6.558A4.903 4.903 0 0 1 .935 9.1v.061a4.917 4.917 0 0 0 3.946 4.818 4.935 4.935 0 0 1-2.224.084 4.918 4.918 0 0 0 4.588 3.416A9.868 9.868 0 0 1 0 19.514a13.943 13.943 0 0 0 7.548 2.212c9.057 0 14.01-7.503 14.01-14.01 0-.213-.005-.425-.014-.636a10.013 10.013 0 0 0 2.46-2.548z" fill="currentColor"></path></svg></a><a aria-label="Telegram" href="https://t.me/PlanetaryCouncil" rel="noopener" target="_blank" title="Telegram"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="currentColor" r="12"></circle><path d="m5.1 11.5 13.1-5.1c.6-.2 1 .1.8.9l-2.2 10.4c-.2.7-.6.9-1.2.5l-3.4-2.5-1.6 1.6c-.2.2-.3.3-.6.3l.2-3.4 6.3-5.7c.3-.3-.1-.4-.4-.2l-7.8 4.9-3.3-1c-.7-.2-.7-.7.1-.7z" fill="var(--pc-bg)"></path></svg></a><a aria-label="GitHub" href="https://github.com/PlanetaryCouncil" rel="noopener" target="_blank" title="GitHub"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.386-1.333-1.755-1.333-1.755-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3-.405c1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.627-5.373-12-12-12" fill="currentColor"></path></svg></a><a aria-label="Email Planetary Council" href="mailto:PlanetaryCouncil@protonmail.com" title="PlanetaryCouncil@protonmail.com"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect fill="none" height="16" rx="1.5" stroke="currentColor" stroke-width="2" width="20" x="2" y="4"></rect><path d="m3 6 7.7 6.5a2 2 0 0 0 2.6 0L21 6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path></svg></a></nav>
-<div style="max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between;font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--pc-dim);">
-<span>© Planetary Council · One planet, one civilisation, one future</span>
-<span>Put together by <a href="https://marsrobertson.com" rel="noopener" target="_blank">Mars Robertson</a></span>
+<footer id="footer" style="padding:36px 28px;border-top:1px solid var(--pc-line);"><nav aria-label="Social and contact links" class="footer-links"><a aria-label="Twitter" href="https://twitter.com/PlanetCouncil" rel="noopener" target="_blank" title="Twitter"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723 9.99 9.99 0 0 1-3.127 1.195 4.916 4.916 0 0 0-8.384 4.482A13.944 13.944 0 0 1 1.64 3.162a4.916 4.916 0 0 0 1.523 6.558A4.903 4.903 0 0 1 .935 9.1v.061a4.917 4.917 0 0 0 3.946 4.818 4.935 4.935 0 0 1-2.224.084 4.918 4.918 0 0 0 4.588 3.416A9.868 9.868 0 0 1 0 19.514a13.943 13.943 0 0 0 7.548 2.212c9.057 0 14.01-7.503 14.01-14.01 0-.213-.005-.425-.014-.636a10.013 10.013 0 0 0 2.46-2.548z" fill="currentColor"></path></svg></a><a aria-label="Instagram" href="https://www.instagram.com/planetarycouncil/" rel="noopener" target="_blank" title="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect fill="none" height="18" rx="5" stroke="currentColor" stroke-width="2" width="18" x="3" y="3"></rect><circle cx="12" cy="12" fill="none" r="4" stroke="currentColor" stroke-width="2"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r="1.15"></circle></svg></a><a aria-label="Telegram" href="https://t.me/PlanetaryCouncil" rel="noopener" target="_blank" title="Telegram"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="currentColor" r="12"></circle><path d="m5.1 11.5 13.1-5.1c.6-.2 1 .1.8.9l-2.2 10.4c-.2.7-.6.9-1.2.5l-3.4-2.5-1.6 1.6c-.2.2-.3.3-.6.3l.2-3.4 6.3-5.7c.3-.3-.1-.4-.4-.2l-7.8 4.9-3.3-1c-.7-.2-.7-.7.1-.7z" fill="var(--pc-bg)"></path></svg></a><a aria-label="GitHub" href="https://github.com/PlanetaryCouncil" rel="noopener" target="_blank" title="GitHub"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.386-1.333-1.755-1.333-1.755-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3-.405c1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.627-5.373-12-12-12" fill="currentColor"></path></svg></a><a aria-label="Email Planetary Council" href="mailto:PlanetaryCouncil@protonmail.com" title="PlanetaryCouncil@protonmail.com"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect fill="none" height="16" rx="1.5" stroke="currentColor" stroke-width="2" width="20" x="2" y="4"></rect><path d="m3 6 7.7 6.5a2 2 0 0 0 2.6 0L21 6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path></svg></a></nav>
+<div class="pc-footer-sig">
+<span>© Planetary Council · Peace · Justice · Climate</span>
+<span>This is an open invitation to join. <a href="/vote/">Vote</a></span>
 </div>
 </footer>
 </div>
+</div>
+<div aria-hidden="true" aria-label="Collage viewer" class="pc-lb" id="pc-lightbox" role="dialog">
+<button aria-label="Close" class="pc-lb-btn pc-lb-x" type="button">×</button>
+<button aria-label="Previous collage" class="pc-lb-btn pc-lb-prev" type="button">‹</button>
+<img alt="" class="pc-lb-img"/>
+<button aria-label="Next collage" class="pc-lb-btn pc-lb-next" type="button">›</button>
+<div class="pc-lb-cap"></div>
 </div>
 <script>
 (function(){
@@ -508,6 +516,55 @@ box.addEventListener('mouseleave',function(){paused=false;});
 var dir=+box.dataset.auto||1;if(dir<0)requestAnimationFrame(function(){t.scrollLeft=t.scrollWidth;});
 if(!still)setInterval(function(){if(!paused&&!document.hidden)step(dir);},+box.dataset.interval||3000);
 });
+})();
+(function(){
+var box=document.getElementById('pc-lightbox');
+if(!box)return;
+var items=Array.prototype.slice.call(document.querySelectorAll('#collages .pc-collage-grid button[data-full]'));
+var img=box.querySelector('img');
+var cap=box.querySelector('.pc-lb-cap');
+var i=0,startX=0,openFocus=null;
+function show(n){
+i=(n+items.length)%items.length;
+var b=items[i];
+img.src=b.getAttribute('data-full');
+img.alt=b.getAttribute('data-title')||'';
+var title=b.getAttribute('data-title')||'';
+var meta=b.getAttribute('data-meta')||'';
+var orig=b.getAttribute('data-orig')||'';
+cap.innerHTML='<strong>'+title+'</strong>'+(meta?' · '+meta:'')+(orig?' · <a href="'+orig+'" rel="noopener" target="_blank">Download original</a>':'');
+}
+function openAt(n){
+openFocus=document.activeElement;
+show(n);
+box.classList.add('on');
+box.setAttribute('aria-hidden','false');
+document.body.style.overflow='hidden';
+box.querySelector('.pc-lb-x').focus();
+}
+function close(){
+box.classList.remove('on');
+box.setAttribute('aria-hidden','true');
+document.body.style.overflow='';
+if(openFocus&&openFocus.focus)openFocus.focus();
+}
+items.forEach(function(b,n){b.addEventListener('click',function(){openAt(n);});});
+box.querySelector('.pc-lb-x').addEventListener('click',close);
+box.querySelector('.pc-lb-prev').addEventListener('click',function(){show(i-1);});
+box.querySelector('.pc-lb-next').addEventListener('click',function(){show(i+1);});
+box.addEventListener('click',function(e){if(e.target===box)close();});
+document.addEventListener('keydown',function(e){
+if(!box.classList.contains('on'))return;
+if(e.key==='Escape')close();
+if(e.key==='ArrowLeft')show(i-1);
+if(e.key==='ArrowRight')show(i+1);
+});
+box.addEventListener('touchstart',function(e){startX=e.changedTouches[0].clientX;},{passive:true});
+box.addEventListener('touchend',function(e){
+if(!box.classList.contains('on'))return;
+var dx=e.changedTouches[0].clientX-startX;
+if(Math.abs(dx)>40){if(dx<0)show(i+1);else show(i-1);}
+},{passive:true});
 })();
 </script>
 </body>
