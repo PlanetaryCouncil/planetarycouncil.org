@@ -85,10 +85,23 @@
 .pc-chrome-vote:hover { background: var(--pc-chrome-vote-hover); color: #fff !important; }
 
 .pc-chrome-footer {
+  position: relative;
+  z-index: 60;
   padding: 36px 28px 44px;
   border-top: 1px solid var(--pc-chrome-line);
   background: var(--pc-chrome-bg);
   color: var(--pc-chrome-dim);
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+.pc-chrome-footer p,
+.pc-chrome-footer div {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  color: inherit;
 }
 .pc-chrome-socials {
   display: flex;
