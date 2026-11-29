@@ -79,7 +79,7 @@
   display: inline-flex;
   align-items: center;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--pc-chrome-vote);
   color: #fff !important;
   font-family: var(--pc-chrome-sans);
