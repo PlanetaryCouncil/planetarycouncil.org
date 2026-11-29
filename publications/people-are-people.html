@@ -194,9 +194,11 @@ blockquote.opening{font-size:clamp(1.6rem, 5vw, 2.2rem); margin:0 0 18px}
 </style>
 <style>.panel{border-color:var(--rule)} .row[open] > summary, .row.active > summary{background:var(--gold-soft); box-shadow:inset 3px 0 0 var(--blue)} .exp,.pdetail{background:var(--gold-soft)} .track{border-radius:999px} .pbar{background:#f2f8ff}</style>
 <style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
+<link href="/js/site-chrome.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="pc-pillars-strip"><div><span class="pc-pillars">Peace · Justice · Climate</span></div></div>
+<div id="pc-site-header"></div>
+<noscript><div class="pc-chrome-noscript">Planetary Council · Peace · Justice · Climate · <a href="/vote/">Vote</a> · <a href="https://planetarycouncil.substack.com">Subscribe on Substack</a></div></noscript>
 
 <div class="band sky"><div class="wrap">
 <header>
@@ -467,10 +469,7 @@ blockquote.opening{font-size:clamp(1.6rem, 5vw, 2.2rem); margin:0 0 18px}
   <p>Every quote links to its source. The page was fact-checked over many rounds by ChatGPT, Claude, Gemini, Grok, Perplexity, DeepSeek, Mistral, Kimi and Qwen. AI checks help, but they are not proof. Found a mistake? Say so at <a href="https://planetarycouncil.org">planetarycouncil.org</a>; feedback from Israeli readers is especially welcome.</p>
 </section>
 
-<footer class="site-footer">
-  <p class="footer-links"><a href="https://planetarycouncil.org">planetarycouncil.org</a> · <a href="https://independenttribunal.org">independenttribunal.org</a> · <a href="https://basex.com">basex.com</a></p>
-  <p>Part of the planetary regeneration in the age of exponential AI.</p>
-</footer>
+<div id="pc-site-footer"></div>
 </div></div>
 <script>
 (function(){
@@ -497,5 +496,6 @@ blockquote.opening{font-size:clamp(1.6rem, 5vw, 2.2rem); margin:0 0 18px}
   });
 })();
 </script>
+<script src="/js/site-chrome.js" defer></script>
 </body>
 </html>

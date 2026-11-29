@@ -712,6 +712,7 @@ footer.site span { color: var(--muted); opacity: .7; }
 }
 </style>
 <style id="pc-pillars-css">.pc-bar-inner{flex-wrap:wrap;row-gap:6px;column-gap:16px;}.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
+<link href="/js/site-chrome.css" rel="stylesheet"/>
 </head>
 <body style="background:#eef6ff;">
 <div class="page" id="site-root">
@@ -722,19 +723,9 @@ footer.site span { color: var(--muted); opacity: .7; }
   </div>
   <div class="pc-content">
 
-  <header class="pc-bar">
-    <div class="pc-bar-inner">
-      <a class="pc-logo" href="https://planetarycouncil.org/">
-        <span class="pc-logo-mark">
-          <svg height="28" viewBox="0 0 200 200" width="28" aria-hidden="true"><g fill="none" stroke="var(--pc-accent)" stroke-width="4"><circle cx="100" cy="100" r="34"></circle><circle cx="134" cy="100" r="34"></circle><circle cx="66" cy="100" r="34"></circle><circle cx="117" cy="70.6" r="34"></circle><circle cx="117" cy="129.4" r="34"></circle><circle cx="83" cy="70.6" r="34"></circle><circle cx="83" cy="129.4" r="34"></circle></g></svg>
-        </span>
-        <span class="pc-logo-name">Planetary Council</span>
-      </a>
-      <span class="pc-pillars" style="margin-left:auto;">Peace · Justice · Climate</span>
-    </div>
-  </header>
-
-  <header class="hero">
+  <div id="pc-site-header"></div>
+<noscript><div class="pc-chrome-noscript">Planetary Council · Peace · Justice · Climate · <a href="/vote/">Vote</a> · <a href="https://planetarycouncil.substack.com">Subscribe on Substack</a></div></noscript>
+<header class="hero">
     <h1>
       <span class="kicker">Solutions are</span>
       <span class="big">easy</span>
@@ -796,12 +787,8 @@ footer.site span { color: var(--muted); opacity: .7; }
 
 
 
-    <footer class="site">
-      <a href="https://planetarycouncil.org/">About</a>
-      <a href="/vote/legacy/">Legacy vote</a>
-      <a href="https://github.com/PlanetaryCouncil/planetarycouncil.org" target="_blank" rel="noopener">Source</a>
-      <span>PlanetaryCouncil.org</span>
-    </footer>
+    <div data-pc-footer-extra hidden><a href="/vote/legacy/">Legacy vote</a> · <a href="https://github.com/PlanetaryCouncil/planetarycouncil.org" target="_blank" rel="noopener">Source</a></div>
+<div id="pc-site-footer"></div>
   </main>
   </div><!-- /.pc-content -->
 </div>
@@ -2071,5 +2058,6 @@ window.__PC_VOTE__ = {
   parseEncoded: parseEncoded
 };
 </script>
+<script src="/js/site-chrome.js" defer></script>
 </body>
 </html>

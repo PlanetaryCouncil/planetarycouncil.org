@@ -115,8 +115,15 @@
   @media (max-width:680px){#transport{grid-template-columns:1fr auto;gap:6px}#seek{grid-column:1/-1;grid-row:1}.transportButtons{grid-column:2}#time{grid-column:1;grid-row:2;text-align:left}#transport button{padding:7px 8px}}
   @media (prefers-reduced-motion:reduce){#mediaShell::after{animation:none}}
 </style>
+<link href="/js/site-chrome.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 </head>
 <body>
+<div id="pc-site-header"></div>
+<noscript><div class="pc-chrome-noscript">Planetary Council · Peace · Justice · Climate · <a href="/vote/">Vote</a> · <a href="https://planetarycouncil.substack.com">Subscribe on Substack</a></div></noscript>
+
 <div id="webgl"></div><canvas id="fx"></canvas><div id="wash"></div>
 <audio id="masterAudio" preload="auto" aria-hidden="true"></audio>
 
@@ -686,5 +693,7 @@ loadMenu();
 
 preload();
 </script>
+<script src="/js/site-chrome.js" defer></script>
+<div id="pc-site-footer"></div>
 </body>
 </html>

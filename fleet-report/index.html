@@ -131,8 +131,15 @@
   }
 </style>
 
+<link href="/js/site-chrome.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 </head>
 <body>
+<div id="pc-site-header"></div>
+<noscript><div class="pc-chrome-noscript">Planetary Council · Peace · Justice · Climate · <a href="/vote/">Vote</a> · <a href="https://planetarycouncil.substack.com">Subscribe on Substack</a></div></noscript>
+
 <div class="wrap">
 
   <header>
@@ -338,5 +345,7 @@ fetch("./daily.json", {cache: "no-store"})
   })
   .catch(() => {});
 </script>
+<script src="/js/site-chrome.js" defer></script>
+<div id="pc-site-footer"></div>
 </body>
 </html>

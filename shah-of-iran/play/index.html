@@ -227,8 +227,15 @@ footer { font-size: .82rem; color: var(--muted); display: grid; gap: 6px; border
 .proto b{font-weight:600;}
 </style>
 <style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
+<link href="/js/site-chrome.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 </head>
 <body>
+<div id="pc-site-header"></div>
+<noscript><div class="pc-chrome-noscript">Planetary Council · Peace · Justice · Climate · <a href="/vote/">Vote</a> · <a href="https://planetarycouncil.substack.com">Subscribe on Substack</a></div></noscript>
+
 <div class="pc-bgl" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 <div class="wrap">
   <div style="display:grid;gap:14px"><div class="pc-top"><p style="margin:0"><a href="/shah-of-iran/" style="color:inherit">&larr; Shah of Iran</a> &middot; <a href="/" style="color:inherit">Planetary Council</a></p><span class="pc-pillars" style="margin-left:auto;">Peace · Justice · Climate</span></div>
@@ -1123,5 +1130,7 @@ window.claude?.hot?.snapshot?.(() => ({ state }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 })();
 </script>
+<script src="/js/site-chrome.js" defer></script>
+<div id="pc-site-footer"></div>
 </body>
 </html>
