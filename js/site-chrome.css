@@ -22,6 +22,12 @@
   position: sticky;
   top: 0;
   z-index: 60;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  font-size: 16px;
+  line-height: normal;
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   background: color-mix(in srgb, var(--pc-chrome-bg) 76%, transparent);
