@@ -150,6 +150,16 @@ a:hover{color:var(--pc-accent2);}
 .pc-collage-grid img{object-position:center top;}
 .pc-collage-dl{align-self:flex-start;padding:7px 14px;border-radius:999px;border:1px solid var(--pc-line);font-size:13px;color:var(--pc-ink);}
 .pc-collage-dl:hover{border-color:var(--pc-accent);}
+
+.pc-game{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin:30px 0 0;}
+.pc-game .pc-seals{margin:0 !important;}
+.pc-game-card{flex:1 1 320px;padding:20px 22px;border-radius:16px;background:#15803d;color:#fff;}
+.pc-game-card p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:#dcfce7;}
+.pc-invite{display:grid;grid-template-columns:1fr minmax(0,550px);gap:24px 32px;align-items:start;margin:28px 0 0;padding:24px;border:1px solid var(--pc-line);border-radius:20px;background:var(--pc-panel);}
+.pc-invite p{margin:0 0 12px;font-size:16px;line-height:1.55;color:var(--pc-dim);max-width:52ch;}
+.pc-invite b{color:var(--pc-ink);}
+.pc-tweet .twitter-tweet{margin:0 !important;}
+@media (max-width:860px){.pc-invite{grid-template-columns:1fr;}}
 </style>
 </head>
 <body style="background:#eef6ff;">
@@ -168,11 +178,7 @@ a:hover{color:var(--pc-accent2);}
 <div style="position:absolute;right:-24px;top:-56px;width:min(42vw,420px);aspect-ratio:1;opacity:calc(var(--pc-rings-op)*0.4);pointer-events:none;animation:pc-spin 120s linear infinite;animation-play-state:var(--pc-play);">
 <svg height="100%" viewbox="0 0 200 200" width="100%"><g fill="none" stroke="var(--pc-accent)" stroke-width="0.8"><circle cx="100" cy="100" r="34"></circle><circle cx="134" cy="100" r="34"></circle><circle cx="66" cy="100" r="34"></circle><circle cx="117" cy="70.6" r="34"></circle><circle cx="117" cy="129.4" r="34"></circle><circle cx="83" cy="70.6" r="34"></circle><circle cx="83" cy="129.4" r="34"></circle></g></svg>
 </div>
-<div style="margin:-56px 0 22px;padding:18px 22px;border-radius:16px;background:#15803d;color:#fff;position:relative;z-index:1;">
-<div style="font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2.4vw,28px);line-height:1.2;">This is a new game. We win when we all win. We are all team human.</div>
-<p style="margin:8px 0 0;font-size:15.5px;line-height:1.5;color:#dcfce7;max-width:72ch;">Old games are win-lose: for someone to win, someone else has to lose. Here everyone who joins adds to the total, so there is only winning. You cannot lose, and we are determined to win.</p>
-</div>
-<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:24px 26px;background:var(--pc-panel);margin:0 0 56px;position:relative;z-index:1;">
+<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:24px 26px;background:var(--pc-panel);margin:-56px 0 56px;position:relative;z-index:1;">
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:10px;">Press release · 1 December 2026</div>
 <h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.12;letter-spacing:-0.02em;margin:0 0 12px;max-width:34ch;text-wrap:balance;">Planetary Council to take part in the Hamas deproscription process</h2>
 <p style="margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--pc-dim);max-width:70ch;text-wrap:pretty;">Planetary Council is likely to take part in the legal process to deproscribe Hamas in the UK, under the Terrorism Act 2000. We have asked, through WhatDoTheyKnow, for the evidence behind the 2021 decision. Our full position is being written in public, and we welcome constructive criticism.</p>
@@ -187,9 +193,24 @@ a:hover{color:var(--pc-accent2);}
 <p style="font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-0.01em;color:var(--pc-ink);margin:0;">Please have your say in the new system</p>
 <a class="pc-vote" href="/vote/">Vote<span style="font-family:'IBM Plex Mono',monospace;">→</span></a>
 </div>
+<div class="pc-game">
 <div class="pc-seals" style="margin:30px 0 0;">
 <a class="pc-seal" href="/vote/?edition=uk" title="Vote in the UK edition and get your badge"><div class="coin"><img alt="I voted UK seal" height="360" src="uploads/seal-uk.webp" width="360"/></div></a>
 <a class="pc-seal" href="/vote/?edition=world" title="Vote in the World edition and get your badge"><div class="coin"><img alt="I voted World seal" height="360" src="uploads/seal-world.webp" width="360"/></div></a>
+</div>
+<div class="pc-game-card">
+<div style="font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2.3vw,26px);line-height:1.2;">This is a new game. We win when we all win. We are all team human.</div>
+<p>Old games are win-lose: for someone to win, someone else has to lose. Here everyone who joins adds to the total, so there is only winning. Vote, get your badge, and invite everyone into the new system.</p>
+</div>
+</div>
+<div class="pc-invite">
+<div>
+<div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:10px;">The invitation</div>
+<h3 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 12px;">Global peace trending all day, every day</h3>
+<p>Retweet with <b>#GlobalPeace #NewSystem #PeacefulRevolution</b>.</p>
+<p>The science and mischief behind self-fulfilling prophecies: when enough people expect something and act as if it is already true, it becomes true. The sociologist Robert K. Merton named the effect in 1948. We are using it for peace.</p>
+</div>
+<div class="pc-tweet"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/MarsitaTheUltra/status/2127575071749492822">See the post by @MarsitaTheUltra on X</a></blockquote></div>
 </div>
 </div>
 </section>
@@ -506,6 +527,7 @@ if(Math.abs(dx)>40){if(dx<0)show(i+1);else show(i-1);}
 },{passive:true});
 })();
 </script>
+<script async charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
 </body>
 </html>
 
