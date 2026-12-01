@@ -65,7 +65,10 @@ blockquote{margin:0 0 6px; font-family:"Spectral", Georgia, serif; font-style:it
 .list li{display:grid; grid-template-columns:7.5rem 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--rule)}
 .list .when{font-family:var(--display); font-weight:700; color:var(--blue)}
 .list p{margin:0}
-.foi-callout{margin:28px 0 0;max-width:62ch;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--cyan);border-radius:8px;padding:18px 20px}
+.foi-pair-wrap{margin:28px 0 0}
+.foi-pair-wrap > .eyebrow{margin:0 0 12px}
+.foi-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.foi-callout{margin:0;max-width:none;height:100%;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--cyan);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column}
 .foi-callout .eyebrow{margin:0 0 8px}
 .foi-callout-lead{margin:0;font-size:1.05rem;line-height:1.45;max-width:none}
 .foi-callout-lead a{color:var(--fg);text-decoration-color:var(--cyan);font-family:var(--display);font-weight:600}
@@ -92,6 +95,7 @@ footer p{margin:0 auto 8px}
   .list li{grid-template-columns:1fr; gap:2px}
   .event{padding:16px}
   .foi-callout{padding:14px 16px}
+  .foi-pair{grid-template-columns:1fr}
 }
 </style>
 <style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
@@ -109,11 +113,21 @@ footer p{margin:0 auto 8px}
   <div class="line"></div>
   <p class="lede">We are likely to take part in the process to deproscribe Hamas in the UK. The wording of our position is being written now, and this page will change as it improves.</p>
   <p class="scope">We are building in public. We welcome criticism, especially constructive criticism. Obstacle-driven development: every objection we hear shapes the next draft.</p>
-  <aside class="foi-callout" aria-label="Freedom of Information request">
+  <div class="foi-pair-wrap">
     <p class="eyebrow">Freedom of Information</p>
-    <p class="foi-callout-lead"><a href="https://www.whatdotheyknow.com/request/hamas_proscription_israel_and_us" rel="noopener" target="_blank">Freedom of Information request: Hamas proscription: Israel and US diplomatic engagement before extending the ban to its political wing</a> — sent to the Foreign, Commonwealth &amp; Development Office on <time datetime="2026-12-01">1 December 2026</time> · Status: awaiting response (normally due by <time datetime="2026-12-31">31 December 2026</time>).</p>
-    <p class="foi-callout-meta">The request asks what diplomatic engagement with Israel and the United States, if any, took place before the UK extended the Hamas ban to its political wing in November 2021.</p>
-  </aside>
+    <div class="foi-pair">
+      <aside class="foi-callout" aria-label="Freedom of Information request to the Home Office">
+        <p class="eyebrow">Home Office</p>
+        <p class="foi-callout-lead"><a href="https://www.whatdotheyknow.com/request/hamas_proscription_2021_evidenti" rel="noopener" target="_blank">Freedom of Information request: Hamas Proscription 2021 - Evidential Basis, Decision-Making Process and Announcement at a Foreign Think Tank</a> — sent to the Home Office on <time datetime="2026-11-30">30 November 2026</time> · Status: awaiting response (normally due by <time datetime="2026-12-30">30 December 2026</time>).</p>
+        <p class="foi-callout-meta">The request asks for the evidential basis and decision-making behind the 2021 decision to proscribe Hamas in full, including the announcement at a foreign think tank.</p>
+      </aside>
+      <aside class="foi-callout" aria-label="Freedom of Information request to the Foreign, Commonwealth and Development Office">
+        <p class="eyebrow">Foreign, Commonwealth &amp; Development Office</p>
+        <p class="foi-callout-lead"><a href="https://www.whatdotheyknow.com/request/hamas_proscription_israel_and_us" rel="noopener" target="_blank">Freedom of Information request: Hamas proscription: Israel and US diplomatic engagement before extending the ban to its political wing</a> — sent to the Foreign, Commonwealth &amp; Development Office on <time datetime="2026-12-01">1 December 2026</time> · Status: awaiting response (normally due by <time datetime="2026-12-31">31 December 2026</time>).</p>
+        <p class="foi-callout-meta">The request asks what diplomatic engagement with Israel and the United States, if any, took place before the UK extended the Hamas ban to its political wing in November 2021.</p>
+      </aside>
+    </div>
+  </div>
 </header>
 </div></div>
 
@@ -123,12 +137,6 @@ footer p{margin:0 auto 8px}
   <h2>A legal process, not a slogan</h2>
   <p>Proscription is set out in the Terrorism Act 2000. Section 4 lets an organisation, or anyone affected by a proscription, apply to the Home Secretary to remove it from the list. If the Home Secretary refuses, Section 5 allows an appeal to the Proscribed Organisations Appeal Commission.</p>
   <p class="fn">Source: <a href="https://www.legislation.gov.uk/ukpga/2000/11/part/II">Terrorism Act 2000, Part II (legislation.gov.uk)</a>.</p>
-</section>
-<section>
-  <p class="eyebrow">Freedom of information</p>
-  <h2>We asked for the evidence</h2>
-  <p>We have asked, through WhatDoTheyKnow, for the evidence behind the 2021 decision to proscribe Hamas in full. The request and any reply are public.</p>
-  <p><a href="https://www.whatdotheyknow.com/request/hamas_proscription_2021_evidenti">Read the request on WhatDoTheyKnow →</a></p>
 </section>
 <section>
   <p class="eyebrow">Our position</p>
