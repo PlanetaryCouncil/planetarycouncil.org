@@ -27,7 +27,7 @@
     email:
       '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect fill="none" height="16" rx="1.5" stroke="currentColor" stroke-width="2" width="20" x="2" y="4"></rect><path d="m3 6 7.7 6.5a2 2 0 0 0 2.6 0L21 6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path></svg>',
     substack:
-      '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18v2.5H3V3zm0 5.25h18V11H3V8.25zM3 13.5 12 21l9-7.5V16L12 23.5 3 16v-2.5z"></path></svg>'
+      '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path></svg>'
   };
 
   function social(label, href, icon, title) {
@@ -73,7 +73,7 @@
       "</nav>" +
       '<p class="pc-chrome-subscribe"><a href="https://planetarycouncil.substack.com" rel="noopener" target="_blank">Subscribe on Substack</a></p>' +
       '<div class="pc-chrome-sig">' +
-      "<span>© Planetary Council · Peace · Justice · Climate</span>" +
+      "<span>No copyright. We are building in public. Everyone is team human.</span>" +
       '<span>This is an open invitation to join. <a href="/vote/">Vote</a></span>' +
       "</div>" +
       '<div class="pc-chrome-extra"></div>' +

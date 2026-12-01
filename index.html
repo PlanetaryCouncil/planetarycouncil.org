@@ -143,10 +143,16 @@ a:hover{color:var(--pc-accent2);}
 @keyframes pc-coin{0%,100%{transform:rotateY(-14deg) rotateX(4deg);}50%{transform:rotateY(14deg) rotateX(-4deg);}}
 @keyframes pc-sheen{0%,55%{transform:translateX(-60%);}100%{transform:translateX(60%);}}
 @media (prefers-reduced-motion:reduce){.pc-seal .coin,.pc-seal .coin::after{animation:none;}}
+
+.pc-collage-grid{align-items:start;}
+.pc-collage-item{display:flex;flex-direction:column;gap:8px;}
+.pc-collage-item button{width:100%;text-align:left;}
+.pc-collage-grid img{object-position:center top;}
+.pc-collage-dl{align-self:flex-start;padding:7px 14px;border-radius:999px;border:1px solid var(--pc-line);font-size:13px;color:var(--pc-ink);}
+.pc-collage-dl:hover{border-color:var(--pc-accent);}
 </style>
 </head>
 <body style="background:#eef6ff;">
-<script src="js/singularity-loader.js" data-content="#site-root"></script>
 <div id="site-root" style="--pc-bg:#eef6ff;--pc-bg2:#ffffff;--pc-ink:#0a1b33;--pc-dim:#45607e;--pc-panel:rgba(255,255,255,0.75);--pc-line:rgba(10,124,255,0.22);--pc-accent:#0a7cff;--pc-accent2:#38c6f4;--pc-head:'Space Grotesk', sans-serif;--pc-grid-op:0.6;--pc-glow-op:1;--pc-rings-op:1;--pc-play:running;position:relative;min-height:100vh;background:var(--pc-bg);color:var(--pc-ink);font-family:'IBM Plex Sans', system-ui, sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;">
 <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
 <div style="position:absolute;inset:0;background:radial-gradient(125% 95% at 82% -5%, var(--pc-bg2), var(--pc-bg) 58%);"></div>
@@ -162,7 +168,11 @@ a:hover{color:var(--pc-accent2);}
 <div style="position:absolute;right:-24px;top:-56px;width:min(42vw,420px);aspect-ratio:1;opacity:calc(var(--pc-rings-op)*0.4);pointer-events:none;animation:pc-spin 120s linear infinite;animation-play-state:var(--pc-play);">
 <svg height="100%" viewbox="0 0 200 200" width="100%"><g fill="none" stroke="var(--pc-accent)" stroke-width="0.8"><circle cx="100" cy="100" r="34"></circle><circle cx="134" cy="100" r="34"></circle><circle cx="66" cy="100" r="34"></circle><circle cx="117" cy="70.6" r="34"></circle><circle cx="117" cy="129.4" r="34"></circle><circle cx="83" cy="70.6" r="34"></circle><circle cx="83" cy="129.4" r="34"></circle></g></svg>
 </div>
-<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:24px 26px;background:var(--pc-panel);margin:-56px 0 56px;position:relative;z-index:1;">
+<div style="margin:-56px 0 22px;padding:18px 22px;border-radius:16px;background:#15803d;color:#fff;position:relative;z-index:1;">
+<div style="font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2.4vw,28px);line-height:1.2;">This is a new game. We win when we all win. We are all team human.</div>
+<p style="margin:8px 0 0;font-size:15.5px;line-height:1.5;color:#dcfce7;max-width:72ch;">Old games are win-lose: for someone to win, someone else has to lose. Here everyone who joins adds to the total, so there is only winning. You cannot lose, and we are determined to win.</p>
+</div>
+<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:24px 26px;background:var(--pc-panel);margin:0 0 56px;position:relative;z-index:1;">
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:10px;">Press release · 1 December 2026</div>
 <h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.12;letter-spacing:-0.02em;margin:0 0 12px;max-width:34ch;text-wrap:balance;">Planetary Council to take part in the Hamas deproscription process</h2>
 <p style="margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--pc-dim);max-width:70ch;text-wrap:pretty;">Planetary Council is likely to take part in the legal process to deproscribe Hamas in the UK, under the Terrorism Act 2000. We have asked, through WhatDoTheyKnow, for the evidence behind the 2021 decision. Our full position is being written in public, and we welcome constructive criticism.</p>
@@ -178,9 +188,8 @@ a:hover{color:var(--pc-accent2);}
 <a class="pc-vote" href="/vote/">Vote<span style="font-family:'IBM Plex Mono',monospace;">→</span></a>
 </div>
 <div class="pc-seals" style="margin:30px 0 0;">
-<a class="pc-seal" href="/vote/?edition=uk" title="Vote in the UK edition and get your badge"><div class="coin"><img alt="I voted UK seal" height="360" src="uploads/seal-uk.webp" width="360"/></div><span>I voted · UK</span></a>
-<a class="pc-seal" href="/vote/?edition=world" title="Vote in the World edition and get your badge"><div class="coin"><img alt="I voted World seal" height="360" src="uploads/seal-world.webp" width="360"/></div><span>I voted · World</span></a>
-<p class="pc-wwww"><b>A new game: win-win-win</b>Old games are win-lose: for someone to win, someone else has to lose. In this game everyone who joins adds to the total, so there is only winning. <strong>We win when we all win.</strong> You cannot lose, and we are determined to win.</p>
+<a class="pc-seal" href="/vote/?edition=uk" title="Vote in the UK edition and get your badge"><div class="coin"><img alt="I voted UK seal" height="360" src="uploads/seal-uk.webp" width="360"/></div></a>
+<a class="pc-seal" href="/vote/?edition=world" title="Vote in the World edition and get your badge"><div class="coin"><img alt="I voted World seal" height="360" src="uploads/seal-world.webp" width="360"/></div></a>
 </div>
 </div>
 </section>
@@ -233,7 +242,7 @@ a:hover{color:var(--pc-accent2);}
 <p style="margin:0;font-size:15px;line-height:1.55;color:var(--pc-dim);text-wrap:pretty;">Planetary governance for a peaceful humanity.</p>
 </div>
 </div>
-<details style="margin-top:34px;border-top:1px solid var(--pc-line);padding-top:18px;">
+<details open style="margin-top:34px;border-top:1px solid var(--pc-line);padding-top:18px;">
 <summary style="cursor:pointer;font-family:var(--pc-head);font-weight:600;font-size:18px;color:var(--pc-accent);">World War III, fought in pieces: the longer version</summary>
 <div style="margin-top:18px;">
 <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">History moves in cycles of order and breakdown, and the world is now deep in a breakdown phase. Russia’s full-scale invasion of Ukraine in February 2022 brought large-scale war between states back to Europe. Elsewhere the fighting spreads through proxies and partners. In Africa’s Sahel, military governments in Mali, Burkina Faso and Niger expelled Western forces and turned to Moscow. Russia first supplied them through the Wagner Group, and later through its replacement, a unit called Africa Corps. The transition from Wagner to Africa Corps marks a shift from a deniable proxy to an official arm of the Russian Ministry of Defence. In the Americas, the United States launched a large-scale military operation early on January 3, 2026, striking sites in Venezuela including in the capital, Caracas. U.S. forces captured Venezuelan President Nicolás Maduro and his wife and removed them from the country. In Iran, a 12-day war with Israel in June 2025 was followed in January 2026 by a crackdown on nationwide protests whose death toll is still unknown.</p>
@@ -242,6 +251,7 @@ a:hover{color:var(--pc-accent2);}
 <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:var(--pc-dim);max-width:72ch;text-wrap:pretty;">Taken together, this is what a world war can look like in the twenty-first century. Two of the three great powers, the United States and Russia, are already directly involved in wars. China, the third, staged its largest-ever military drills around Taiwan in December 2025, rehearsing a blockade. World War III may never be fought as one declared war between great powers. But fought informationally, across feeds, algorithms and narratives, it is already under way, and most people are living through it without fully realising. Seeing this clearly is not pessimism. Peace has to start from an accurate map of where it is missing.</p>
 </div>
 </details>
+<a href="uploads/source-code.webp" rel="noopener" style="display:block;max-width:560px;margin:34px auto 0;" target="_blank"><img alt="You are not merely in the simulation — you are part of its source code" decoding="async" height="1254" loading="lazy" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:14px;display:block;" src="uploads/source-code.webp" width="1254"/></a>
 </div>
 </section>
 <!-- PROJECTS -->
@@ -249,19 +259,9 @@ a:hover{color:var(--pc-accent2);}
 <div style="max-width:1060px;margin:0 auto;">
 <p style="margin:0 0 14px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--pc-dim);line-height:1.7;">We are building in public · We welcome criticism, especially constructive criticism · Obstacle-driven development</p>
 <h2 class="pc-section-title">Projects</h2>
-<div class="pc-key">
-<a href="https://basex.com" rel="noopener" target="_blank">
-<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">Top project · True cost</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:24px;line-height:1.2;">BaseX.com<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<span style="font-size:15px;line-height:1.5;color:var(--pc-dim);">The full cost of a product, externalities included.</span>
-</a>
-<a href="https://independenttribunal.org/" rel="noopener" target="_blank">
-<span style="font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);">Top project · Accountability</span>
-<span style="font-family:var(--pc-head);font-weight:600;font-size:24px;line-height:1.2;">Independent <span style="white-space:nowrap;">Tribunal<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span></span>
-<span style="font-size:15px;line-height:1.5;color:var(--pc-dim);">Independent accountability for crimes against humanity and the planet.</span>
-</a>
-</div>
-<div class="pc-proj" style="margin-top:14px;">
+<div class="pc-proj">
+<a href="https://independenttribunal.org/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Accountability</span><span class="pc-proj-title">Independent Tribunal</span><p>Independent accountability for crimes against humanity and the planet.</p></a>
+<a href="https://basex.com" rel="noopener" target="_blank"><span class="pc-proj-kicker">True cost</span><span class="pc-proj-title">BaseX.com</span><p>The full cost of a product, externalities included.</p></a>
 <a href="/vote/"><span class="pc-proj-kicker">Vote</span><span class="pc-proj-title">Vote</span><p>Cast your vote for planetary governance.</p></a>
 <a href="/gaia/"><span class="pc-proj-kicker">Land commons</span><span class="pc-proj-title">Gaia Land Commons</span><p>Anthropic IPO shares into land held in common, every purchase evaluated on BaseX.com. Water, food and warmth first.</p></a>
 <div class="pc-proj-pair">
@@ -284,8 +284,7 @@ a:hover{color:var(--pc-accent2);}
 <section id="payload" style="padding:20px 28px 60px;">
 <div style="max-width:1060px;margin:0 auto;">
 <div class="pc-cyber">
-<div class="pc-split" style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center;">
-<img alt="You are not merely in the simulation — you are part of its source code" decoding="async" height="1254" loading="lazy" style="width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:14px;display:block;" src="uploads/source-code.webp" width="1254"/>
+<div class="pc-split" style="display:grid;grid-template-columns:1fr;gap:26px;align-items:center;">
 <div style="padding:8px 12px 8px 4px;">
 <h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px;max-width:20ch;">Changing the world through <span class="pc-rotor" aria-label="culture, memes and storytelling"><span aria-hidden="true" class="on">culture</span><span aria-hidden="true">memes</span><span aria-hidden="true">storytelling</span></span></h2>
 <p style="margin:0 0 20px;font-size:16.5px;line-height:1.55;color:#a9bddc;max-width:42ch;text-wrap:pretty;">You are not merely in the simulation: you are part of its source code.<br/><br/>We call this genre the memetic virus: images that enter through the eyes and upgrade thoughtware and heartware. Take them, spread them. No credit needed, no permission required.</p>
@@ -358,9 +357,9 @@ a:hover{color:var(--pc-accent2);}
 <section id="collages" style="padding:60px 28px;border-top:1px solid var(--pc-line);">
 <div style="max-width:1060px;margin:0 auto;">
 <div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:12px;">Collages</div>
-<p style="margin:0 0 22px;font-size:15.5px;line-height:1.55;color:var(--pc-dim);max-width:62ch;">Large-format, print-ready files. Click any collage to look around — arrows, swipe, or Escape to close.</p>
+<p style="margin:0 0 22px;font-size:15.5px;line-height:1.55;color:var(--pc-dim);max-width:62ch;">Large-format, print-ready files. Click any collage to look around, or download it. Feel free to feed them into your AI.</p>
 <div class="pc-collage-grid">
-<button type="button" data-full="uploads/collages/simple-lg.webp" data-orig="simple.jpg" data-title="Simple" data-meta="3072 × 3072 · 5.7 MB"><img alt="Simple" decoding="async" loading="lazy" src="uploads/collages/simple-thumb.webp"/><span class="pc-collage-meta">Simple</span><span class="pc-collage-size">3072 × 3072 · 5.7 MB</span></button><button type="button" data-full="uploads/collages/singularity-lg.webp" data-orig="singularity.jpg" data-title="Singularity" data-meta="5118 × 4089 · 6.1 MB"><img alt="Singularity" decoding="async" loading="lazy" src="uploads/collages/singularity-thumb.webp"/><span class="pc-collage-meta">Singularity</span><span class="pc-collage-size">5118 × 4089 · 6.1 MB</span></button><button type="button" data-full="uploads/collages/realism-lg.webp" data-orig="realism.jpg" data-title="Meme realism" data-meta="5427 × 3567 · 10.3 MB"><img alt="Meme realism" decoding="async" loading="lazy" src="uploads/collages/realism-thumb.webp"/><span class="pc-collage-meta">Meme realism</span><span class="pc-collage-size">5427 × 3567 · 10.3 MB</span></button><button type="button" data-full="uploads/collages/vibe-lg.webp" data-orig="vibe.jpg" data-title="Vibe" data-meta="4890 × 4486 · 13.5 MB"><img alt="Vibe" decoding="async" loading="lazy" src="uploads/collages/vibe-thumb.webp"/><span class="pc-collage-meta">Vibe</span><span class="pc-collage-size">4890 × 4486 · 13.5 MB</span></button><button type="button" data-full="uploads/collages/collage-lg.webp" data-orig="collage.jpg" data-title="Collage" data-meta="8890 × 6600 · 30.6 MB"><img alt="Collage" decoding="async" loading="lazy" src="uploads/collages/collage-thumb.webp"/><span class="pc-collage-meta">Collage</span><span class="pc-collage-size">8890 × 6600 · 30.6 MB</span></button><button type="button" data-full="uploads/collages/propaganda-lg.webp" data-orig="propaganda.jpg" data-title="Propaganda" data-meta="6301 × 6073 · 16.9 MB"><img alt="Propaganda" decoding="async" loading="lazy" src="uploads/collages/propaganda-thumb.webp"/><span class="pc-collage-meta">Propaganda</span><span class="pc-collage-size">6301 × 6073 · 16.9 MB</span></button><button type="button" data-full="uploads/collages/all-lg.webp" data-orig="all.jpg" data-title="All" data-meta="13780 × 12345 · 60.2 MB"><img alt="All" decoding="async" loading="lazy" src="uploads/collages/all-thumb.webp"/><span class="pc-collage-meta">All</span><span class="pc-collage-size">13780 × 12345 · 60.2 MB</span></button>
+<div class="pc-collage-item"><button type="button" data-full="uploads/collages/simple-lg.webp" data-orig="simple.jpg" data-title="Simple" data-meta="3072 × 3072 · 5.7 MB"><img alt="Simple" decoding="async" loading="lazy" src="uploads/collages/simple-thumb.webp"/><span class="pc-collage-meta">Simple</span><span class="pc-collage-size">3072 × 3072 · 5.7 MB</span></button><a class="pc-collage-dl" download href="simple.jpg">Download</a></div><div class="pc-collage-item"><button type="button" data-full="uploads/collages/singularity-lg.webp" data-orig="singularity.jpg" data-title="Singularity" data-meta="5118 × 4089 · 6.1 MB"><img alt="Singularity" decoding="async" loading="lazy" src="uploads/collages/singularity-thumb.webp"/><span class="pc-collage-meta">Singularity</span><span class="pc-collage-size">5118 × 4089 · 6.1 MB</span></button><a class="pc-collage-dl" download href="singularity.jpg">Download</a></div><div class="pc-collage-item"><button type="button" data-full="uploads/collages/realism-lg.webp" data-orig="realism.jpg" data-title="Meme realism" data-meta="5427 × 3567 · 10.3 MB"><img alt="Meme realism" decoding="async" loading="lazy" src="uploads/collages/realism-thumb.webp"/><span class="pc-collage-meta">Meme realism</span><span class="pc-collage-size">5427 × 3567 · 10.3 MB</span></button><a class="pc-collage-dl" download href="realism.jpg">Download</a></div><div class="pc-collage-item"><button type="button" data-full="uploads/collages/vibe-lg.webp" data-orig="vibe.jpg" data-title="Vibe" data-meta="4890 × 4486 · 13.5 MB"><img alt="Vibe" decoding="async" loading="lazy" src="uploads/collages/vibe-thumb.webp"/><span class="pc-collage-meta">Vibe</span><span class="pc-collage-size">4890 × 4486 · 13.5 MB</span></button><a class="pc-collage-dl" download href="vibe.jpg">Download</a></div><div class="pc-collage-item"><button type="button" data-full="uploads/collages/collage-lg.webp" data-orig="collage.jpg" data-title="Collage" data-meta="8890 × 6600 · 30.6 MB"><img alt="Collage" decoding="async" loading="lazy" src="uploads/collages/collage-thumb.webp"/><span class="pc-collage-meta">Collage</span><span class="pc-collage-size">8890 × 6600 · 30.6 MB</span></button><a class="pc-collage-dl" download href="collage.jpg">Download</a></div><div class="pc-collage-item"><button type="button" data-full="uploads/collages/propaganda-lg.webp" data-orig="propaganda.jpg" data-title="Propaganda" data-meta="6301 × 6073 · 16.9 MB"><img alt="Propaganda" decoding="async" loading="lazy" src="uploads/collages/propaganda-thumb.webp"/><span class="pc-collage-meta">Propaganda</span><span class="pc-collage-size">6301 × 6073 · 16.9 MB</span></button><a class="pc-collage-dl" download href="propaganda.jpg">Download</a></div><div class="pc-collage-item"><button type="button" data-full="uploads/collages/all-lg.webp" data-orig="all.jpg" data-title="All" data-meta="13780 × 12345 · 60.2 MB"><img alt="All" decoding="async" loading="lazy" src="uploads/collages/all-thumb.webp"/><span class="pc-collage-meta">All</span><span class="pc-collage-size">13780 × 12345 · 60.2 MB</span></button><a class="pc-collage-dl" download href="all.jpg">Download</a></div>
 </div>
 </div>
 </section>
