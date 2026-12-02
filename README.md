@@ -5,6 +5,10 @@ the right to live, both Israeli and Palestinian.
 
 The site: https://planetarycouncil.org. For agents: https://planetarycouncil.org/llms.txt
 
+## Policy proposals
+
+- [0001: Real-time governance](policies/0001-consensus-ladder.md) — vote first, then apply the consensus ladder and take action at the supported scale. Compatible with the World ballot, with ten priorities and a seven-day pause protocol. Draft for the new system.
+
 # Technical HTML note
 
 Eventually by HTML5 UP

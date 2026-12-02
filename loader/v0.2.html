@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080407">
+<title>New Hope · Loader V0.2</title>
+<style>
+:root{--reveal:4s;--cycle:5s;--beam-spread:1;--beam-opacity:.7;--hue:0deg;--hex-pulse:1.09;--heart-pulse:1.08;--orbit-duration:36s}
+
+/* Critical artwork: keep this style and the SVG before external resources. */
+*{box-sizing:border-box}html,body{margin:0;background:#080407;color:#fff2d6;font-family:system-ui,sans-serif}body{min-height:100svh}button{font:inherit}
+#hope-loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#080407;transition:opacity .18s ease,visibility .18s;pointer-events:none}
+#hope-loader.done{opacity:0;visibility:hidden}.art{width:min(84vw,70svh,660px);overflow:visible}.build{transform-origin:300px 300px;animation:assemble var(--reveal) cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--reveal) * var(--step,0))}.orbit{transform-origin:300px 300px;animation:turn var(--orbit-duration) linear infinite}.counter{animation-direction:reverse;animation-duration:calc(var(--orbit-duration) * 1.33)}.breathe{transform-origin:300px 300px;animation:breathe var(--cycle) ease-in-out infinite}.trace{stroke-dasharray:1200;stroke-dashoffset:1200;animation:trace var(--reveal) ease-out forwards;animation-delay:calc(var(--reveal) * .1)}.light{filter:drop-shadow(0 0 4px #ff3f48)}.spark{animation:glimmer 1.8s ease-in-out infinite alternate}.caption{position:absolute;bottom:15%;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:#ae8995}.caption:after{content:'';display:block;width:32px;height:1px;margin:16px auto;background:#ff764b;animation:bar 1s ease-in-out infinite}
+@keyframes assemble{from{opacity:0;transform:scale(.76) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes trace{to{stroke-dashoffset:0}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes breathe{50%{transform:scale(var(--heart-pulse));opacity:.8}}@keyframes glimmer{to{opacity:.35}}@keyframes bar{50%{transform:scaleX(.3);opacity:.35}}
+header,footer{position:fixed;left:clamp(22px,4vw,64px);right:clamp(22px,4vw,64px);z-index:101;display:flex;justify-content:space-between;align-items:center;gap:20px}header{top:30px}footer{bottom:28px}.brand{font-size:11px;letter-spacing:.22em}.version{color:#9c7f89;font:10px ui-monospace,monospace;letter-spacing:.1em}.note{font:10px ui-monospace,monospace;color:#9c7f89}.controls{display:flex;gap:8px}button{border:1px solid #5c3445;color:#efc8bd;background:#140c12;padding:10px 15px;border-radius:30px;cursor:pointer;font-size:11px}button:hover{border-color:#ff764b}button:focus-visible{outline:2px solid #ffbe73;outline-offset:4px}main{min-height:100svh;display:grid;place-content:center;text-align:center;padding:30px}h1{font-weight:300;font-size:clamp(40px,7vw,80px);letter-spacing:-.05em;margin:0 0 14px}main p{font-size:13px;color:#ae8995}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.trace{stroke-dashoffset:0}}
+@media(max-height:600px){.caption{bottom:17%}.art{width:65svh}}@media(max-width:480px){.note{max-width:130px;line-height:1.6}header{top:22px}.caption{bottom:23%}}
+
+/* V0.2: independent wrappers keep assembly, rotation and breathing additive. */
+.beam-motion,.hex-motion{transform-origin:300px 300px;animation:beam-breathe var(--cycle) ease-in-out infinite}
+.hex-motion{animation-name:hex-breathe}
+@keyframes beam-breathe{0%,100%{transform:scaleY(calc(var(--beam-spread) * .72));opacity:.65}50%{transform:scaleY(var(--beam-spread));opacity:1}}
+@keyframes hex-breathe{50%{transform:scale(var(--hex-pulse))}}
+.paused *{animation-play-state:paused!important}
+#hope-loader{right:300px}.caption{bottom:12%}
+.panel{position:fixed;right:28px;top:96px;bottom:100px;width:254px;z-index:102;overflow:auto;border:1px solid #402333;border-radius:16px;background:#100a0ee8;padding:20px;scrollbar-width:thin;scrollbar-color:#573040 transparent}
+.panel summary{cursor:pointer;font-size:12px;letter-spacing:.12em;color:#ffe0bb}.panel .intro{font-size:11px;line-height:1.7;color:#aa8693;margin:14px 0 20px}.panel fieldset{border:0;border-top:1px solid #36202b;padding:18px 0 6px;margin:0}.panel legend{float:left;width:100%;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#faab84;margin:0 0 15px}.setting{clear:both;margin:0 0 15px}.setting label{display:flex;justify-content:space-between;font-size:11px;color:#d5b5bf}.setting output{font:10px ui-monospace,monospace;color:#f5aa78}input[type=range]{display:block;width:100%;margin:12px 0 0;accent-color:#ff925b;cursor:pointer;height:14px}input:focus-visible{outline:1px solid #ffc56a;outline-offset:4px}.panel button{width:100%;margin-top:8px}.panel .hint{font-size:10px;line-height:1.6;color:#987985}
+@media(max-width:760px){#hope-loader{right:0;bottom:220px}.art{width:min(78vw,54svh)}.caption{bottom:4%;font-size:8px}.panel{top:auto;bottom:86px;left:20px;right:20px;width:auto;max-height:190px;padding:14px 18px}.panel .intro{margin:10px 0}.panel fieldset{padding-top:12px}footer{bottom:20px;left:20px;right:20px}.note{display:none}.controls{width:100%;justify-content:center}header{left:20px;right:20px}.brand{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.beam-motion{transform:scaleY(var(--beam-spread))}}
+</style>
+<body>
+<!-- BEGIN LOADER: static SVG paints without JavaScript. -->
+<div id="hope-loader" role="status" aria-label="Loading">
+<svg class="art" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="fire" x1="170" y1="130" x2="420" y2="465" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcf70"/><stop offset=".4" stop-color="#ff423f"/><stop offset="1" stop-color="#ee0872"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#f81b59" stop-opacity=".19"/><stop offset="1" stop-color="#f81b59" stop-opacity="0"/></radialGradient>
+ <path id="heart" d="M300 378C278 360 220 323 220 279C220 235 272 222 300 258C328 222 380 235 380 279C380 323 322 360 300 378Z"/>
+ <path id="star" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9Z"/>
+</defs>
+<!-- The first light appears before the remaining layers are parsed. -->
+<circle cx="300" cy="300" r="4" fill="#fff4cc"/>
+<circle cx="300" cy="300" r="270" fill="url(#halo)"/>
+<g class="build" style="--step:.0">
+ <path stroke="url(#fire)" opacity=".35" d="M300 30V570M30 300H570"/>
+ <g class="spectrum" style="opacity:var(--beam-opacity);filter:hue-rotate(var(--hue))"><g class="beam-motion">
+<path fill="#8d126e" opacity="0.40" d="M-30 185L170 300L-30 415ZM630 185L430 300L630 415Z"/>
+<path fill="#c80b7e" opacity="0.49" d="M-30 201L170 300L-30 399ZM630 201L430 300L630 399Z"/>
+<path fill="#ee135e" opacity="0.58" d="M-30 217L170 300L-30 383ZM630 217L430 300L630 383Z"/>
+<path fill="#ff4241" opacity="0.67" d="M-30 233L170 300L-30 367ZM630 233L430 300L630 367Z"/>
+<path fill="#ff7e30" opacity="0.76" d="M-30 249L170 300L-30 351ZM630 249L430 300L630 351Z"/>
+<path fill="#ffbd50" opacity="0.85" d="M-30 265L170 300L-30 335ZM630 265L430 300L630 335Z"/>
+<path fill="#fff1bc" opacity="0.94" d="M-30 281L170 300L-30 319ZM630 281L430 300L630 319Z"/>
+</g></g></g>
+<g class="build" style="--step:.15">
+ <g class="orbit" stroke="#ff5262" stroke-width="1">
+  <circle cx="300" cy="300" r="226" stroke="#e6baa4" stroke-opacity=".45" stroke-dasharray="1 6" stroke-linecap="round"/>
+  <ellipse cx="300" cy="300" rx="226" ry="115" transform="rotate(60 300 300)" opacity=".5"/>
+  <ellipse cx="300" cy="300" rx="226" ry="115" transform="rotate(-60 300 300)" opacity=".5"/>
+  <ellipse cx="300" cy="300" rx="226" ry="115" opacity=".5"/>
+  <g fill="#fff4cf" stroke="none"><circle cx="300" cy="74" r="3"/><circle cx="104" cy="413" r="3"/><circle cx="496" cy="413" r="3"/></g>
+ </g>
+</g>
+<g class="build" style="--step:.25">
+ <g class="orbit counter" stroke="#fd2861" stroke-opacity=".3"><path d="M300 62L506 181V419L300 538L94 419V181Z"/><circle cx="300" cy="62" r="4" fill="#ff8d66" stroke="none"/><circle cx="300" cy="538" r="4" fill="#ff8d66" stroke="none"/></g>
+</g>
+<g class="build" style="--step:.1"><g class="hex-motion">
+ <path d="M300 126L451 213V387L300 474L149 387V213ZM300 167L184 234V367L300 433L416 367V234Z" fill="url(#fire)" fill-rule="evenodd" opacity=".2"/>
+ <path d="M300 126L451 213V387L300 474L149 387V213Z" stroke="url(#fire)" stroke-width="2" class="trace light"/>
+ <path d="M300 167L416 234V367L300 433L184 367V234Z" stroke="#ffce95" stroke-width="1.2" class="trace light"/>
+ <path d="M300 126V167M451 213L416 234M451 387L416 367M300 474V433M149 387L184 367M149 213L184 234" stroke="#ff876e" stroke-width="1"/>
+</g>
+</g>
+<g class="build" style="--step:.2"><g class="breathe">
+ <use href="#heart" fill="#8b073d"/>
+ <use href="#heart" fill="#d70850" transform="translate(300 300) scale(.83) translate(-300 -300)"/>
+ <use href="#heart" fill="#fa3544" transform="translate(300 300) scale(.66) translate(-300 -300)"/>
+ <use href="#heart" fill="#ff792e" transform="translate(300 300) scale(.49) translate(-300 -300)"/>
+ <use href="#heart" fill="#ffbb4d" transform="translate(300 300) scale(.33) translate(-300 -300)"/>
+ <use href="#heart" fill="#fff3cc" class="light" transform="translate(300 300) scale(.17) translate(-300 -300)"/>
+</g></g>
+<g class="build light" style="--step:.4" fill="#ffdba3"><use href="#star" x="300" y="74"/><use href="#star" x="300" y="526"/><use href="#star" x="74" y="300"/><use href="#star" x="526" y="300"/></g>
+<g fill="#fa8166" class="spark"><circle cx="124" cy="113" r="1.5"/><circle cx="467" cy="99" r="1"/><circle cx="513" cy="459" r="1.5"/><circle cx="102" cy="486" r="1"/></g>
+</svg>
+<span class="caption" aria-hidden="true">New hope is forming</span>
+</div>
+<!-- END LOADER -->
+<!-- Preview UI only; omit this header/footer/main when embedding. -->
+<header><span class="brand">PLANETARY COUNCIL</span><span class="version">LOADER / V0.2</span></header>
+<main id="content" inert><h1>Ready for a new world.</h1><p>The artwork gives way the moment your app is ready.</p></main>
+<footer><span class="note">INLINE SVG + CSS · ZERO DEPENDENCIES</span><div class="controls"><button id="replay" type="button">Replay</button><button id="pause" type="button" aria-pressed="false">Pause</button><button id="finish" type="button">Finish loading</button></div></footer>
+<aside class="panel" aria-label="Artwork controls"><details open><summary>ARTWORK CONTROLS</summary><p class="intro">Slow down. Watch it form.<br>Adjust each layer while it moves.</p><fieldset><legend>01 · Reveal</legend><div class="setting"><label for="reveal">Assembly time<output id="reveal-value" for="reveal">4 s</output></label><input type="range" id="reveal" min="1" max="12" step="0.5" value="4"></div><div class="setting"><label for="cycle">Breathing cycle<output id="cycle-value" for="cycle">5 s</output></label><input type="range" id="cycle" min="2" max="12" step="0.5" value="5"></div></fieldset><fieldset><legend>02 · Spectrum wings</legend><div class="setting"><label for="spread">Spread<output id="spread-value" for="spread">100%</output></label><input type="range" id="spread" min="40" max="180" step="1" value="100"></div><div class="setting"><label for="opacity">Opacity<output id="opacity-value" for="opacity">70%</output></label><input type="range" id="opacity" min="0" max="100" step="1" value="70"></div><div class="setting"><label for="hue">Colour shift<output id="hue-value" for="hue">0°</output></label><input type="range" id="hue" min="0" max="360" step="1" value="0"></div></fieldset><fieldset><legend>03 · Inner hexagon</legend><div class="setting"><label for="hex">Expansion<output id="hex-value" for="hex">9%</output></label><input type="range" id="hex" min="0" max="20" step="1" value="9"></div></fieldset><fieldset><legend>04 · Heart</legend><div class="setting"><label for="heart-expand">Expansion<output id="heart-expand-value" for="heart-expand">8%</output></label><input type="range" id="heart-expand" min="0" max="20" step="1" value="8"></div></fieldset><fieldset><legend>05 · Orbital rings</legend><div class="setting"><label for="orbit">Rotation period<output id="orbit-value" for="orbit">36 s</output></label><input type="range" id="orbit" min="10" max="100" step="1" value="36"></div></fieldset><p class="hint">Replay to watch the assembly again. Pause freezes the artwork for inspection.</p><button id="reset" type="button">Reset controls</button></details></aside>
+<span id="announcement" role="status" class="sr"></span>
+<script>
+(()=>{
+ const loader=document.getElementById('hope-loader'),content=document.getElementById('content');
+ const pause=document.getElementById('pause'),announcement=document.getElementById('announcement');
+ let paused=false;
+ function setPaused(value){paused=value;loader.classList.toggle('paused',paused);pause.textContent=paused?'Resume':'Pause';pause.setAttribute('aria-pressed',String(paused));}
+ function replay(){setPaused(false);loader.classList.remove('done');loader.removeAttribute('aria-hidden');content.inert=true;announcement.textContent='';loader.getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play();});}
+ window.HopeLoader={finish(){loader.classList.add('done');loader.setAttribute('aria-hidden','true');content.inert=false;announcement.textContent='Ready';}};
+ document.getElementById('finish').onclick=()=>HopeLoader.finish();
+ document.getElementById('replay').onclick=replay;
+ pause.onclick=()=>setPaused(!paused);
+ const settings={reveal:['--reveal',' s',v=>v+'s'],cycle:['--cycle',' s',v=>v+'s'],spread:['--beam-spread','%',v=>v/100],opacity:['--beam-opacity','%',v=>v/100],hue:['--hue','°',v=>v+'deg'],hex:['--hex-pulse','%',v=>1+v/100],'heart-expand':['--heart-pulse','%',v=>1+v/100],orbit:['--orbit-duration',' s',v=>v+'s']};
+ function update(id){const input=document.getElementById(id),[property,unit,convert]=settings[id];document.documentElement.style.setProperty(property,convert(Number(input.value)));document.getElementById(id+'-value').value=input.value+unit;}
+ Object.keys(settings).forEach(id=>document.getElementById(id).addEventListener('input',()=>update(id)));
+ document.getElementById('reset').onclick=()=>{Object.keys(settings).forEach(id=>{const input=document.getElementById(id);input.value=input.defaultValue;update(id);});replay();};
+})();
+</script>
+</body>
+</html>

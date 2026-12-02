@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05010f">
+<title>Follow the White Rabbit · Loader Fable V0.5</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#05010f;color:#f4efff;font-family:system-ui,sans-serif}body{min-height:100svh}button{font:inherit}
+/* critical loader styles */
+#rabbit-loader{position:fixed;inset:0;z-index:100;background:#05010f;overflow:hidden;cursor:pointer}
+#rabbit-loader canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rabbit-loader .rl-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#rabbit-loader.done{visibility:hidden;pointer-events:none}
+.rl-cap{position:absolute;left:0;right:0;bottom:13%;text-align:center;pointer-events:none;text-shadow:0 0 14px #000}
+.rl-cap b{display:block;font-weight:600;font-size:clamp(11px,1.6vw,15px);letter-spacing:.42em;text-transform:uppercase}
+.rl-cap i{display:block;margin-top:8px;font:normal 11px ui-monospace,monospace;letter-spacing:.14em;color:#7dffb0}
+/* preview only */
+header,footer{position:fixed;left:clamp(22px,4vw,64px);right:clamp(22px,4vw,64px);z-index:101;display:flex;justify-content:space-between;align-items:center;gap:20px;pointer-events:none}header{top:26px}footer{bottom:24px}
+.brand{font-size:11px;letter-spacing:.22em}.version,.note{font:10px ui-monospace,monospace;letter-spacing:.1em;color:#b9a8d8}.controls{display:flex;gap:8px;pointer-events:auto}
+button{border:1px solid #57407e;color:#f4efff;background:#120a22;padding:10px 15px;border-radius:30px;cursor:pointer;font-size:11px}button:hover{border-color:#7dffb0}button:focus-visible{outline:2px solid #7dffb0;outline-offset:4px}
+main{min-height:100svh;display:grid;place-content:center;text-align:center;padding:30px}h1{font-weight:300;font-size:clamp(40px,7vw,80px);letter-spacing:-.05em;margin:0 0 14px}main p{font-size:13px;color:#b9a8d8}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<body>
+<!-- BEGIN LOADER -->
+<div id="rabbit-loader" role="status" aria-label="Loading" data-content="#app" data-model="2026-11-15-Meshy_AI_Submarine_Low_Poly_Li_1115043036_texture.glb">
+ <canvas></canvas><div class="rl-flash"></div>
+ <div class="rl-cap" aria-hidden="true"><b>Follow the white rabbit</b><i id="rl-sub">opening portal</i></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const root=document.getElementById('rabbit-loader'),canvas=root.querySelector('canvas'),flash=root.querySelector('.rl-flash'),sub=document.getElementById('rl-sub');
+const content=root.dataset.content?document.querySelector(root.dataset.content):null;if(content)content.inert=true;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,k)=>a+(b-a)*k,smooth=x=>{x=clamp(x);return x*x*(3-2*x)},outCubic=x=>1-Math.pow(1-clamp(x),3);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+/* ---------- stage ---------- */
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x05010f);scene.fog=new THREE.Fog(0x05010f,14,75);
+const camera=new THREE.PerspectiveCamera(50,1,.1,300);
+function resize(){const w=root.clientWidth,h=root.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+scene.add(new THREE.HemisphereLight(0xcfd8ff,0x3a1850,1.3));
+const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.position.set(-3,6,7);scene.add(sun);
+const flat=(color,extra={})=>new THREE.MeshStandardMaterial({color,flatShading:true,roughness:.7,metalness:.05,...extra});
+const glow=(color,opacity=1)=>new THREE.MeshBasicMaterial({color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+
+/* ---------- stars + low-poly planets ---------- */
+{const p=[];for(let i=0;i<1600;i++){const v=V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(50+Math.random()*60);p.push(v.x,v.y,v.z)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xdfe6ff,size:.35,fog:false})))}
+const planets=[[5.6,3.3,-9,1.4,0x1fb6a6],[8.5,-.6,-14,2.1,0xff6a5a,1],[-7,3.8,-11,1.6,0xff9a3c],[-6,-4.6,-7,2.4,0xf2b233],[3.4,-3.6,-3,.55,0x9b4dff]].map(([x,y,z,r,c,ring])=>{
+ const g=new THREE.Group(),geo=new THREE.IcosahedronGeometry(r,1),pa=geo.attributes.position;
+ for(let i=0;i<pa.count;i++){const k=1+(Math.sin(pa.getX(i)*9.1+pa.getY(i)*5.3+pa.getZ(i)*7.7)*.06);pa.setXYZ(i,pa.getX(i)*k,pa.getY(i)*k,pa.getZ(i)*k)}
+ g.add(new THREE.Mesh(geo,flat(c)));
+ if(ring){const rg=new THREE.Mesh(new THREE.RingGeometry(r*1.45,r*2.1,14,1),new THREE.MeshStandardMaterial({color:0xffd9a0,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:.8}));rg.rotation.x=1.25;g.add(rg)}
+ g.position.set(x,y,z);g.rotation.z=.3;scene.add(g);return g});
+
+/* ---------- the matrix tunnel + portal mouth ---------- */
+const MOUTH=V(-2.5,.55,-5),REST=V(1.25,-.75,.6),DIR=REST.clone().sub(MOUTH).normalize(),RD=REST.distanceTo(MOUTH),TR=2.3,TL=70;
+const tunnel=new THREE.Group();tunnel.position.copy(MOUTH);tunnel.lookAt(REST);scene.add(tunnel);          // local +z = out of the portal
+const glyphTex=(()=>{const c=document.createElement('canvas');c.width=512;c.height=1024;const x=c.getContext('2d');x.font='bold 30px ui-monospace,monospace';x.textAlign='center';
+ for(let col=0;col<16;col++){const off=Math.random()*1024,len=8+Math.random()*18|0;for(let r=0;r<32;r++){const k=((r*32+off)%1024)/32,a=clamp(1-k/len);if(a<=0)continue;
+  x.fillStyle=k<1?`rgba(220,255,235,${a})`:`rgba(60,255,150,${a*.85})`;x.fillText(String.fromCharCode(Math.random()<.25?48+Math.random()*10:0x30a0+Math.random()*96),col*32+16,r*32+26)}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,5);t.colorSpace=THREE.SRGBColorSpace;return t})();
+{const g=new THREE.CylinderGeometry(TR,TR,TL,12,1,true);g.rotateX(Math.PI/2);g.translate(0,0,-TL/2);
+ tunnel.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x06231c,side:THREE.BackSide})));
+ const m=glow(0xffffff);m.map=glyphTex;m.side=THREE.BackSide;const gl=new THREE.Mesh(g.clone().scale(.985,.985,1),m);tunnel.add(gl)}
+const rings=[];for(let i=0;i<16;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(TR*.97,.035,4,12),glow(new THREE.Color().setHSL(.42+.06*Math.sin(i),1,.55),.9));tunnel.add(r);rings.push(r)}
+const rim=new THREE.Mesh(new THREE.TorusGeometry(TR+.28,.34,5,12),flat(0x25e6c0,{emissive:0x0a8f78,emissiveIntensity:.9,roughness:.35}));tunnel.add(rim);
+const swirl=[];for(let i=0;i<18;i++){const r=TR+.9+i*.16+Math.random()*.2,a=new THREE.Mesh(new THREE.TorusGeometry(r,.02+Math.random()*.035,4,40,1+Math.random()*3.2),glow(new THREE.Color().setHSL((.76+i*.035)%1,1,.5),.5));
+ a.rotation.z=Math.random()*TAU;a.position.z=-.1-i*.02;a.userData.v=(.25+Math.random()*.7)*(i%2?1:-1);tunnel.add(a);swirl.push(a)}
+const shards=[];for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.TetrahedronGeometry(.16+Math.random()*.2),flat(new THREE.Color().setHSL(.8+Math.random()*.25,1,.6),{emissive:0x50106a}));s.userData={a:Math.random()*TAU,r:TR+1+Math.random()*2.6,v:.1+Math.random()*.3};tunnel.add(s);shards.push(s)}
+const portalLight=new THREE.PointLight(0x35ffc0,90,30);portalLight.position.set(0,0,-1);tunnel.add(portalLight);
+// light-speed streaks, parallel to the tunnel axis
+const streaks=(()=>{const p=[],c=[],col=new THREE.Color();for(let i=0;i<220;i++){const a=Math.random()*TAU,r=3.4+Math.random()*11,z=Math.random()*60,l=1+Math.random()*5;col.setHSL(Math.random(),1,.65);
+  for(const o of[0,-60]){p.push(Math.cos(a)*r,Math.sin(a)*r,z+o,Math.cos(a)*r,Math.sin(a)*r,z+l+o);c.push(col.r,col.g,col.b,0,0,0)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+ const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));tunnel.add(m);return m})();
+
+/* ---------- the yellow submarine (GLB) ---------- */
+const rig=new THREE.Group();scene.add(rig);rig.visible=false;
+const hull=new THREE.Group();rig.add(hull);
+const SUB_SCALE=1.55,SUB_NOSE=-1,DECK=.5;                    // model: long axis = x, 1.9 long, 1.2 tall
+hull.quaternion.setFromUnitVectors(V(SUB_NOSE,0,0),V(DIR.x,DIR.y*.35,DIR.z).normalize());
+let ready=false,readyAt=0;
+function fallbackSub(){const m=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1,3,8),flat(0xffd21f));m.rotation.z=Math.PI/2;const t=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.4,6),flat(0xffc400));t.position.y=.5;const g=new THREE.Group();g.add(m,t);return g}
+function setSub(o){o.scale.setScalar(SUB_SCALE);hull.add(o);ready=true;readyAt=now()}
+new GLTFLoader().load(new URL(root.dataset.model,location.href).href,g=>{g.scene.traverse(o=>{if(o.isMesh&&o.material){o.material.metalness=.15;o.material.roughness=.55}});setSub(g.scene)},
+ e=>{if(e.total&&!ready)sub.textContent='submarine '+Math.round(e.loaded/e.total*100)+'%'},()=>setSub(fallbackSub()));
+
+/* ---------- the white rabbit, low-poly meshes (origin at feet, y up) ---------- */
+const rabbit=new THREE.Group();rabbit.position.set(0,DECK*SUB_SCALE,0);rabbit.scale.setScalar(1.45);rig.add(rabbit);
+const FUR=flat(0xffffff),PINK=flat(0xff8fb8),DARK=flat(0x0b1f15,{emissive:0x1fd080,emissiveIntensity:.35,roughness:.25,metalness:.4}),NOSE=flat(0xff5f9a);
+const part=(geo,mat,p,s,parent=rabbit)=>{const m=new THREE.Mesh(geo,mat);m.position.set(...p);if(s)m.scale.set(...s);parent.add(m);return m};
+const ICO1=new THREE.IcosahedronGeometry(1,1),ICO0=new THREE.IcosahedronGeometry(1,0);
+const torso=new THREE.Group();rabbit.add(torso);
+part(ICO1,FUR,[0,.44,0],[.125,.165,.112],torso);part(ICO0,FUR,[0,.32,-.13],[.055,.055,.055],torso);
+{const s=new THREE.Shape();s.moveTo(0,-.4);s.bezierCurveTo(-.22,-.22,-.5,-.02,-.5,.22);s.bezierCurveTo(-.5,.5,-.14,.56,0,.3);s.bezierCurveTo(.14,.56,.5,.5,.5,.22);s.bezierCurveTo(.5,-.02,.22,-.22,0,-.4);
+ var heart=part(new THREE.ShapeGeometry(s,3),new THREE.MeshBasicMaterial({color:0xff2d55}),[0,.48,.113],[.06,.06,.06],torso)}
+const head=new THREE.Group();head.position.set(0,.72,0);rabbit.add(head);
+part(ICO1,FUR,[0,0,0],[.128,.12,.122],head);part(ICO0,FUR,[0,-.045,.085],[.066,.05,.06],head);part(ICO0,NOSE,[0,-.024,.142],[.02,.02,.02],head);
+part(ICO0,DARK,[-.056,.02,.105],[.052,.036,.024],head);part(ICO0,DARK,[.056,.02,.105],[.052,.036,.024],head);part(new THREE.BoxGeometry(.05,.014,.014),DARK,[0,.026,.122],0,head);
+const ears=[-1,1].map(sd=>{const e=new THREE.Group();e.position.set(sd*.055,.085,-.01);head.add(e);
+ const g=new THREE.CylinderGeometry(.012,.05,.34,4,2);const pa=g.attributes.position;for(let i=0;i<pa.count;i++)if(Math.abs(pa.getY(i))<.01){pa.setX(i,pa.getX(i)*1.75);pa.setZ(i,pa.getZ(i)*1.75)}
+ g.translate(0,.17,0);part(g,FUR,[0,0,0],[1,1,.5],e);part(new THREE.ConeGeometry(.032,.25,3),PINK,[0,.17,.014],[1,1,.3],e);return e});
+const arms=[-1,1].map(sd=>{const a=new THREE.Group();a.position.set(sd*.105,.53,0);rabbit.add(a);
+ const up=new THREE.CylinderGeometry(.038,.03,.13,5);up.translate(0,-.065,0);part(up,FUR,[0,0,0],0,a);
+ const el=new THREE.Group();el.position.set(0,-.13,.02);a.add(el);const lo=new THREE.CylinderGeometry(.03,.026,.12,5);lo.translate(0,-.06,0);part(lo,FUR,[0,0,0],0,el);part(ICO0,FUR,[0,-.13,.01],[.04,.04,.04],el);return{a,el,sd}});
+const legs=[-1,1].map(sd=>{const l=new THREE.Group();l.position.set(sd*.075,0,0);rabbit.add(l);
+ const g=new THREE.CylinderGeometry(.05,.034,.3,5);g.translate(0,.18,0);part(g,FUR,[0,0,.01],0,l);part(ICO0,FUR,[sd*.008,.03,.075],[.042,.03,.075],l);return l});
+function pose(m,t){const s1=Math.sin(t*TAU),s2=Math.sin(t*TAU*2);
+ if(m===0){const k=smooth((s1+1)/2);return[lerp(.45,2.7,k),lerp(1,.05,k),lerp(2.7,.45,k),lerp(.05,1,k)]}
+ if(m===1)return[2.55+.4*s1,.35*s2,2.55-.4*s1,-.35*s2];
+ return[1.15+.55*s2,1.5,1.15-.55*s2,1.5]}
+let jumpAt=-99;
+function dance(t){
+ const s1=Math.sin(t*TAU),s2=Math.sin(t*TAU*2),jp=(t-jumpAt)/.9,air=jp>0&&jp<1,jump=air?Math.sin(Math.PI*jp)*.3:0,spin=air?smooth(jp)*TAU*2:0;
+ const sway=s1*.05,bob=(Math.abs(s1)-1)*.04,seg=Math.floor(t/4),f=smooth((t-seg*4)/.6),A=pose((seg+2)%3,t),B=pose(seg%3,t),ar=A.map((v,i)=>lerp(v,B[i],f));
+ rabbit.position.y=DECK*SUB_SCALE+jump;rabbit.rotation.y=.35+Math.sin(t*.9)*.8+spin;
+ torso.position.set(sway,bob,0);head.position.set(sway*1.7,.72+bob*1.3,0);head.rotation.z=-sway*2;heart.scale.setScalar(.06*(1+.25*Math.abs(s1)));
+ ears.forEach((e,i)=>{const sd=i?1:-1;e.rotation.z=-(sd*.2-Math.sin(t*TAU-.9)*.24+sd*s2*.07-jump*sd*1.2);e.rotation.x=-.2});
+ arms.forEach((o,i)=>{o.a.position.set(sway+o.sd*.105,.53+bob,0);o.a.rotation.z=o.sd*ar[i*2];o.el.rotation.z=o.sd*ar[i*2+1]});
+ legs.forEach((l,i)=>{l.position.y=air?.05:Math.max(0,Math.sin(t*TAU+(i?0:Math.PI)))*.06});
+ if(t-jumpAt>9&&ready)jumpAt=t}
+
+/* ---------- timeline ---------- */
+let t0=performance.now(),raf=0,state='run',exitAt=0,prog=-1,px=0,py=0,cx=0,cy=0,last=0;
+const now=()=>(performance.now()-t0)/1000;
+root.addEventListener('pointermove',e=>{px=e.clientX/root.clientWidth-.5;py=e.clientY/root.clientHeight-.5});
+root.addEventListener('pointerdown',()=>{const t=now();if(t-jumpAt>.9)jumpAt=t});
+function frame(){
+ const t=still?8:now(),dt=Math.min(.05,t-last);last=t;
+ const open=outCubic(t/1.4),ex=state==='exit'?clamp((t-exitAt)/1.1):0,speed=1+ex*ex*14;
+ // portal
+ tunnel.scale.set(open,open,1);glyphTex.offset.y=-t*.5*speed;glyphTex.offset.x=t*.02;
+ rings.forEach((r,i)=>{r.position.z=-TL+((i*TL/16+t*9*speed)%TL);r.rotation.z=t*.3+i});
+ rim.rotation.z=t*.15;swirl.forEach(a=>a.rotation.z+=a.userData.v*dt*speed);
+ shards.forEach(s=>{const u=s.userData;u.a+=u.v*dt;s.position.set(Math.cos(u.a)*u.r,Math.sin(u.a)*u.r,-.3);s.rotation.x+=dt;s.rotation.y+=dt*.7});
+ streaks.position.z=(t*26*speed)%60;streaks.material.opacity=.25+.45*open+ex*.3;
+ portalLight.intensity=90+30*Math.sin(t*3);
+ planets.forEach((p,i)=>p.children[0].rotation.y=t*(.08+i*.03));
+ // submarine: waits for the model, then travels out of the tunnel
+ if(ready){const k=still?1:outCubic((t-Math.max(readyAt,.9))/4),s=lerp(-48,RD,k)+ex*ex*30;rig.visible=true;
+  rig.position.copy(MOUTH).addScaledVector(DIR,s);rig.position.y+=Math.sin(t*1.3)*.07*k;rig.rotation.z=Math.sin(t*.8)*.05;rig.rotation.x=Math.sin(t*1.1)*.03;
+  dance(t);if(state==='run'&&prog<0)sub.textContent=k<.98?'surfacing':'portal stable'}
+ // camera
+ cx+=(px-cx)*.05;cy+=(py-cy)*.05;const wide=camera.aspect<1;
+ camera.position.set(.6+cx*1.6+(wide?.4:0),.35-cy*1+Math.sin(t*.4)*.08,(wide?12.5:7.6)-ex*3);camera.lookAt(-.35+(wide?.2:0),-.1,0);
+ camera.fov=50+ex*ex*55;camera.updateProjectionMatrix();
+ renderer.render(scene,camera);
+ if(state==='exit'){flash.style.opacity=clamp((ex-.45)/.55);if(ex>=1)return end()}
+ if(!still)raf=requestAnimationFrame(frame)}
+function end(){cancelAnimationFrame(raf);state='done';root.classList.add('done');root.setAttribute('aria-hidden','true');if(content)content.inert=false;dispatchEvent(new Event('rabbitloader:done'))}
+function start(){cancelAnimationFrame(raf);t0=performance.now();last=0;jumpAt=-99;if(ready)readyAt=0;state='run';prog=-1;flash.style.opacity=0;root.classList.remove('done');root.removeAttribute('aria-hidden');if(content)content.inert=true;sub.textContent=ready?'surfacing':'opening portal';frame()}
+window.RabbitLoader={
+ finish(o={}){if(state!=='run')return;if(o.instant||still)return end();state='exit';exitAt=now();sub.textContent='jumping to light speed'},
+ progress(v){prog=clamp(+v||0);sub.textContent=Math.round(prog*100)+'%'},
+ replay:start};
+start();
+if(still){const iv=setInterval(()=>{if(ready){clearInterval(iv);frame()}},100)}
+if(root.dataset.auto==='load'){const min=+(root.dataset.min||6)*1000,go=()=>setTimeout(()=>RabbitLoader.finish(),Math.max(0,min-(performance.now()-t0)));document.readyState==='complete'?go():addEventListener('load',go)}
+</script>
+<!-- END LOADER -->
+<!-- Preview UI only; omit when embedding. -->
+<header><span class="brand">PLANETARY COUNCIL</span><span class="version">LOADER / FABLE V0.5</span></header>
+<main id="app"><h1>Ready for a new world.</h1><p>The loader gives way the moment your app is ready.</p></main>
+<footer><span class="note">THREE.JS · 3D SCENE · CLICK = RABBIT JUMP</span><div class="controls"><button id="replay" type="button">Replay</button><button id="finish" type="button">Finish loading</button></div></footer>
+<script>
+document.getElementById('finish').onclick=()=>window.RabbitLoader&&RabbitLoader.finish();
+document.getElementById('replay').onclick=()=>window.RabbitLoader&&RabbitLoader.replay();
+</script>
+</body>
+</html>
