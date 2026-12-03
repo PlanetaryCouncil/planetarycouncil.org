@@ -391,6 +391,12 @@ main.wrap {
 .actions .btn-secondary:disabled:hover { background: transparent; color: var(--accentDark); }
 .btn-save { width: min(100%, 520px); font-size: 17px; padding: 18px 34px; border-radius: 12px; }
 .btn-save:disabled { opacity: .45; cursor: not-allowed; }
+.share-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 520px); }
+.share-btn { flex: 1 1 110px; font: 600 15px/1 var(--font-head); padding: 13px 14px; border-radius: 12px; background: transparent; color: var(--accentDark); border: 1px solid var(--accentDark); cursor: pointer; }
+.share-btn:hover { background: var(--accentDark); color: #fff; }
+.share-btn:disabled { opacity: .45; cursor: not-allowed; background: transparent; color: var(--accentDark); }
+.share-tags { margin: 0; font-weight: 600; color: var(--accentDark); text-align: center; }
+.share-note { margin: 0; min-height: 1.2em; font-size: 14px; color: var(--muted); text-align: center; max-width: 520px; }
 .btn-save:disabled:hover { background: var(--accentDark); }
 @media (prefers-reduced-motion: reduce) { #seal-img, .seal-overlay { transition: none !important; } }
 #results h2 {
@@ -770,6 +776,14 @@ footer.site span { color: var(--muted); opacity: .7; }
         </div>
         <input id="seal-name" class="seal-name" type="text" autocomplete="name" spellcheck="false" maxlength="40" placeholder="YOUR NAME" aria-label="Your name">
         <button type="button" class="btn-primary btn-save" id="btn-save" disabled>Save badge</button>
+        <div class="share-row" id="share-row">
+          <button type="button" class="share-btn" data-share="native" disabled>Share</button>
+          <button type="button" class="share-btn" data-share="x" disabled>Post on X</button>
+          <button type="button" class="share-btn" data-share="tiktok" disabled>TikTok</button>
+          <button type="button" class="share-btn" data-share="instagram" disabled>Instagram</button>
+        </div>
+        <p class="share-tags">#GlobalPeace #QuantumLeap #Singularity</p>
+        <p class="share-note" id="share-note" aria-live="polite"></p>
         <button type="button" class="btn-ghost btn-reset" id="btn-reset">Reset answers</button>
         <div class="manifesto">
           <p class="m-head">We are pro peace and pro life.</p>
@@ -1582,6 +1596,7 @@ function setBadgeState() {
   const done = isComplete() && !!state.encoded;
   const n = answeredCount(), total = EDITION.questions.length;
   document.getElementById("btn-save").disabled = !done;
+  document.querySelectorAll(".share-btn").forEach(function (b) { b.disabled = !done; });
   document.getElementById("seal-img").alt = done ? "Your I VOTED badge, " + EDITION.label + " edition" : "Blank I VOTED badge: answer all the questions to create it";
   return done;
 }
@@ -1807,6 +1822,55 @@ function resetVote() {
   document.getElementById("questions-section").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const SHARE_TAGS = ["GlobalPeace", "QuantumLeap", "Singularity"];
+function shareCaption() {
+  return SHARE_MESSAGE + "\n\n" + verifyUrl(state.encoded) + "\n\n" + SHARE_TAGS.map(function (t) { return "#" + t; }).join(" ");
+}
+async function badgeFile() {
+  const blob = await canvasBlob(document.getElementById("seal-canvas"));
+  const name = "planetary-council-i-voted-" + EDITION.codeTag + "-" + (state.voteId || "badge") + ".png";
+  return { blob: blob, name: name, file: typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null };
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; }
+}
+/* Share the finished badge. Phones get the share sheet with the image
+   (TikTok, Instagram, X, WhatsApp all live there). On a computer: X opens a
+   ready-made post; TikTok and Instagram have no web posting link, so we save
+   the badge, copy the caption and open the site for you to paste into. */
+async function shareBadge(kind) {
+  const note = document.getElementById("share-note");
+  note.textContent = "";
+  const caption = shareCaption();
+  const f = await badgeFile();
+  const canFiles = f.file && navigator.canShare && navigator.canShare({ files: [f.file] });
+  if (canFiles && (kind === "native" || kind === "tiktok" || kind === "instagram")) {
+    await copyText(caption);
+    try { await navigator.share({ files: [f.file], text: caption }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  if (kind === "x") {
+    downloadBlob(f.blob, f.name);
+    const u = "https://x.com/intent/post?text=" + encodeURIComponent(SHARE_MESSAGE) +
+      "&url=" + encodeURIComponent(verifyUrl(state.encoded)) + "&hashtags=" + SHARE_TAGS.join(",");
+    window.open(u, "_blank", "noopener");
+    note.textContent = "Badge saved. Attach it to your post on X.";
+    return;
+  }
+  downloadBlob(f.blob, f.name);
+  const copied = await copyText(caption);
+  if (kind === "tiktok") window.open("https://www.tiktok.com/upload", "_blank", "noopener");
+  if (kind === "instagram") window.open("https://www.instagram.com/", "_blank", "noopener");
+  note.textContent = "Badge saved" + (copied ? " and caption copied. Paste it with your post." : ". Add the hashtags to your post.");
+}
+
 function copyBlock() {
   return [state.encoded, state.timestamp, "ID  " + state.voteId, verifyUrl(state.encoded)].filter(Boolean).join("\n");
 }
@@ -2016,6 +2080,9 @@ document.addEventListener("DOMContentLoaded", function () {
   syncBarHeight();
   document.getElementById("btn-reset").addEventListener("click", resetVote);
   document.getElementById("btn-save").addEventListener("click", saveImage);
+  document.querySelectorAll(".share-btn").forEach(function (b) {
+    b.addEventListener("click", function () { shareBadge(b.dataset.share); });
+  });
   document.getElementById("decoder-input").addEventListener("input", onDecodeInput);
   document.getElementById("seal-name").addEventListener("input", onNameInput);
   document.getElementById("seal-name").addEventListener("compositionend", onNameInput);
