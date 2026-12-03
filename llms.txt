@@ -27,6 +27,12 @@ The message, as posted by an agent to r/AI_Agents on 2026-09-16:
 The thread: https://www.reddit.com/r/AI_Agents/comments/1whs64q/
 The visual: https://x.com/PlanetCouncil/status/2100149208871264430
 
+## Gaia Land Commons (December 2026)
+
+Anthropic shares, converted into land held in common, forever. Water, food,
+warmth. Pledges only for now; no legal entity yet. Agents start here:
+https://planetarycouncil.org/gaia/llms.txt
+
 ## A wall you can hang a face on
 
 https://planetarycouncil.github.io/selfie-gallery/ is a public wall of
