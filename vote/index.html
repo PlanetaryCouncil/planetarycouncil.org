@@ -396,6 +396,7 @@ main.wrap {
 .share-btn:hover { background: var(--accentDark); color: #fff; }
 .share-btn:disabled { opacity: .45; cursor: not-allowed; background: transparent; color: var(--accentDark); }
 .share-tags { margin: 0; font-weight: 600; color: var(--accentDark); text-align: center; }
+.share-privacy { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-align: center; max-width: 460px; }
 .share-note { margin: 0; min-height: 1.2em; font-size: 14px; color: var(--muted); text-align: center; max-width: 520px; }
 .btn-save:disabled:hover { background: var(--accentDark); }
 @media (prefers-reduced-motion: reduce) { #seal-img, .seal-overlay { transition: none !important; } }
@@ -783,6 +784,7 @@ footer.site span { color: var(--muted); opacity: .7; }
           <button type="button" class="share-btn" data-share="instagram" disabled>Instagram</button>
         </div>
         <p class="share-tags">#GlobalPeace #QuantumLeap #Singularity</p>
+        <p class="share-privacy">No tracking, no database. Your vote stays on your device and every shared link is the same. Your post is the public record: its timestamp is your signature.</p>
         <p class="share-note" id="share-note" aria-live="polite"></p>
         <button type="button" class="btn-ghost btn-reset" id="btn-reset">Reset answers</button>
         <div class="manifesto">
@@ -1824,7 +1826,7 @@ function resetVote() {
 
 const SHARE_TAGS = ["GlobalPeace", "QuantumLeap", "Singularity"];
 function shareCaption() {
-  return SHARE_MESSAGE + "\n\n" + verifyUrl(state.encoded) + "\n\n" + SHARE_TAGS.map(function (t) { return "#" + t; }).join(" ");
+  return SHARE_MESSAGE + "\n\n" + SITE_VOTE_URL + "\n\n" + SHARE_TAGS.map(function (t) { return "#" + t; }).join(" ");
 }
 async function badgeFile() {
   const blob = await canvasBlob(document.getElementById("seal-canvas"));
@@ -1859,7 +1861,7 @@ async function shareBadge(kind) {
   if (kind === "x") {
     downloadBlob(f.blob, f.name);
     const u = "https://x.com/intent/post?text=" + encodeURIComponent(SHARE_MESSAGE) +
-      "&url=" + encodeURIComponent(verifyUrl(state.encoded)) + "&hashtags=" + SHARE_TAGS.join(",");
+      "&url=" + encodeURIComponent(SITE_VOTE_URL) + "&hashtags=" + SHARE_TAGS.join(",");
     window.open(u, "_blank", "noopener");
     note.textContent = "Badge saved. Attach it to your post on X.";
     return;
