@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+  <style>
+  text { font-synthesis: none; }
+</style>
+  <title id="title">The Relativity of Sympathy</title>
+  <desc id="desc">A number line from minus 100 to plus 100, with zero as neutrality. Israeli leaders are marked at minus 90 and Hamas leaders at minus 60, both in the negative range. Having more sympathy for one than the other does not imply positive sympathy for either. Less negative does not mean positive. Numerical values are illustrative, not empirical measurements.</desc>
+
+  <rect width="1600" height="1180" fill="#F7F6F2"/>
+
+  <text x="800" y="112" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="54" fill="#0A1B33" letter-spacing="-0.5px">The Relativity of Sympathy</text>
+
+  <text x="800" y="188" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="500" font-size="34" fill="#0A1B33"><tspan>S(A) &gt; S(B) </tspan><tspan font-family="DejaVu Sans, sans-serif" font-size="38" dy="-1">⇏</tspan><tspan> S(A) &gt; 0</tspan></text>
+
+  <!-- Israeli leaders callout, above the marker at x=242 -->
+  <text x="242" y="268" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="22" fill="#0A1B33">Israeli leaders</text>
+  <text x="242" y="296" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="500" font-size="20" fill="#8B3A3A">−90</text>
+  <line x1="242" y1="306" x2="242" y2="404" stroke="#8B3A3A" stroke-width="1.5"/>
+
+  <!-- Neutral, above zero, well clear of the bar -->
+  <text x="800" y="396" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="20" fill="#0A1B33">Neutral</text>
+
+  <!-- Bar: x(-100)=180, x(100)=1420, mid=800, y=422, h=36, hairline y=440
+       x(v)=180+(v+100)*6.2
+       x(-90)=242, x(-60)=428, x(-50)=490, x(50)=1110 -->
+  <defs>
+    <clipPath id="bar-clip">
+      <rect x="180" y="422" width="1240" height="36" rx="4"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bar-clip)">
+  <rect x="180" y="422" width="620" height="36" fill="#C98989"/>
+  <rect x="800" y="422" width="620" height="36" fill="#7DA88A"/>
+  <line x1="180" y1="440" x2="1420" y2="440" stroke="#F7F6F2" stroke-width="2"/>
+  </g>
+  <rect x="180" y="422" width="1240" height="36" rx="4" fill="none" stroke="#0A1B33" stroke-width="1.25" opacity="0.35"/>
+  <line x1="800" y1="422" x2="800" y2="458" stroke="#0A1B33" stroke-width="2.25"/>
+
+  <g stroke="#0A1B33" stroke-width="1.75">
+    <line x1="180" y1="414" x2="180" y2="470"/>
+    <line x1="490" y1="414" x2="490" y2="470"/>
+    <line x1="800" y1="406" x2="800" y2="476"/>
+    <line x1="1110" y1="414" x2="1110" y2="470"/>
+    <line x1="1420" y1="414" x2="1420" y2="470"/>
+  </g>
+
+  <g font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="400" font-size="20" fill="#0A1B33" text-anchor="middle">
+    <text x="180" y="498">−100</text>
+    <text x="490" y="498">−50</text>
+    <text x="800" y="498">0</text>
+    <text x="1110" y="498">50</text>
+    <text x="1420" y="498">100</text>
+  </g>
+
+  <circle cx="242" cy="440" r="13" fill="#8B3A3A" stroke="#F7F6F2" stroke-width="3"/>
+  <circle cx="428" cy="440" r="13" fill="#B06A3C" stroke="#F7F6F2" stroke-width="3"/>
+
+  <!-- Hamas callout below, stem clears the axis numerals (baseline 498, approx height to 502) -->
+  <path d="M428 456 L428 546 L446 546" fill="none" stroke="#B06A3C" stroke-width="1.5"/>
+  <text x="454" y="552" text-anchor="start" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="22" fill="#0A1B33">Hamas leaders</text>
+  <text x="454" y="578" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="500" font-size="20" fill="#B06A3C">−60</text>
+
+  <!-- Range labels, far left and far right, below the Hamas block -->
+  <text x="180" y="640" text-anchor="start" font-family="IBM Plex Sans, sans-serif" font-weight="500" font-size="17" fill="#9A4E4E" letter-spacing="0.06em">NEGATIVE SYMPATHY / ANTIPATHY</text>
+  <text x="1420" y="640" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-weight="500" font-size="17" fill="#4E7A62" letter-spacing="0.06em">POSITIVE SYMPATHY</text>
+
+  <!-- Main explanatory text, two centred lines -->
+  <text x="800" y="740" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="400" font-size="24" fill="#0A1B33">Having more sympathy for Hamas leaders than for Israeli leaders</text>
+  <text x="800" y="774" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="400" font-size="24" fill="#0A1B33">does not imply having positive sympathy for either.</text>
+  <text x="800" y="818" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="400" font-size="24" fill="#0A1B33">Both attitudes can be negative, but to different degrees.</text>
+
+  <line x1="640" y1="880" x2="960" y2="880" stroke="#0A1B33" stroke-width="1" opacity="0.22"/>
+
+  <text x="800" y="950" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="36" fill="#0A1B33" letter-spacing="1.6px">LESS NEGATIVE DOES NOT MEAN POSITIVE.</text>
+
+  <text x="800" y="1004" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="400" font-size="22" fill="#0A1B33">Relative sympathy does not imply absolute sympathy, endorsement or support.</text>
+
+  <text x="800" y="1116" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="400" font-size="15" fill="#5A6A7A">Numerical values are illustrative, not empirical measurements.</text>
+</svg>
