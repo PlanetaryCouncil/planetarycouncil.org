@@ -227,6 +227,98 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   text-transform:uppercase;
   color:var(--muted);
 }
+
+.path-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  align-items:stretch;
+}
+@media (max-width:760px){.path-grid{grid-template-columns:1fr}}
+.path-card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--cyan);
+  border-radius:16px;
+  padding:26px 26px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.path-card .kicker{
+  margin:0;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--blue);
+}
+.path-card h3{
+  margin:0;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.25rem, 2.2vw, 1.55rem);
+  letter-spacing:-0.02em;
+  line-height:1.2;
+}
+.path-card h3 a{color:var(--fg);text-decoration-color:var(--cyan)}
+.path-card h3 a:hover{color:var(--blue)}
+.path-card p{margin:0;font-size:1.02rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.pull-quote{
+  margin:8px 0 0;
+  padding:16px 18px;
+  background:var(--soft);
+  border-left:3px solid var(--cyan);
+  border-radius:4px;
+}
+.pull-quote a{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.25rem;
+  line-height:1.35;
+  color:var(--fg);
+  text-decoration-color:var(--cyan);
+}
+.pull-quote a:hover{color:var(--blue)}
+.note-block{
+  max-width:720px;
+  margin:22px auto 0;
+  text-align:center;
+  font-size:1.02rem;
+  line-height:1.55;
+  color:var(--muted);
+  text-wrap:pretty;
+}
+.principles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+@media (max-width:760px){.principles{grid-template-columns:1fr}}
+.principle{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  padding:22px 22px 20px;
+}
+.principle p{
+  margin:0;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.08rem;
+  line-height:1.35;
+  letter-spacing:-0.02em;
+  text-wrap:pretty;
+}
+.section-lead{
+  margin:-4px auto 22px;
+  max-width:40ch;
+  text-align:center;
+  font-size:1.08rem;
+  line-height:1.5;
+  color:var(--muted);
+  text-wrap:balance;
+}
 @media (max-width:640px){
   body{font-size:17px}
   .hero{padding:48px 0 40px}
@@ -250,9 +342,46 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     </div>
   </header>
 
+  <section class="section" aria-labelledby="path-heading">
+    <div class="wrap">
+      <h2 class="eyebrow" id="path-heading">The path</h2>
+      <div class="path-grid">
+        <article class="path-card">
+          <p class="kicker">Strategy 1</p>
+          <h3><a href="/">Founder of the Planetary Council</a></h3>
+        </article>
+        <article class="path-card">
+          <p class="kicker">Strategy 2</p>
+          <h3>Educational curriculum for the AI era</h3>
+          <p>Teaching people — both kids and adults — how to read. Mars as a character in a book that unified humanity.</p>
+          <p class="pull-quote"><a href="/singularity.pdf" rel="noopener" target="_blank">“It says in the book”</a></p>
+        </article>
+      </div>
+      <p class="note-block">Backcasting and hyperstition come to mind: the science of self-fulfilling prophecies.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="principles-heading">
+    <div class="wrap">
+      <h2 class="eyebrow" id="principles-heading">Principles</h2>
+      <div class="principles">
+        <article class="principle">
+          <p>The intention is to be approved by each bioregion.</p>
+        </article>
+        <article class="principle">
+          <p>Decentralized governance, but people evolved in tribes.</p>
+        </article>
+        <article class="principle">
+          <p>Healthy checks and balances.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="approved-heading">
     <div class="wrap">
       <h2 class="eyebrow" id="approved-heading">Approved</h2>
+      <p class="section-lead">The intention is to be approved by each bioregion.</p>
       <div class="grid">
         <article class="card">
           <h3>Europe</h3>
