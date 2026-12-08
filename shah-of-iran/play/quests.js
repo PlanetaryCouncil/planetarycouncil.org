@@ -534,6 +534,33 @@ window.QUESTS.push({
   burden: "Neutral ground — you can't play a Miracle Card that hurts another player."
 });
 
+// The Joker (since 2026.5): the layer above the main quest. Its 24 seats are filled by the characters already in play.
+window.QUESTS.push({
+  id: "overlords", type: "role", since: "2026.5", joker: true, title: "The Joker: unify the Council of Overlords",
+  flavor: "Twenty-four hooded Overlords. Get them all to announce you Supreme Leader. Three vetoes and it's over.",
+  facts: "Invented for this game: the Council of Overlords, its 24 seats and the 3-of-24 veto are fiction, and no such body exists. The closest real thing is the UN Security Council, where any one of five permanent members can veto a resolution.",
+  miracles: [
+    { n: "Seat the Council: fill all 24 seats with characters already in play (every title, quest and archetype at the table)", r: ["IMA"], d: 1 },
+    { n: "The Overlord of Truth verifies you are real", r: ["LEG"], d: 2 },
+    { n: "The Overlord of Time runs the long-term simulation, and it comes out good", r: ["TEC"], d: 2 },
+    { n: "The Overlord of Justice signs off: fair to everyone, including the losers", r: ["LEG", "ACC"], d: 3 },
+    { n: "The Overlord of Harmony accepts your peace as proof", r: ["ACC"], d: 2 },
+    { n: "The Overlord of Intelligence, the AI, checks your alignment and says yes", r: ["TEC", "IMA"], d: 3 },
+    { n: "Survive the veto: no three Overlords say no (22 of 24 is enough)", r: ["ACC", "LEG"], d: 3 },
+    { n: "Unanimous: all 24, not even one flag", r: ["ACC", "LEG", "ATT"], d: 3 },
+    { n: "Run a real council of 24 people (a club, a class, a group chat) with the 3-veto rule, and pass one decision", r: ["ACC", "IMA"], d: 2, kind: "lateral" },
+    { n: "Everyone at the table announces everyone else Supreme Leader at the same time. Nobody vetoes", r: ["IMA"], d: 1, kind: "reframe" }
+  ],
+  tiers: [
+    { t: "I", name: "Supreme Leader, unanimous", need: [0, 1, 2, 3, 4, 5, 6, 7], pts: 12 },
+    { t: "II", name: "Supreme Leader", need: [0, 1, 2, 3, 4, 5, 6], pts: 8 },
+    { t: "III", name: "Chair of a real council", need: [8], pts: 4 },
+    { t: "IV", name: "Supreme Leaders, all of us", need: [9], pts: 2 }
+  ],
+  power: "Joker: you unify all the characters. Once per round, borrow any other player's Power for one action.",
+  burden: "Answerable to the Council: announce each attempt first. If any three players object, you can't make it this turn. One objection only flags it, and a flagged attempt needs one extra success."
+});
+
 // The eight archetypes of the main quest: names everyone has heard of.
 window.ARCHETYPES = [
   { name: "MrBeast", role: "The Giver" },
@@ -546,10 +573,11 @@ window.ARCHETYPES = [
   { name: "Kim Jong Un", role: "The Fortress" }
 ];
 
-window.DECK = { edition: "2026.4", asof: "2026-11-12" };
+window.DECK = { edition: "2026.5", asof: "2026-12-08" };
 window.QUESTS.forEach(q => { q.since = q.since || "2026.1"; });
 
 window.REALITY_LOG = [
+  { date: "2026-12-08", edition: "2026.5", note: "The Joker: unify the Council of Overlords. A layer above the main quest: 24 seats, filled by the characters already in play, announce you Supreme Leader. Three vetoes stop it." },
   { date: "2026-11-12", edition: "2026.4", note: "Release. New main quest: Unify humanity as the Ambassador of Peace, with eight archetypes to bring on board." },
   { date: "2026-10-15", edition: "2026.3", note: "Titles become tradable Trophies (the T-shirt rule: you can buy the shirt, not the climb). New quest: Become a Title Tycoon." },
   { date: "2026-10-13", edition: "2026.2", note: "New quest: Make the real world honour a title (real-world perks). Design notes in docs/COLLECTIBLES.md." },

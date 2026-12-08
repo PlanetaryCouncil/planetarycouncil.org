@@ -596,10 +596,10 @@ function drawWheel() {
   wheelItems.forEach((q, i) => {
     const a0 = wheelAngle + i * seg - Math.PI / 2;
     ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, a0, a0 + seg); ctx.closePath();
-    ctx.fillStyle = (q.id === "shah" || q.id === "peace") ? css("--gold") : fills[i % 2]; ctx.fill();
+    ctx.fillStyle = (q.id === "shah" || q.id === "peace" || q.joker) ? css("--gold") : fills[i % 2]; ctx.fill();
     ctx.strokeStyle = css("--line"); ctx.lineWidth = 2; ctx.stroke();
     ctx.save(); ctx.translate(c, c); ctx.rotate(a0 + seg / 2);
-    ctx.fillStyle = (q.id === "shah" || q.id === "peace") ? css("--paper") : ink[i % 2];
+    ctx.fillStyle = (q.id === "shah" || q.id === "peace" || q.joker) ? css("--paper") : ink[i % 2];
     ctx.font = `600 ${n > 14 ? 20 : 25}px "IBM Plex Sans", system-ui, sans-serif`; ctx.textAlign = "right"; ctx.textBaseline = "middle";
     let label = q.title.replace(/^Become (the )?/, "").replace(/^Unify humanity as the /, ""); if (label.length > 26) label = label.slice(0, 25) + "…";
     ctx.fillText(label, r - 24, 0); ctx.restore();
