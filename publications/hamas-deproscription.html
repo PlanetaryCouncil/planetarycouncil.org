@@ -107,6 +107,21 @@ footer p{margin:0 auto 8px}
 #commentary .archive{margin:28px 0}
 .video{position:relative; width:100%; max-width:720px; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--sky); margin:8px 0 16px}
 .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.hearing{margin:28px 0 0;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--cyan);border-radius:8px;padding:20px 22px}
+.hearing .eyebrow{margin:0 0 8px}
+.hearing h2{font-size:clamp(1.35rem, 3.4vw, 1.8rem);margin:0 0 14px}
+.hearing-facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:9rem 1fr;gap:8px 16px;font-size:.98rem;line-height:1.5}
+.hearing-facts dt{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.hearing-facts dd{margin:0}
+.hearing-context{margin:16px 0 0;font-size:.98rem;line-height:1.55;max-width:none}
+.ig-embed{margin:18px auto 0;max-width:540px;width:100%}
+.ig-embed .instagram-media{margin:0 auto !important;min-width:0 !important;width:100% !important;max-width:540px !important}
+.ig-fallback{margin:10px 0 0;text-align:center;font-family:var(--display);font-weight:600;font-size:.95rem}
+@media (max-width:640px){
+  .hearing{padding:16px}
+  .hearing-facts{grid-template-columns:1fr;gap:2px}
+  .hearing-facts dd{margin-bottom:8px}
+}
 @media (max-width:640px){
   .formulation{padding:14px 16px}
   .formula{font-size:1.15rem}
@@ -147,6 +162,26 @@ footer p{margin:0 auto 8px}
     </a>
     <figcaption><a href="https://www.whatdotheyknow.com/request/hamas_proscription_israel_and_us" rel="noopener" target="_blank">Hamas proscription: Israel and US diplomatic engagement before extending the ban to its political wing</a>. Sent to the Foreign, Commonwealth &amp; Development Office on <time datetime="2026-12-01">1 December 2026</time>.</figcaption>
   </figure>
+  <div class="hearing" id="hearing">
+    <p class="eyebrow">Upcoming hearing</p>
+    <h2>POAC, 15–16 December 2026, 10am</h2>
+    <dl class="hearing-facts">
+      <dt>Venue</dt>
+      <dd>Proscribed Organisations Appeal Commission, Field House, 15–25 Bream’s Buildings, London EC4A 1DZ</dd>
+      <dt>Appellant</dt>
+      <dd>Dr Mousa Abu Marzouk</dd>
+      <dt>The hearing</dt>
+      <dd>A hearing to determine the Home Secretary’s application to strike out the appeal.</dd>
+    </dl>
+    <p class="hearing-context">Riverway Law applied to the Home Office on behalf of Hamas in April 2025; the Home Secretary refused that application in July 2025, and an appeal is now before the Proscribed Organisations Appeal Commission (<a href="https://www.cage.ngo/articles/jewish-network-for-palestine-files-third-consecutive-application-to-deproscribe-hamas" rel="noopener" target="_blank">CAGE International</a>). Riverway says that if the Home Secretary wins the strike-out, the appeal ends without the evidence being assessed (<a href="https://x.com/riverwaylaw/status/2130755619573354699" rel="noopener" target="_blank">Riverway to the Sea on X, 9 December 2026</a>).</p>
+    <div class="ig-embed">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgvLBp0osp4/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DgvLBp0osp4/" rel="noopener" target="_blank">“What is she afraid of?” Hamas deproscription appeal — a post by Riverway to the Sea (@riverwaylaw) on Instagram</a>
+      </blockquote>
+      <p class="ig-fallback"><a href="https://www.instagram.com/p/DgvLBp0osp4/" rel="noopener" target="_blank">View the post by @riverwaylaw on Instagram →</a></p>
+    </div>
+    <p class="fn">Hearing details as announced by Riverway to the Sea (@riverwaylaw) on <a href="https://www.instagram.com/p/DgvLBp0osp4/" rel="noopener" target="_blank">Instagram</a>.</p>
+  </div>
   <div class="case-links" id="case">
     <p>The UK deproscription case is set out at <a href="https://hamascase.com/" rel="noopener" target="_blank">hamascase.com</a>, by Riverway Law. See also the <a href="https://jewishnetworkforpalestine.uk/" rel="noopener" target="_blank">Jewish Network for Palestine (JNP)</a>.</p>
     <p class="pdfs">
@@ -257,5 +292,6 @@ footer p{margin:0 auto 8px}
 </div></div>
 <div id="pc-site-footer"></div>
 <script src="/js/site-chrome.js" defer></script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
