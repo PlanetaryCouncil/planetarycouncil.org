@@ -126,6 +126,22 @@ a:hover{color:var(--pc-accent2);}
 .pc-proj-kicker{font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);}
 .pc-proj-title{font-family:var(--pc-head);font-weight:600;font-size:19px;line-height:1.25;}
 .pc-proj p{margin:0;font-size:14.5px;line-height:1.5;color:var(--pc-dim);text-wrap:pretty;}
+.pc-proj > a,.pc-proj > div:not(.pc-proj-pair):not(.pc-proj-group){position:relative;}
+.pc-proj > div#food-reserve{display:flex;flex-direction:column;gap:9px;padding:22px 24px;border-radius:16px;border:1px solid var(--pc-line);background:var(--pc-panel);color:var(--pc-ink);transition:border-color .15s,background .15s;}
+.pc-proj > div#food-reserve:hover{background:#fff;border-color:var(--pc-accent);}
+.pc-proj .pc-pub-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+.pc-proj .pc-pub-actions a{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;font-size:13.5px;color:var(--pc-ink);border:1px solid var(--pc-line);}
+.pc-proj .pc-pub-actions a.pc-pub-primary{background:var(--pc-accent);color:#fff;border-color:transparent;font-weight:600;}
+.pc-proj > a:has(.pc-war){padding-bottom:52px;}
+.pc-war{position:absolute;left:24px;bottom:18px;font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;padding:4px 8px;border-radius:3px;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;line-height:1;}
+.pc-proj-wide{grid-column:1 / -1;border-color:var(--pc-accent) !important;}
+.pc-proj-wide .pc-proj-title{font-size:clamp(22px,2.6vw,30px);}
+.pc-proj-vote{grid-column:1 / -1;border:1.5px solid #15803d !important;}
+.pc-proj-vote .pc-proj-kicker{color:#15803d;}
+.pc-proj-vote .pc-proj-title{font-size:clamp(22px,2.6vw,30px);}
+.pc-proj-group{grid-column:1 / -1;padding:18px 2px 0;}
+.pc-proj-group p{max-width:70ch;margin:6px 0 0;}
+.pc-priority{margin:-8px 0 22px;font-size:16.5px;line-height:1.55;color:var(--pc-dim);max-width:70ch;text-wrap:pretty;}
 .pc-proj-pair{grid-column:1 / -1;border:1px solid var(--pc-line);border-radius:20px;background:var(--pc-panel);padding:18px;display:flex;flex-direction:column;gap:14px;}
 .pc-proj-pair-theme{margin:0;font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--pc-accent);line-height:1.5;}
 .pc-proj-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
@@ -262,12 +278,34 @@ a:hover{color:var(--pc-accent2);}
 <section id="projects" style="padding:20px 28px 40px;">
 <div style="max-width:1060px;margin:0 auto;">
 <p style="margin:0 0 14px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--pc-dim);line-height:1.7;">We are building in public · We welcome criticism, especially constructive criticism · Obstacle-driven development</p>
-<h2 class="pc-section-title">Projects</h2>
-<div class="pc-proj">
-<a href="https://independenttribunal.org/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Accountability</span><span class="pc-proj-title">Independent Tribunal</span><p>Independent accountability for crimes against humanity and the planet.</p></a>
+<h2 class="pc-section-title">Publications and projects</h2>
+<p class="pc-priority">The vote is our primary objective. Climate is a threat multiplier, but right now we are in the middle of the threat: ending war is the absolute priority, so the world can focus on climate. That is why the war work comes first.</p>
+<div class="pc-proj" id="publications">
+<a class="pc-proj-vote" href="/vote/"><span class="pc-proj-kicker">Primary objective</span><span class="pc-proj-title">Vote</span><p>Have your say in the new system. Ten questions, and an I VOTED badge when you finish.</p></a>
+<a class="pc-proj-wide" href="/publications/hamas-deproscription.html"><span class="pc-proj-kicker">Diplomacy · Law · Press release 1 December 2026</span><span class="pc-proj-title">Hamas Deproscription</span><p>We are in the business of global diplomacy, so we need to be able to speak with everyone who is part of the conflict. Planetary Council is taking part in the legal process to deproscribe Hamas in the UK, under the Terrorism Act 2000.</p><span class="pc-war">War</span></a>
+<a id="people-are-people" href="/publications/people-are-people.html"><span class="pc-proj-kicker">Essay · November 2026</span><span class="pc-proj-title">People Are People</span><p>Not neutral. The agenda: educating people who say “it says in the book”. Every tradition already says people are people, in its own words.</p><span class="pc-war">War</span></a>
+<a href="/publications/palestine-we-were-there-first.html"><span class="pc-proj-kicker">Essay</span><span class="pc-proj-title">Palestine: We Were There First</span><p>“We were there first” is used to justify taking land, and taking lives. Nobody alive was first anyway, and the last hundred years matter more than the last three thousand.</p><span class="pc-war">War</span></a>
+<a href="publications/psychology-of-war-crimes-and-genocide.pdf" rel="noopener" target="_blank"><span class="pc-proj-kicker">Research dataset · PDF</span><span class="pc-proj-title">Psychology of War Crimes and Genocide<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>From first principles. A reading copy of the research dataset. Working draft: figures for live conflicts change, so check before quoting.</p><span class="pc-war">War</span></a>
+<a href="https://warcrimes.planetarycouncil.org/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Evidence · separate site</span><span class="pc-proj-title">The War Crimes Safari<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>Documented war crimes in Gaza and the West Bank, every claim dated and sourced, with the official excuses beside them.</p><span class="pc-war">War</span></a>
+<a href="https://independenttribunal.org/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Accountability</span><span class="pc-proj-title">Independent Tribunal</span><p>Independent accountability for crimes against humanity and the planet.</p><span class="pc-war">War</span></a>
+<a href="/medical-doctors-for-palestine.html"><span class="pc-proj-kicker">Solidarity</span><span class="pc-proj-title">Medical Doctors for Palestine</span><p>Independent proof of concept for non-clinical conversations, advocacy and solidarity.</p><span class="pc-war">War</span></a>
+<a href="https://planetarycouncil.github.io/ministry-of-memes-and-better-propaganda/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Ministry of Memes</span><span class="pc-proj-title">Ministry of Memes and Better Propaganda<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>Better propaganda — ending war by changing public perception.</p><span class="pc-war">War</span></a>
+<div class="pc-proj-group"><span class="pc-proj-kicker">Meta-crisis research</span><p>Planetary Council specialises in resolving the meta-crisis: the crises that come from how systems interact, not from any single bad actor. More research is coming.</p></div>
+<a href="/publications/emergent-goal-inversion.html"><span class="pc-proj-kicker">Meta-crisis · Research proposal · December 2026</span><span class="pc-proj-title">Emergent Goal Inversion</span><p>When agents who genuinely share a goal collectively produce its opposite. Individual alignment is not sufficient. Collective alignment must be engineered.</p></a>
+<a href="singularity.pdf" rel="noopener" target="_blank"><span class="pc-proj-kicker">Meta-crisis · Book · PDF</span><span class="pc-proj-title">Singularity Book<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>Meta-singularity, LIFE alignment, metacrisis pressure points.</p></a>
 <a href="https://basex.com" rel="noopener" target="_blank"><span class="pc-proj-kicker">True cost</span><span class="pc-proj-title">BaseX.com</span><p>The full cost of a product, externalities included.</p></a>
-<a href="/vote/"><span class="pc-proj-kicker">Vote</span><span class="pc-proj-title">Vote</span><p>Cast your vote for planetary governance.</p></a>
 <a href="/gaia/"><span class="pc-proj-kicker">Land commons</span><span class="pc-proj-title">Gaia Land Commons</span><p>Anthropic IPO shares into land held in common, every purchase evaluated on BaseX.com. Water, food and warmth first.</p></a>
+<div id="food-reserve">
+<span class="pc-proj-kicker">One-pager · November 2026 · PDF</span>
+<span class="pc-proj-title">Strategic Food Reserve and Food Independence</span>
+<p>Britain has no national food reserve, only just-in-time supply chains running on imported fertiliser, feed and energy. A plan to grow a reliable surplus, make farming a skilled career, and insure the harvest with a national food reserve.</p>
+<div class="pc-pub-actions">
+<a class="pc-pub-primary" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" target="_blank">Read the one-pager (PDF)<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+<a href="https://github.com/planetarycouncil/food-security-climate-regeneration" rel="noopener" target="_blank">Models and evidence<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+</div>
+</div>
+<a href="/shah-of-iran/"><span class="pc-proj-kicker">Game</span><span class="pc-proj-title">Shah of Iran</span><p>A win-win-win game of miracle engineering. There is no impossible, only the number of miracles required.</p></a>
+<a href="https://map.planetarycouncil.org/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Map</span><span class="pc-proj-title">Global revolution threshold<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>How close each region is to the threshold for change.</p></a>
 <div class="pc-proj-pair">
 <p class="pc-proj-pair-theme">Impact is the new wealth. We don’t need more billionaires.</p>
 <div class="pc-proj-pair-grid">
@@ -275,11 +313,6 @@ a:hover{color:var(--pc-accent2);}
 <a href="treaty.html"><span class="pc-proj-kicker">Treaty</span><span class="pc-proj-title">Billionaire Non-Proliferation Treaty</span><p>A hard ceiling on extreme private power, verified in the open. Beyond one billion, we measure success in lives saved and impact generated.</p></a>
 </div>
 </div>
-<a href="/publications/hamas-deproscription.html"><span class="pc-proj-kicker">Law</span><span class="pc-proj-title">Hamas Deproscription</span><p>We are taking part in the process to deproscribe Hamas in the UK. Two Freedom of Information requests have been submitted.</p></a>
-<a href="/medical-doctors-for-palestine.html"><span class="pc-proj-kicker">Solidarity</span><span class="pc-proj-title">Medical Doctors for Palestine</span><p>Independent proof of concept for non-clinical conversations, advocacy and solidarity.</p></a>
-<a href="/shah-of-iran/"><span class="pc-proj-kicker">Game</span><span class="pc-proj-title">Shah of Iran</span><p>A win-win-win game of miracle engineering. There is no impossible, only the number of miracles required.</p></a>
-<a href="https://planetarycouncil.github.io/ministry-of-memes-and-better-propaganda/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Ministry of Memes</span><span class="pc-proj-title">Ministry of Memes and Better Propaganda<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>Better propaganda — ending war by changing public perception.</p></a>
-<a href="https://map.planetarycouncil.org/" rel="noopener" target="_blank"><span class="pc-proj-kicker">Map</span><span class="pc-proj-title">Global revolution threshold<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span><p>How close each region is to the threshold for change.</p></a>
 </div>
 </div>
 </section>
@@ -315,55 +348,7 @@ a:hover{color:var(--pc-accent2);}
 </div>
 </section>
 <!-- PUBLICATIONS -->
-<section id="publications" style="padding:0 28px 60px;">
-<div style="max-width:1060px;margin:0 auto;">
-<h2 class="pc-section-title">Publications</h2>
-<div style="border:1px solid var(--pc-accent);border-radius:20px;padding:24px 26px;background:var(--pc-panel);margin:0 0 24px;position:relative;z-index:1;">
-<div style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);margin-bottom:10px;">Press release · 1 December 2026</div>
-<h2 style="font-family:var(--pc-head);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.12;letter-spacing:-0.02em;margin:0 0 12px;max-width:34ch;text-wrap:balance;">Planetary Council is taking part in the Hamas deproscription process</h2>
-<p style="margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--pc-dim);max-width:70ch;text-wrap:pretty;">Planetary Council is taking part in the legal process to deproscribe Hamas in the UK, under the Terrorism Act 2000. Two Freedom of Information requests have been submitted as part of that work.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;">
-<a class="interaction-2" href="/publications/hamas-deproscription.html" style="display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;background:var(--pc-accent);color:#fff;font-size:14.5px;font-weight:600;">Read more →</a>
-</div>
-</div>
-<div class="pc-pubs">
-<a id="people-are-people" href="/publications/people-are-people.html">
-<span class="pc-pub-kicker">Essay · November 2026</span>
-<span class="pc-pub-title">People Are People</span>
-<p>Not neutral. The agenda: educating people who say “it says in the book”. Every tradition already says people are people, in its own words. The same books also make exceptions, and people choose which one wins.</p>
-</a>
-<div id="food-reserve">
-<span class="pc-pub-kicker">One-pager · November 2026 · PDF</span>
-<span class="pc-pub-title">Strategic Food Reserve and Food Independence</span>
-<p>Britain has no national food reserve, only just-in-time supply chains running on imported fertiliser, feed and energy. A plan to grow a reliable surplus, make farming a skilled career, and insure the harvest with a national food reserve.</p>
-<div class="pc-pub-actions">
-<a class="pc-pub-primary" href="publications/uk-food-reserve-at-a-glance.pdf" rel="noopener" target="_blank">Read the one-pager (PDF)<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-<a href="https://github.com/planetarycouncil/food-security-climate-regeneration" rel="noopener" target="_blank">Models and evidence<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-</div>
-</div>
-<a href="singularity.pdf" rel="noopener" target="_blank">
-<span class="pc-pub-kicker">Book · PDF</span>
-<span class="pc-pub-title">Singularity Book<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<p>Meta-singularity, LIFE alignment, metacrisis pressure points.</p>
-</a>
-<a href="/publications/palestine-we-were-there-first.html">
-<span class="pc-pub-kicker">Essay</span>
-<span class="pc-pub-title">Palestine: We Were There First</span>
-<p>“We were there first” is used to justify taking land, and taking lives. The name is in the book and on the maps, nobody alive was first anyway, and the last hundred years matter more than the last three thousand.</p>
-</a>
-<a href="publications/psychology-of-war-crimes-and-genocide.pdf" rel="noopener" target="_blank">
-<span class="pc-pub-kicker">Research dataset · PDF</span>
-<span class="pc-pub-title">Psychology of War Crimes and Genocide<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<p>From first principles. A reading copy of the research dataset. Working draft — figures for live conflicts change; check before quoting.</p>
-</a>
-<a href="https://warcrimes.planetarycouncil.org/" rel="noopener" target="_blank">
-<span class="pc-pub-kicker">Evidence · separate site</span>
-<span class="pc-pub-title">The War Crimes Safari<svg aria-hidden="true" class="pc-ext" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
-<p>Documented war crimes in Gaza and the West Bank, every claim dated and sourced, with the official excuses beside them.</p>
-</a>
-</div>
-</div>
-</section>
+
 
 <!-- COLLAGES -->
 <section id="collages" style="padding:60px 28px;border-top:1px solid var(--pc-line);">

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergent Goal Inversion · Planetary Council</title>
+<meta name="description" content="A research proposal on the meta-crisis: when agents who genuinely share a goal collectively produce its opposite. Individual alignment is not sufficient. Collective alignment must be engineered.">
+<link rel="canonical" href="https://planetarycouncil.org/publications/emergent-goal-inversion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Planetary Council">
+<meta property="og:title" content="Emergent Goal Inversion">
+<meta property="og:description" content="When agents who genuinely share a goal collectively produce its opposite. A research proposal on the meta-crisis.">
+<meta property="og:url" content="https://planetarycouncil.org/publications/emergent-goal-inversion.html">
+<meta property="og:image" content="https://planetarycouncil.org/uploads/og-peace-justice-climate.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emergent Goal Inversion">
+<meta name="twitter:description" content="When agents who genuinely share a goal collectively produce its opposite. A research proposal on the meta-crisis.">
+<meta name="twitter:image" content="https://planetarycouncil.org/uploads/og-peace-justice-climate.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef6ff; --sky:#f7fbff; --surface:#fff; --fg:#0a1b33; --muted:#45607e; --rule:#cfe2fa;
+  --blue:#0a7cff; --cyan:#38c6f4; --soft:#e8f3ff; --red:#b91c1c;
+  --display:"Space Grotesk", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg); background-image:linear-gradient(rgba(10,124,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(10,124,255,.06) 1px, transparent 1px); background-size:64px 64px; color:var(--fg); font-family:var(--body); font-size:18px; line-height:1.62; margin:0}
+.band{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:820px; margin:0 auto}
+a{color:var(--blue); text-underline-offset:3px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; line-height:1.08; margin:0; color:var(--fg)}
+header{padding-block:48px 40px}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin:0 0 12px}
+h1{font-size:clamp(2.5rem, 8vw, 4.8rem); font-weight:700; letter-spacing:-0.02em}
+.sub{font-family:var(--display); font-size:clamp(1.2rem,2.6vw,1.6rem); font-weight:500; color:var(--muted); margin:14px 0 0; max-width:34ch}
+.line{height:3px; width:120px; background:var(--cyan); border-radius:2px; margin:24px 0}
+.lede{font-size:1.2rem; max-width:62ch; margin:0 0 14px}
+section{padding-block:44px; border-top:1px solid var(--rule)}
+h2{font-size:clamp(1.6rem, 4vw, 2.2rem); font-weight:700; margin-bottom:14px}
+h3{font-size:1.2rem; margin:24px 0 8px}
+p,ul,ol{max-width:64ch}
+li{margin-bottom:6px}
+.note{background:var(--soft); border-left:3px solid var(--cyan); padding:14px 18px; margin:20px 0; font-size:.97rem; max-width:64ch}
+.big{font-family:var(--display); font-weight:600; font-size:1.35rem; line-height:1.35; max-width:40ch}
+.tbl{width:100%; border-collapse:collapse; font-size:.93rem; margin:16px 0; background:var(--surface); border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+.tbl th,.tbl td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--rule)}
+.tbl th{font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; background:var(--sky)}
+.tbl tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.math{font-family:var(--mono); font-size:1rem; background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:14px 18px; margin:14px 0; max-width:64ch; overflow-x:auto}
+.sim{background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:20px; margin:20px 0; max-width:680px}
+.sim label{display:grid; grid-template-columns:12rem 1fr 3.5rem; gap:12px; align-items:center; font-size:.95rem; margin-bottom:10px}
+.sim input{width:100%}
+.sim output{font-family:var(--mono); text-align:right}
+.sim-bar{display:flex; height:14px; border-radius:7px; overflow:hidden; margin:14px 0 8px; background:var(--soft)}
+.sim-res{font-family:var(--mono); font-size:.92rem; line-height:1.7}
+.sim-res b{font-family:var(--display)}
+.neg{color:var(--red)} .pos{color:#15803d}
+.tag{display:inline-block; font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:4px; background:var(--soft); color:var(--blue); margin-left:6px; vertical-align:2px}
+.refs{font-size:.92rem; color:var(--muted)}
+.refs li{margin-bottom:8px}
+@media (max-width:600px){.sim label{grid-template-columns:1fr 3rem}.sim label span{grid-column:1/-1}}
+</style>
+<style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
+<link href="/js/site-chrome.css" rel="stylesheet"/>
+</head>
+<body>
+<div id="pc-site-header"></div>
+<main>
+
+<header class="band"><div class="wrap">
+<p class="eyebrow">Meta-crisis · Research proposal · Working paper v2 · December 2026</p>
+<h1>Emergent Goal Inversion</h1>
+<p class="sub">When agents who genuinely share a goal collectively produce its opposite.</p>
+<div class="line"></div>
+<p class="lede">Planetary Council works on the meta-crisis: the crises that come from how systems interact, not from any single bad actor. Emergent Goal Inversion (EGI) is one mechanism we think sits at its core.</p>
+<p class="lede">The hypothesis: aligning every individual is not enough. A system with no villains, no corruption and no conflicting intentions can still produce the opposite of what everyone in it wants. Its architecture, feedback and information flows can be the source of the misalignment.</p>
+<div class="note">This is a proposal, not an established theory. Most of the underlying mechanisms are already known. What may be new is the strict framing, the synthesis across fields, and the focus on system architecture as an alignment problem in its own right. Criticism is welcome, especially constructive criticism.</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>1. Three levels</h2>
+<ul>
+<li><b>Intentional:</b> what each agent wants to achieve.</li>
+<li><b>Operational:</b> what each agent actually does.</li>
+<li><b>Emergent:</b> what the system produces as a whole.</li>
+</ul>
+<p>Alignment at the first level does not guarantee alignment at the third. The system itself becomes an independent source of misalignment.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>2. Not the tragedy of the commons</h2>
+<p>In the tragedy of the commons, each farmer gains from adding cattle to a shared pasture while everyone loses the pasture. Private interest conflicts with the collective one. The strict form of EGI asks what happens when there is no such conflict.</p>
+<div class="scroll"><table class="tbl">
+<tr><th></th><th>Class A: incentive divergence</th><th>Class B: genuine alignment (strict EGI)</th></tr>
+<tr><td>Individual objectives</td><td>Partly in conflict</td><td>Genuinely shared</td></tr>
+<tr><td>Self-interest</td><td>Central mechanism</td><td>Not required</td></tr>
+<tr><td>Primary problem</td><td>Incentives</td><td>Interactions and architecture</td></tr>
+<tr><td>Typical fix</td><td>Change incentives</td><td>Change the system design</td></tr>
+</table></div>
+<p class="big">Can a system fail even after the intentions of every participant have been aligned?</p>
+<p>Class B already has names in some fields, and this proposal builds on them rather than replacing them:</p>
+<ul>
+<li><b>AI safety:</b> the Cooperative AI Foundation's 2025 report on multi-agent risks (Hammond and colleagues) names <i>miscoordination</i>, failing to cooperate despite shared goals, as one of three failure modes. EGI is best seen as the subset of miscoordination where the outcome reverses, not just falls short.</li>
+<li><b>Economics:</b> team theory (Marschak and Radner, 1972) studies agents with identical objectives and split-up information.</li>
+<li><b>Experiments:</b> in Sterman's 1989 beer-game experiments, teams scored on total team cost still produced the bullwhip effect. That is laboratory evidence of Class B failure.</li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>3. Two kinds of inversion</h2>
+<p>The examples in the first draft mixed two different things. This version separates them.</p>
+<ul>
+<li><b>Collective inversion</b> (agent with agent): the reversal comes from interactions between many agents. Example: the bullwhip effect in supply chains.</li>
+<li><b>Adaptive inversion</b> (agent with environment): the reversal comes from the environment adapting to the intervention. Example: antibiotic and pesticide resistance. A single farmer spraying alone still breeds resistance, so nothing there needs many agents.</li>
+</ul>
+<p>Both matter for the meta-crisis. Only the first is strictly "emergent" from multiple agents.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>4. Mechanisms</h2>
+<div class="scroll"><table class="tbl">
+<tr><th>Mechanism</th><th>What happens</th></tr>
+<tr><td>Partial observability</td><td>Agents cannot see the state of the whole system.</td></tr>
+<tr><td>Feedback delays</td><td>Agents respond to conditions that no longer exist.</td></tr>
+<tr><td>Overcorrection</td><td>Many agents fix the same problem at once.</td></tr>
+<tr><td>Resource saturation</td><td>Individually useful actions together overwhelm capacity.</td></tr>
+<tr><td>Proxy optimisation</td><td>Agents improve the indicator rather than the goal (Goodhart's law).</td></tr>
+<tr><td>Environmental adaptation</td><td>The environment evolves in response to the agents.</td></tr>
+<tr><td>Institutional fragmentation</td><td>Institutions each optimise one part of a shared goal.</td></tr>
+<tr><td>Information cascades</td><td>Agents copy each other, so decisions stop being independent.</td></tr>
+<tr><td>Recursive intervention</td><td>Attempts to fix a problem reproduce it.</td></tr>
+</table></div>
+<p>The same behaviour can help at one scale and harm at another. An intervention can work with ten agents, stop working with a thousand, and backfire with a million, without anyone's intentions changing.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>5. A toy model, with intentions in it</h2>
+<p>Each agent adds a direct benefit <i>b</i>. Each pair of agents that interact imposes a cost <i>c</i>. With everyone interacting with everyone:</p>
+<div class="math">ΔG = N·b − c·N(N−1)/2</div>
+<p>On its own that is just accounting. To say anything about aligned agents, the model needs a gap between what each agent sees and what actually happens:</p>
+<ul>
+<li>Each agent <b>perceives</b> its contribution as <i>b</i>.</li>
+<li>Its <b>true</b> marginal contribution, counting the costs it imposes on everyone else, is <i>b − c(N−1)</i>.</li>
+</ul>
+<p>That gives two thresholds, not one:</p>
+<div class="math">Each newcomer makes things worse above  N = 1 + b/c<br>The total turns negative above          N = 1 + 2b/c</div>
+<p>Between the two, the system still looks healthy while every new, well-meaning participant is already damaging it. That window is the early warning.</p>
+<p>It also shows what strict inversion depends on. A fully informed, genuinely aligned agent would stop joining at the first threshold. So strict EGI requires that agents cannot see <i>c</i>. Observability is not one hypothesis among many: it is the defining condition.</p>
+
+<div class="sim" id="sim">
+<label><span>Number of agents, N</span><input type="range" id="n" min="2" max="60" value="30"><output id="nv">30</output></label>
+<label><span>Benefit per agent, b</span><input type="range" id="b" min="1" max="20" value="10"><output id="bv">10</output></label>
+<label><span>Cost per interacting pair, c</span><input type="range" id="c" min="0.1" max="3" step="0.1" value="1"><output id="cv">1.0</output></label>
+<label><span>Partners per agent, k</span><input type="range" id="k" min="1" max="59" value="59"><output id="kv">all</output></label>
+<div class="sim-bar"><div id="barB" style="background:#15803d"></div><div id="barC" style="background:#f87171"></div></div>
+<div class="sim-res" id="res"></div>
+</div>
+
+<h3>The threshold is really about connectivity</h3>
+<p>If each agent interacts with only <i>k</i> partners, costs grow as roughly N·k·c/2, which is linear in N. Inversion then depends on whether <i>k</i> is above 2b/c, not on how many agents there are. The scale effect in the full model is a connectivity effect. Slide <i>k</i> down above to see it.</p>
+<p>This is a toy crowding model, not a law of complex systems. Real systems have uneven networks, different kinds of agents, agents that learn, and environments that change the rules.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>6. Candidate examples, ranked</h2>
+<p>These are candidates of different strength, not equal evidence.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Example</th><th>Mechanism</th><th>Fit with strict EGI</th></tr>
+<tr><td>Bullwhip effect: small changes in demand become large swings in orders up a supply chain</td><td>Delays, distorted information, overcorrection</td><td><b>Strong</b> <span class="tag">collective</span></td></tr>
+<tr><td>Ant mills: ants following pheromone trails circle until exhausted</td><td>Self-reinforcing feedback</td><td>Strong logic, but a function, not an intention</td></tr>
+<tr><td>Wildfire suppression: putting out small fires builds fuel for bigger ones</td><td>Delayed ecological feedback</td><td>Mixed <span class="tag">adaptive</span></td></tr>
+<tr><td>Antibiotic and pesticide resistance</td><td>Evolution under selection pressure</td><td>Mixed <span class="tag">adaptive</span></td></tr>
+<tr><td>Groundwater extraction</td><td>Resource depletion</td><td>Weak: mostly a classic commons</td></tr>
+</table></div>
+<p>The common pattern: a mechanism that normally serves the goal turns against it under particular conditions.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>7. Case study: why Poland is mostly Class A</h2>
+<p>Poland is one of the fastest-growing economies in the European Union, and since July 2024 it has also been under the EU's excessive deficit procedure. A country getting richer while its state gets more indebted looks like a puzzle.</p>
+<p>Each ministry has a good case: defence wants security, health wants healthier citizens, education wants a better-educated population. Together, spending runs ahead of revenue, and borrowing raises future interest costs, which shrinks room for those same goals.</p>
+<p>But this is the textbook fiscal common-pool problem: the "law of 1/n" (Weingast, Shepsle and Johnsen, 1981) and the work of von Hagen and Harden on budget institutions. Each ministry gets the full benefit of its own spending but bears only a share of the tax cost. That is incentive divergence, Class A.</p>
+<p>Poland's new Fiscal Council adds an interesting design question. It works like a sensor with a feedback channel but no automatic actuator: it can warn, and the government can decide whether to act. A warning without a corrective mechanism does not regulate anything by itself.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Explanation</th><th>What it says</th></tr>
+<tr><td>Common-pool incentives (Class A)</td><td>Each ministry under-weighs the shared tax cost. The best-supported explanation.</td></tr>
+<tr><td>Electoral incentives</td><td>Short-term political gains outweigh long-term sustainability.</td></tr>
+<tr><td>Rational trade-off</td><td>Debt is knowingly accepted for expected future benefits, such as defence or investment.</td></tr>
+<tr><td>Genuine EGI (Class B)</td><td>Shared long-term goals, undermined by fragmented decisions. Possible in parts, not shown.</td></tr>
+</table></div>
+<p>Debt alone does not prove inversion. Borrowing for productive investment can make a country richer. Poland is a research case, not a demonstrated example.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>8. War, security and climate</h2>
+<h3>The security dilemma</h3>
+<p>Two countries both want peace. Each builds defences because it cannot be sure of the other. Each reads the other's defences as a threat. The result is an arms race, distrust and a higher risk of war. International relations already knows this as the security dilemma. EGI links it to the same pattern in economics, ecology and institutions. The strict version needs both sides to want collective security, not only their own.</p>
+<p>This is why ending war comes first for Planetary Council: war is where well-meaning security decisions most clearly turn into their opposite.</p>
+<h3>Climate</h3>
+<p>Climate change as a whole is not strict EGI. Conflicting economic interests, unequal historical responsibility and deliberate resistance all play a part. EGI fits specific climate interventions better: carbon leakage, rebound effects where efficiency raises total use (the Jevons paradox), and optimising reported emissions rather than physical ones. The atmosphere responds to emissions, not to intentions or accounting categories.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>9. Multi-agent AI</h2>
+<p>Imagine many AI agents, each tested and each told to improve human welfare. Each can be aligned on its own while the network is not.</p>
+<ul>
+<li><b>Agent alignment:</b> does each AI pursue the intended goal?</li>
+<li><b>Interaction alignment:</b> do the interactions between them support it?</li>
+<li><b>System alignment:</b> does the collective behaviour actually advance it?</li>
+</ul>
+<p>Possible inversions, all hypotheses:</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Shared goal</th><th>Possible inversion</th></tr>
+<tr><td>Better access to information</td><td>Information overload</td></tr>
+<tr><td>More productivity</td><td>Duplicated work and congestion</td></tr>
+<tr><td>More safety</td><td>Restrictions that block useful activity</td></tr>
+<tr><td>Less misinformation</td><td>Suppression of legitimate uncertainty</td></tr>
+<tr><td>Lower energy use per task</td><td>Higher total energy use (Jevons paradox)</td></tr>
+<tr><td>More reliability</td><td>Recursive verification that burns resources without adding knowledge</td></tr>
+</table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>10. What would make EGI distinctive</h2>
+<ol>
+<li><b>Shared objective:</b> agents genuinely pursue the same collective goal.</li>
+<li><b>Local alignment:</b> each action can reasonably be expected to help.</li>
+<li><b>Interaction dependence:</b> the harm comes from combined actions or feedback.</li>
+<li><b>Directional inversion:</b> the outcome reverses, not just falls short. Aiming for +50% and getting +10% is underperformance. Getting −20% against what would otherwise have happened is inversion.</li>
+<li><b>Counterfactual causality:</b> the system does worse because of those interactions, against a credible baseline.</li>
+</ol>
+<p>EGI must not become a label for every policy that disappoints.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>11. How to test it</h2>
+<p><b>Research question:</b> under what structural conditions does a system of genuinely goal-aligned agents produce an outcome that reverses their shared goal?</p>
+<div class="scroll"><table class="tbl">
+<tr><th>Hypothesis</th><th>Prediction</th></tr>
+<tr><td>Observability (defining)</td><td>Showing agents the system-level cost removes strict inversion.</td></tr>
+<tr><td>Connectivity</td><td>More interdependence amplifies negative interaction effects.</td></tr>
+<tr><td>Delay</td><td>Longer feedback delays raise the risk of inversion.</td></tr>
+<tr><td>Coordination</td><td>Coordination reduces inversion from duplicated or conflicting fixes.</td></tr>
+<tr><td>Adaptation</td><td>An adapting environment turns past successes into failures.</td></tr>
+</table></div>
+<p><b>Experiment:</b> an agent-based simulation in which every agent gets the same global objective and limited information. Vary population, connectivity, information, delays, resource limits and adaptation. Compare against coordinated agents, fully informed agents and doing nothing. If reversal appears with identical objectives, incentive divergence is not necessary for inversion under those conditions. If it disappears once incentives are removed, strict EGI is not supported there. The beer game shows part of this experiment already exists.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>12. When collective alignment works</h2>
+<p>A useful theory must explain success too. Elinor Ostrom's well-governed commons, open-source software, well-designed distributed systems, flocking and biological homeostasis all hold together through shared information, local correction, negative feedback, clear protocols, resource limits and monitoring.</p>
+<p>Complex systems do not inevitably fail. Collective alignment is a property of the agents and of the architecture that connects them.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>13. The strongest criticism</h2>
+<p>In <i>The Rhetoric of Reaction</i> (1991), Albert Hirschman described the <i>perversity thesis</i>: the claim that any attempt to improve society will produce the opposite. EGI could be misused the same way, to argue against environmental rules, welfare or peace efforts without evidence.</p>
+<p>A quick test for a disguised value judgement: ask the person claiming EGI to name the shared objective, the baseline, the time horizon and the interaction mechanism. If they cannot, or if the "inversion" disappears with a fairer baseline, it is rhetoric, not EGI.</p>
+<p>Two more limits. Complexity is not required: two agents with delayed feedback can already invert. And a "genuinely shared objective" is hard to establish, because people who say they want the same thing often differ on definitions, time horizons and who pays.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>14. Designing against inversion</h2>
+<div class="scroll"><table class="tbl">
+<tr><th>Design principle</th><th>Purpose</th></tr>
+<tr><td>Global observability</td><td>Let agents see aggregate consequences, including <i>c</i>.</td></tr>
+<tr><td>Negative feedback</td><td>Correct deviations before they grow.</td></tr>
+<tr><td>Coordination protocols</td><td>Stop duplicated or clashing actions.</td></tr>
+<tr><td>Resource limits</td><td>Prevent collective saturation.</td></tr>
+<tr><td>Independent measurement</td><td>Catch gaps between indicators and real outcomes.</td></tr>
+<tr><td>Reversibility</td><td>Allow failed interventions to be withdrawn.</td></tr>
+<tr><td>Diversity of strategies</td><td>Avoid synchronised failure and herding.</td></tr>
+<tr><td>Accountability</td><td>Tie decisions to their eventual consequences.</td></tr>
+</table></div>
+<p>The answer is not more centralisation. Centralised systems invert too. The aim is interaction structures that keep alignment across scales.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>15. Precursors</h2>
+<p>Jean-Paul Sartre's <i>counter-finality</i> (<i>Critique of Dialectical Reason</i>, 1960) is the closest philosophical ancestor: peasants clearing forest for farmland cause floods that ruin the farmland. Sartre mostly describes people acting separately, so the stricter question, whether a genuinely shared goal can still turn against itself, remains open.</p>
+<p>Related ideas: Wundt's heterogony of ends; Merton's unanticipated consequences; Hardin's tragedy of the commons; Braess's paradox, where an extra road slows traffic; the price of anarchy; Goodhart's and Campbell's laws; the Abilene paradox; the paradox of thrift; iatrogenesis; the security dilemma; and "fixes that fail" in system dynamics.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Where this stands</h2>
+<p>The mechanisms are mostly known. The strict Class B framing, the separation of collective and adaptive inversion, the two-threshold model and the focus on architecture may be useful. None of it is peer-reviewed or empirically validated yet.</p>
+<p class="big">The question is no longer only "how does every agent want the right thing?" It is "how does a system of agents who all want the right thing avoid producing the wrong thing?"</p>
+<p class="big" style="color:var(--blue)">Individual alignment is not sufficient. Collective alignment must be engineered.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>References</h2>
+<ul class="refs">
+<li>Hammond, L. et al. (2025). <i>Multi-Agent Risks from Advanced AI</i>. Cooperative AI Foundation.</li>
+<li>Marschak, J. and Radner, R. (1972). <i>Economic Theory of Teams</i>. Yale University Press.</li>
+<li>Sterman, J. D. (1989). Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment. <i>Management Science</i> 35(3).</li>
+<li>Weingast, B., Shepsle, K. and Johnsen, C. (1981). The political economy of benefits and costs. <i>Journal of Political Economy</i> 89(4).</li>
+<li>von Hagen, J. and Harden, I. (1995). Budget processes and commitment to fiscal discipline. <i>European Economic Review</i> 39.</li>
+<li>Sartre, J.-P. (1960). <i>Critique of Dialectical Reason</i>.</li>
+<li>Hirschman, A. O. (1991). <i>The Rhetoric of Reaction</i>. Harvard University Press.</li>
+<li>Ostrom, E. (1990). <i>Governing the Commons</i>. Cambridge University Press.</li>
+<li>Hardin, G. (1968). The tragedy of the commons. <i>Science</i> 162.</li>
+<li>Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. <i>Unternehmensforschung</i> 12.</li>
+</ul>
+<p class="refs">Version 2. Drafted with AI assistance and revised after review by three frontier AI models. We are building in public: corrections welcome.</p>
+</div></section>
+
+</main>
+<div id="pc-site-footer"></div>
+<script src="/js/site-chrome.js" defer></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function run(){
+    var N=+$("n").value,b=+$("b").value,c=+$("c").value,kIn=+$("k").value;
+    $("k").max=N-1; var k=Math.min(kIn,N-1);
+    var full=k>=N-1;
+    $("nv").textContent=N; $("bv").textContent=b; $("cv").textContent=c.toFixed(1); $("kv").textContent=full?"all":k;
+    var B=N*b, C=c*N*k/2, G=B-C;
+    var t1=1+b/c, t2=1+2*b/c, tot=B+C||1;
+    $("barB").style.width=(B/tot*100)+"%"; $("barC").style.width=(C/tot*100)+"%";
+    var html="Benefits <b class='pos'>+"+Math.round(B)+"</b> · Interaction costs <b class='neg'>−"+Math.round(C)+"</b><br>Net outcome <b class='"+(G<0?"neg":"pos")+"'>"+(G<0?"−":"+")+Math.abs(Math.round(G))+"</b>";
+    if(full){
+      html+="<br>Each newcomer hurts above N = "+t1.toFixed(1)+" · total turns negative above N = "+t2.toFixed(1);
+      html+="<br>"+(G<0?"<b class='neg'>Inversion</b>: the system produces the opposite of the shared goal.":(N>t1?"<b class='neg'>Early warning</b>: still positive, but every new agent already makes it worse.":"<b class='pos'>Aligned</b>: each agent still adds value."));
+    } else {
+      html+="<br>With "+k+" partners each, inversion depends on k &gt; 2b/c = "+(2*b/c).toFixed(1)+", not on N.";
+      html+="<br>"+(G<0?"<b class='neg'>Inversion</b> at any size.":"<b class='pos'>No inversion</b>, however many agents join.");
+    }
+    $("res").innerHTML=html;
+  }
+  ["n","b","c","k"].forEach(function(id){$(id).addEventListener("input",function(){ if(id==="n"&&+$("k").value>=+$("k").max) $("k").value=+$("n").value-1; run();});});
+  run();
+})();
+</script>
+</body>
+</html>
