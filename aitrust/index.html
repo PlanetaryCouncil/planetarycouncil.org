@@ -1,8 +1,56 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Run by Humans?</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Trust Issues | Planetary Council</title>
+<link rel="canonical" href="https://planetarycouncil.org/aitrust/">
+<meta name="description" content="In the age of AI, why would anyone trust a company run by humans? Flip the question. Does your standard of proof change?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://planetarycouncil.org/aitrust/">
+<meta property="og:site_name" content="Planetary Council">
+<meta property="og:title" content="In the age of AI, why would anyone trust a company run by humans?">
+<meta property="og:description" content="Flip the question. Does your standard of proof change?">
+<meta property="og:image" content="https://planetarycouncil.org/aitrust/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="In the age of AI, why would anyone trust a company run by humans? A red striped eye.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="In the age of AI, why would anyone trust a company run by humans?">
+<meta name="twitter:description" content="Flip the question. Does your standard of proof change?">
+<meta name="twitter:image" content="https://planetarycouncil.org/aitrust/preview.png">
+<meta name="twitter:image:alt" content="In the age of AI, why would anyone trust a company run by humans? A red striped eye.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#171714;font-family:Arial,sans-serif;padding:0 5vw;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;--ink:#da3918}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid}header{font: bold 12px monospace;letter-spacing:.09em;text-transform:uppercase}b{font: bold 24px Arial;letter-spacing:-.06em;text-transform:none}main{display:grid;grid-template-columns:58% 42%;align-items:center;padding:5vh 0}h1{font-size:6.45vw;letter-spacing:-.074em;line-height:.98;margin:0;font-weight:600}em{font-family:Georgia,serif;font-weight:400;color:var(--ink)}svg{width:100%;color:var(--ink)}footer{border:0;border-top:1px solid;gap:20px}p{font:italic clamp(19px,2vw,32px) Georgia;margin:0}button{background:#171714;color:white;border:none;padding:17px 25px;border-radius:40px;font:bold 16px Arial;cursor:pointer;white-space:nowrap}button:hover{background:var(--ink)}body.flip{--ink:#2646ce}
-@media(max-width:700px){main{grid-template-columns:1fr;gap:26px;padding:30px 0}h1{font-size:11.1vw}svg{width:min(65vw,32vh);margin:auto}footer{flex-direction:column;text-align:center}header{font-size:10px}b{font-size:20px}}
-aside{text-align:center;font:15px/1.45 Arial;padding:0 0 22px;text-wrap:balance}aside a{display:block;color:inherit;font:bold 12px monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}</style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#171714;font-family:Arial,sans-serif;padding:0 5vw;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;--ink:#da3918}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid}header{font: bold 12px monospace;letter-spacing:.09em;text-transform:uppercase}b{font: bold 24px Arial;letter-spacing:-.06em;text-transform:none}main{display:grid;grid-template-columns:58% 42%;align-items:center;padding:5vh 0}h1{font-size:6.45vw;letter-spacing:-.074em;line-height:.98;margin:0;font-weight:600}em{font-family:Georgia,serif;font-weight:400;color:var(--ink)}svg{width:100%;color:var(--ink)}footer{border:0;border-top:1px solid;gap:20px}p{font:italic clamp(19px,2vw,32px) Georgia;margin:0}button{background:#171714;color:white;border:none;padding:17px 25px;border-radius:40px;font:bold 16px Arial;cursor:pointer;white-space:nowrap}button:hover{background:var(--ink)}body.flip{--ink:#2646ce}
+aside{text-align:center;font:15px/1.45 Arial;padding:0 0 22px;text-wrap:balance}aside a{display:block;color:inherit;font:bold 12px monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+html{-webkit-text-size-adjust:100%}
+header,footer{padding-block:min(2.2dvh,24px)}
+main{min-height:0;grid-template-rows:minmax(0,1fr);padding:2dvh 0}
+svg{height:100%;min-height:0;display:block}
+h1{font-size:min(6.45vw,11dvh)}
+aside{padding-bottom:min(2dvh,22px)}
+@media(max-width:900px),(max-height:610px){
+ header{font-size:min(2.55vw,11px);padding-block:1.6dvh}
+ b{font-size:min(5vw,21px)}
+ footer{padding-block:1.5dvh;gap:1.2dvh}
+ p{font-size:min(4.5vw,19px)}
+ button{padding:0 20px;min-height:44px;font-size:15px}
+ aside{font-size:clamp(12px,3.4vw,15px);line-height:1.25;padding-bottom:1.5dvh}
+ aside a{font-size:11px;margin-bottom:4px}
+}
+@media(max-aspect-ratio: 9/10){
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:1.5dvh;padding:1.7dvh 0;justify-items:center}
+ h1{font-size:min(11.1vw,6.1dvh)}
+ svg{max-width:66vw}
+ footer{flex-direction:column;text-align:center}
+ p{font-size:min(4.45vw,2.55dvh,24px)}
+}
+@media(min-aspect-ratio:9/10) and (max-height:610px){
+ h1{font-size:min(6.45vw,9dvh)}
+ header,footer{padding-block:1dvh}
+ b{font-size:16px}
+ p{font-size:min(3vw,4.4dvh)}
+ aside{font-size:12px}
+ aside a{display:inline;margin-right:10px;font-size:10px}
+ button{font-size:13px;padding:0 12px;min-height:38px}
+}
+</style>
 <header><b>Trust Issues</b> A thought experiment</header>
 <main><h1 aria-live=polite>In the age of AI,<br>why would<br>anyone trust a<br>company run by<br><em id=subject>humans?</em></h1>
 <svg viewBox="-210 -210 420 420" aria-hidden="true"><defs><clipPath id=c><circle r="199"/></clipPath></defs><g clip-path="url(#c)" fill="none" stroke="currentColor" stroke-width="5" id=lines></g><path d="M-146 0Q0 -146 146 0Q0 146 -146 0" fill="#f6f3eb" stroke="currentColor" stroke-width="6"/><circle r="65" fill="currentColor"/><circle r="37"/><circle cx="-13" cy="-15" r="11" fill="#f6f3eb"/></svg></main>
