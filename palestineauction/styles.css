@@ -105,6 +105,16 @@ a {
   max-width: 720px;
 }
 .poc-banner b { color: #0a7cff; }
+.intro .position {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  max-width: 720px;
+  border-left: 4px solid #15803d;
+  background: #f1f8f3;
+  border-radius: var(--radius);
+  font-weight: 600;
+  color: var(--ink, #14233a);
+}
 .example-tag {
   position: absolute;
   top: 8px;
