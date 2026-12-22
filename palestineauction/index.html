@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PalestineAuction — supporters sell their stuff</title>
+    <title>PalestineAuction — proposal and proof of concept</title>
     <meta
       name="description"
-      content="A simple listings board. Supporters sell belongings to help those in prison. Fixed prices, best offers welcome."
+      content="A proposal and proof of concept for a listings board where supporters sell belongings to raise funds, designed to be scaled. Not a live auction: no real items for sale and no real beneficiaries yet."
     />
     <link rel="stylesheet" href="styles.css" />
   <style id="pc-pillars-css">.pc-pillars{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#45607e;white-space:nowrap;line-height:1.4;}@media (max-width:420px){.pc-pillars{font-size:9.5px;letter-spacing:0.12em;}}.pc-pillars-strip{position:relative;z-index:50;margin:0;background:#eef6ff;border-bottom:1px solid rgba(10,124,255,0.22);}.pc-pillars-strip>div{box-sizing:border-box;max-width:1116px;margin:0 auto;padding:7px 28px;text-align:right;}@media (max-width:760px){.pc-pillars-strip>div{padding:7px 20px;}}</style>
@@ -44,16 +44,20 @@
 
     <main class="wrap">
       <section class="intro">
+        <div class="poc-banner" role="note">
+        <b>Proposal and proof of concept.</b> This is not a live auction. There are no real items for sale and no real beneficiaries yet. It is a proof of concept designed to be scaled.
+      </div>
         <h1>Supporters selling their stuff.</h1>
         <p>
-          Basic stuff. Common sense. People who support the cause are selling
-          belongings — often on behalf of those currently in prison — to raise
-          funds. Every item has a fixed price — pay it, or make an offer and do
-          a bit of bargaining.
+          A simple idea. Supporters of the cause would sell belongings — often
+          on behalf of people currently in prison — to raise funds. Each item
+          would have a fixed price: pay it, or make an offer and bargain a
+          little.
         </p>
         <p class="note">
-          Every listing shows only the first part of a postcode for the area.
-          Arrange collection and payment directly with the seller.
+          The listings below are examples showing how the board would work.
+          Each would show only the first part of a postcode for the area, and
+          collection and payment would be arranged directly with the seller.
         </p>
 
         <div class="legal-banner">
@@ -63,7 +67,7 @@
         </div>
       </section>
 
-      <section id="grid" class="grid" aria-label="Items for sale"></section>
+      <section id="grid" class="grid" aria-label="Example listings"></section>
     </main>
 
     <!-- Buy now / make an offer modal -->
@@ -91,15 +95,16 @@
         </div>
         <p class="hint" id="modalStatus" role="status"></p>
         <p class="hint">
-          Sent through a simple form service (Formspree) — no account needed.
-          The seller replies to your email directly.
+          Proof of concept only: nothing is for sale. In a live version,
+          messages would be sent through a simple form service (Formspree),
+          and the seller would reply to your email directly.
         </p>
       </div>
     </div>
 
     <div data-pc-footer-extra hidden><div class="wrap">
-        PalestineAuction is a static listings board. Sellers are responsible for
-        their own listings and transactions. &middot;
+        PalestineAuction is a proposal and proof of concept for a listings
+        board, not a live auction. &middot;
         <a href="legal.html">Legality &amp; disclaimer</a>
       </div></div>
 <div id="pc-site-footer"></div>

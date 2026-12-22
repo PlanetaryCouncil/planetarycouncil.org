@@ -54,6 +54,7 @@
       return (
         '<article class="card">' +
         '<div class="photo">' +
+        '<span class="example-tag">Example</span>' +
         photo +
         "</div>" +
         '<div class="body">' +
@@ -75,7 +76,7 @@
         '<div class="actions">' +
         '<button class="btn primary" data-action="open" data-id="' +
         esc(item.id) +
-        '">Buy now or make an offer</button>' +
+        '">Buy now or make an offer (example)</button>' +
         "</div>" +
         "</div>" +
         "</article>"
