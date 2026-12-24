@@ -75,60 +75,167 @@ li{margin-bottom:6px}
 .tbl .gate td{background:var(--soft); font-weight:600}
 @media (max-width:700px){.cards{grid-template-columns:1fr}}
 </style>
+<style>
+main{background:#fbfbf6;--fg:#102f36;--blue:#00655e;--muted:#445f63;--rule:#cddcd7;--soft:#e7f2ec;--sky:#f2f6f2;--cyan:#42877b;color:var(--fg)}
+main header.band{padding-block:36px 26px}
+main h1{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.04em}
+main .sub{max-width:54ch;line-height:1.38;font-size:clamp(1.1rem,2vw,1.38rem)}
+main figure{margin:0}
+main figure svg{display:block;width:100%;height:auto;border-radius:6px}
+main .shore{margin:24px 0}
+.shore figcaption,.tides,.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shore figcaption{text-align:center;gap:0;color:var(--muted);font-size:clamp(.73rem,2.6vw,1rem);padding-top:6px;font-weight:600}
+.tides{grid-template-columns:1fr 1fr}
+.tides figcaption{font-size:1rem;line-height:1.45}
+.tides b,.reviews b{display:block;margin:10px 0 3px;color:var(--blue)}
+.voice{margin:28px 0;padding:clamp(18px,4vw,34px);background:#123e42;color:#f7faf1;border-radius:6px}
+.voice h3{color:#bbe1bc;margin-top:0}
+.voice p:last-child{margin-bottom:0}
+main .jump{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:1rem;font-weight:600}
+main .reviews{padding:0;list-style:none;font-size:1rem;line-height:1.4}
+.reviews li{border-top:2px solid var(--cyan)}
+.reviews b{font:600 1.5rem var(--display)}
+main .refs li:target{background:#fff1bc}
+main .tbl{width:100%}
+main .scroll:focus-visible{outline:2px solid var(--blue)}
+@media(max-width:650px){
+.tides,.reviews{grid-template-columns:1fr}
+main section{padding-block:28px}
+main .tbl{min-width:610px}
+main .scroll::before{content:"Scroll sideways to see the full table →";font-size:.85rem;color:var(--muted)}
+main .lede{font-size:1.08rem}
+main .eyebrow{font-size:.68rem;letter-spacing:.09em}
+}
+@media print{main figure,.voice,.tides,main tr{break-inside:avoid}main .jump{display:none}.voice,.voice h3{color:#123e42;background:white}}
+</style>
 </head>
 <body>
 <div id="pc-site-header"></div>
 <main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7e4e4"/><stop offset="1" stop-color="#fff7db"/></linearGradient>
+<g id="crown">
+<path fill="#205950" d="M0 47 14 22 44 17 53 4 85 0 103 14 130 17 150 43 135 57 90 65 64 59 30 65Z"/>
+<path fill="#558765" d="M0 47 14 22 44 17 53 4 85 0 103 14 130 17 150 43 112 32 83 49 52 34Z"/>
+<path fill="#95b66b" d="M14 22 44 17 53 4 85 0 69 21 52 34 43 24Z"/>
+<path fill="#729e61" d="M85 0 103 14 130 17 112 32 69 21Z"/>
+<path fill="#397660" d="M44 17 53 4 69 21 52 34ZM83 49 112 32 135 57Z"/>
+</g>
+<g id="grey">
+<path fill="#625849" d="M106 168 112 125 89 96 36 75 40 71 87 86 69 52 75 53 101 91 117 106 121 71 101 43 108 42 128 65 152 38 155 42 130 80 129 111 170 83 193 48 197 53 182 81 222 72 221 77 178 91 134 125 127 147 135 168Z"/>
+<path fill="#a48b69" d="M110 165 116 123 93 94 121 116 126 82 123 136 119 165Z"/>
+<use href="#crown" transform="translate(119 40) scale(.86 .79)"/>
+<use href="#crown" transform="translate(0 34) scale(.91 .82)"/>
+<use href="#crown" x="54"/>
+<path stroke="#665c4e" stroke-width="4" fill="none" d="M18 172v-19m10 19v-11m9 11v-24m16 24v-15m14 15v-24m10 24v-11m12 11v-19m68 19v-16m11 16v-24m15 24v-19m14 19v-12m12 12v-26m13 26v-18"/>
+</g>
+<g id="reed" fill="#617d46"><path d="M0 0 -22 -35 -5 -18 -10 -50 2 -21 12 -39 8 -16 26 -27 9 0Z"/><path fill="#a4b65c" d="M0 0 -10 -50 2 -21 12 -39Z"/></g>
+<g id="whimbrel" stroke-linecap="round">
+<path stroke="#493f3b" stroke-width="2.6" fill="none" d="M49 49 45 82h-9m23-33 4 33H53"/>
+<g id="birdBody"><path fill="#fff4dc" d="M5 34 46 23 67 26 76 8Q86 -4 99 8L92 22 80 43Q65 67 30 48Z"/>
+<path fill="#6b5746" d="M0 38 41 20Q60 16 74 32L57 46 28 42Z"/>
+<path fill="#ab895f" d="M12 35 41 20Q60 16 74 32L46 29 29 34Z"/>
+<path fill="#493f3b" d="M72 17Q81 -7 99 8L85 6ZM77 17 91 10 99 12 84 17Z"/>
+<circle cx="90" cy="12" r="2.5"/><path d="M97 12Q134 17 147 45 128 22 96 16Z" fill="#262f32"/>
+<path stroke="#e7d2a8" stroke-width="2" d="m34 31 7 -2m4 6 8 -2m-3 -8 6 1m1 12 6 -2"/></g>
+</g>
+</defs></svg>
 
 <header class="band"><div class="wrap">
 <p class="eyebrow">Climate adaptation · Research proposal · December 2026</p>
 <h1>A Mangrove Option for England's Coasts</h1>
-<p class="sub">Start the research now, so the option is there if we need it.</p>
-<div class="line"></div>
-<p class="lede">We propose a small research programme, starting in 2027, to find out whether cold-tolerant mangroves could one day add to England's coastal defences. Trials stay contained, nothing is planted in the wild, and fixed review points can stop the work.</p>
-<p class="lede">Coastal planning looks to 2100, and evidence on trees takes decades to build. If we wait until we need the option, it will be too late to test it.</p>
-<div class="note"><b>What this is not:</b> a proposal to plant mangroves in England now. They are not suited to English winters today. Restoring native saltmarsh, seagrass, dunes and oyster reefs comes first, and mangroves would only ever add to them.</div>
+<p class="sub">Could a tree that grows in salt water help protect England’s coast? First, it would have to survive our winters and offer something our saltmarshes don’t.</p>
+<figure class="shore">
+<svg viewBox="0 0 820 260" role="img" aria-label="Conceptual cross-section. Low saltmarsh plants border an open mudflat. A grey mangrove has a leafy crown and short breathing roots that stick up through the mud.">
+<rect width="820" height="260" fill="url(#sky)"/>
+<circle cx="352" cy="90" r="42" fill="#fff4c5"/>
+<path fill="#91b3ad" d="M0 79 122 124 198 109 318 143 490 132 620 102 820 84V170H0Z"/>
+<path fill="#648e87" d="M0 102 75 94 206 140 245 132 320 151H0ZM422 150 556 116 697 141 820 95v68Z"/>
+<path fill="#6eb6b6" d="M0 149H820V260H0Z"/>
+<path stroke="#f0f5da" stroke-width="2" d="M193 163h95m17 0h43m-12-9h55m-85 24h66m24-9h82m-58 15h102m-128 16h42m-72-9h26"/>
+<path fill="#bfaa83" d="M0 160 125 154 259 189 393 217 498 195 568 190 820 172V260H0Z"/>
+<path fill="#897455" d="M0 186 189 185 391 235 630 203 820 199V260H0Z"/>
+<path fill="#675a49" d="M0 223 289 230 435 253 712 218 820 237V260H0Z"/>
+<path fill="#8c9f56" d="M0 146 139 152 259 189 0 180Z"/>
+<use href="#reed" transform="translate(0 157) scale(1.4)"/><use href="#reed" transform="translate(18 159) scale(0.9)"/><use href="#reed" transform="translate(36 161) scale(1.1)"/><use href="#reed" transform="translate(54 163) scale(0.75)"/><use href="#reed" transform="translate(72 165) scale(1.4)"/><use href="#reed" transform="translate(90 167) scale(0.9)"/><use href="#reed" transform="translate(108 169) scale(1.1)"/><use href="#reed" transform="translate(126 171) scale(0.75)"/><use href="#reed" transform="translate(144 173) scale(1.4)"/><use href="#reed" transform="translate(162 175) scale(0.9)"/><use href="#reed" transform="translate(180 177) scale(1.1)"/><use href="#reed" transform="translate(198 179) scale(0.75)"/><use href="#reed" transform="translate(216 181) scale(1.4)"/>
+<use href="#grey" transform="translate(567 66) scale(.67)"/>
+<use href="#grey" x="482" y="25"/>
+<path d="M600 190Q595 227 503 215V194M601 200Q638 221 704 195V185" stroke="#554837" stroke-width="5" fill="none"/>
+<use href="#whimbrel" transform="translate(286 169) scale(.42)"/>
+<path stroke="#264e54" fill="none" stroke-width="2" d="M205 55q9-4 17 5 6-12 17-10m-55 13q7-2 12 4 5-8 12-7"/>
+</svg>
+<figcaption><span>Saltmarsh</span><span>Open mudflat</span><span>Grey mangrove</span></figcaption>
+</figure>
+<p class="lede"><strong>We propose a study in 2027.</strong> Start with climate data. Only move to contained trials if the results look promising. Nothing goes into the wild.</p>
+<div class="jump"><a href="#niches">One bird, two tides</a><a href="#waves">Wave evidence</a><a href="#plan">Costs and decisions</a></div>
+<p>Coastal plans look ahead to 2100. Trees take years to study. While that work goes on, restoring native saltmarsh, seagrass, dunes and oyster reefs should come first.</p>
 <p>Prepared for the Environment Agency's <a href="https://consultations.environment-agency.gov.uk/fcermstrategyupdate">consultation on the national flood and coastal erosion strategy</a>, which is open until 12 January 2027.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
-<h2>1. The core benefits</h2>
+<h2>1. What makes a mangrove different?</h2>
+<p>The diagram above brings three habitats together for comparison. On an English estuary you can already see the first two. The third is the subject of this proposal.</p>
 <div class="cards">
-<div class="card"><h3>No watering</h3><p>Mangroves grow in salt water and are flooded by the tide. They need no irrigation and take nothing from public water supplies.</p></div>
-<div class="card"><h3>No farmland</h3><p>They grow between the tides, on mud and sand. No field is taken out of food production.</p></div>
-<div class="card"><h3>Open sun</h3><p>There is no tree canopy between the tides, so they grow in the open with no taller trees shading them.</p></div>
+<div class="card"><h3>Saltmarsh</h3><p>Low plants bend as waves pass through them. Their stems slow the water and help protect the shore. <a href="#r4">[4]</a></p></div>
+<div class="card"><h3>Open mudflat</h3><p>The tide uncovers a feeding ground. What looks like bare mud to us is full of food for birds. <a href="#r8">[8]</a></p></div>
+<div class="card"><h3>Grey mangrove</h3><p>This salt-tolerant tree grows where the tide comes and goes. Pencil-shaped roots stick up through the mud to take in air. <a href="#r6">[6]</a></p></div>
 </div>
-<p class="big">A forest that needs no irrigation and no farmland.</p>
+<p>Tides could supply water without farm irrigation, and trees could grow in open sunlight outside cultivated fields. But that space is already home to wildlife.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>2. New niches</h2>
-<p>English mudflats and saltmarshes are low and open. Mangroves would add a three-dimensional structure that is not there today:</p>
-<ul>
-<li><b>Roots:</b> shelter for young fish, crabs and shellfish, and surfaces for other species to settle on.</li>
-<li><b>Canopy:</b> places for birds to perch, roost and nest.</li>
-<li><b>Coastal work:</b> research, growing and monitoring jobs, and possibly tourism.</li>
-<li><b>Another layer of defence:</b> a living buffer that takes energy out of waves.</li>
-</ul>
+<h2 id="niches">2. One bird, two tides</h2>
+<p>In Australia, a wading bird called the whimbrel uses two parts of the same coast in a single day. <a href="#r8">[8]</a></p>
+<div class="tides">
+<figure><svg viewBox="0 0 380 176" role="img" aria-label="A whimbrel bends down to probe exposed mud with its long curved bill.">
+<rect width="380" height="176" fill="url(#sky)"/><path fill="#73b8b9" d="M0 83H380V176H0Z"/>
+<path fill="#c6af89" d="M0 101 235 115 380 154V176H0Z"/>
+<path stroke="#fff6df" stroke-width="2" d="M22 91h78m172 6h61m-19 13h53M21 142h84m151 20h36"/>
+<use href="#reed" transform="translate(14 108) scale(1.5)"/>
+<path stroke="#493f3b" stroke-width="3" fill="none" d="M156 70 143 131h-11M167 76 177 133h-12"/>
+<use href="#birdBody" transform="translate(128 31) rotate(29 51 43) scale(1.16)"/>
+</svg><figcaption><b>Low tide · Feeding</b>The tide goes out. The bird probes soft mud for worms and other prey.</figcaption></figure>
+<figure><svg viewBox="0 0 380 176" role="img" aria-label="A whimbrel rests on a mangrove branch above the flooded flat.">
+<rect width="380" height="176" fill="url(#sky)"/>
+<path fill="#64aeb0" d="M0 113H380V176H0Z"/>
+<path stroke="#fff6df" stroke-width="2" d="M22 128h78m172 6h61m-19 13h53M141 143h84m31 19h36"/>
+<path fill="#564f3e" d="M0 10 64 56 139 95 291 89 228 99 146 105 51 76 0 79Z"/>
+<use href="#crown" x="-39" y="5"/><use href="#crown" x="286" y="-16"/>
+<use href="#whimbrel" x="130" y="14"/>
+</svg><figcaption><b>High tide · Resting</b>Water covers the mud. The same bird can rest in a mangrove tree.</figcaption></figure>
+</div>
+<aside class="voice"><h3>Why I want to study adaptation</h3>
+<p>I want to protect England’s native saltmarshes. I also think we sometimes talk about wildlife as if every species has a fixed place on the coast. As the coast changes, some animals find new ways to use it. A new niche can be as simple as a place to rest when the tide comes in.</p>
+<p>Imagine those trees spreading across the mud. Is the whimbrel a winner or a loser? It might gain a safe place to rest and lose part of its dinner. I want to know whether it can still find enough food nearby, and what happens to the birds that can’t use a tree at all.</p>
+<p><strong>For me, the test is whether the bird can still do both.</strong></p></aside>
+<h3>How would we test that in England?</h3>
+<p>The Australian example shows how habitats can work together. It cannot tell us how English wildlife would respond. A review from the south-eastern US found that different groups of birds can respond differently as mangroves spread. <a href="#r9">[9]</a></p>
+<p>Map how much feeding ground birds can reach at low tide and where they rest at high tide. Compare those maps with scenarios for sea-level rise, saltmarsh restoration and tree cover. Track each species separately. A rise in total bird numbers could hide the loss of a specialist.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>3. What mangroves do for coasts</h2>
+<h2 id="waves">3. What mangroves do for coasts</h2>
+<p class="big">Across 100 metres of mangroves, researchers reported a 13–66% drop in wave height. <a href="#r1">[1]</a></p>
+<figure><svg viewBox="0 0 400 116" role="img" aria-label="For an incoming wave 50 centimetres high, a 13 percent reduction leaves 43.5 centimetres and a 66 percent reduction leaves 17 centimetres.">
+<g fill="#dceae6"><rect x="133" y="6" width="200" height="24"/><rect x="133" y="46" width="200" height="24"/><rect x="133" y="86" width="200" height="24"/></g>
+<rect x="133" y="6" width="200" height="24" fill="#23516b"/><rect x="133" y="46" width="174" height="24" fill="#187668"/><rect x="133" y="86" width="68" height="24" fill="#187668"/>
+<g font-size="14" fill="#123e42"><text x="0" y="23">Incoming wave</text><text x="0" y="63">13% reduction</text><text x="0" y="103">66% reduction</text><text x="339" y="23">50 cm</text><text x="314" y="63">43.5 cm</text><text x="209" y="103">17 cm</text></g></svg>
+<figcaption>These are two examples using the same starting wave. Most of the evidence concerns waves under 70 cm. It tells us little about an English storm surge.</figcaption></figure>
 <ul>
-<li><b>They reduce waves.</b> Wave height can fall by 13 to 66% over 100 metres of mangrove. Most of that evidence comes from waves under 70 cm. <a href="#r1">[1]</a></li>
 <li><b>They prevent flood damage.</b> Worldwide, they are estimated to prevent more than US$65 billion of flood damage a year and protect more than 15 million people. <a href="#r2">[2]</a></li>
 <li><b>They can build land.</b> Roots trap sediment and add organic matter. Where there is enough sediment, the ground can rise with the sea.</li>
 <li><b>They can regrow.</b> A healthy stand can recover after storm damage. A wall has to be repaired.</li>
 <li><b>They store carbon.</b> Indo-Pacific mangroves held an average of 1,023 tonnes of carbon per hectare, among the highest of any tropical forest. <a href="#r3">[3]</a></li>
 </ul>
-<p>These figures come from warm coasts. Mangroves in England would grow more slowly and stay smaller, so the benefits here could be much lower. Measuring that is the point of the research.</p>
+<p>These figures come from warm coasts. Mangroves in England might grow more slowly and stay smaller, so the benefits here could be much lower. Measuring that is the point of the research.</p>
 <p>Saltmarsh is the standard to beat. In a 300-metre wave flume, it kept reducing waves under storm surge conditions, and its surface resisted erosion even as stems broke. <a href="#r4">[4]</a></p>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>4. Drawbacks, or co-benefits in disguise?</h2>
-<p>Some drawbacks may turn out to be benefits, and some will just be drawbacks. The research should test each one both ways.</p>
-<div class="scroll"><table class="tbl">
+<p>Some drawbacks may turn out to be benefits, and some may cause lasting harm. The research should test each one both ways.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Habitat trade-offs"><table class="tbl">
 <tr><th>Usual concern</th><th>Possible co-benefit</th><th>What the research must check</th></tr>
 <tr><td>Changes open mudflats</td><td>Sheltered nursery habitat for fish and shellfish</td><td>Whether wading birds lose feeding ground</td></tr>
 <tr><td>Traps sediment</td><td>Ground level rises with the sea</td><td>Effects on channels and on sediment supply nearby</td></tr>
@@ -144,15 +251,16 @@ li{margin-bottom:6px}
 <li><b>Cold.</b> The grey mangrove, <i>Avicennia marina</i>, reaches its southern limit at about 38°S in New Zealand <a href="#r5">[5]</a> and Corner Inlet, Australia. <a href="#r6">[6]</a> England lies between about 50° and 56°N. Frost is thought to help set that limit.</li>
 <li><b>Light.</b> English winter days are short. A plant that survives the frost may still not grow well enough to be useful.</li>
 <li><b>Spread.</b> This has gone wrong before. In the 1960s, researchers planted grey mangroves from New Zealand in a reserve on Mission Bay, San Diego. After several attempts to eradicate them, some still survive. <a href="#r7">[7]</a> That is why containment comes first here.</li>
-<li><b>Law.</b> Rules on non-native species and protected sites apply, and many English estuaries are protected. Any gene editing would come under the <a href="https://www.legislation.gov.uk/ukpga/2023/6/contents">Genetic Technology (Precision Breeding) Act 2023</a>. This plan uses conventional breeding only.</li>
+<li><b>Law.</b> Rules on non-native species and protected sites apply, and many English estuaries are protected. This plan uses conventional breeding only.</li>
 </ul>
 <p class="big">A clear "no" by 2035 would also be a useful result.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>6. The plan, step by step</h2>
-<p>Each stage starts only if the one before it passes. Costs are our own rough estimates, to show the scale.</p>
-<div class="scroll"><table class="tbl">
+<h2 id="plan">6. The plan, step by step</h2>
+<ol class="reviews"><li><b>2028</b>Could the trees survive?</li><li><b>2031</b>Can they grow through winter?</li><li><b>2035</b>Do they add enough protection to justify the risk?</li></ol>
+<p>Each stage starts only if the one before it passes. The costs are our estimates. We suggest possible partners below. No organisation is committed by this proposal.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Research costs and stages"><table class="tbl">
 <tr><th>Stage</th><th>What happens</th><th>Who</th><th>Cost</th></tr>
 <tr><td><b>0. Scope</b><br>2027 to 2028</td><td>Review the evidence on cold tolerance. Model southern English estuaries under UK climate projections to 2100. Compare with saltmarsh on the same measures.</td><td>Environment Agency and Defra, with university partners</td><td>£150k to £300k</td></tr>
 <tr class="gate"><td colspan="4">Gate 1, 2028: could any mangrove population plausibly survive English conditions by 2050 to 2100? If not, stop and publish.</td></tr>
@@ -160,7 +268,7 @@ li{margin-bottom:6px}
 <tr class="gate"><td colspan="4">Gate 2, 2031: do selected plants survive and grow in simulated English winters? Independent ecological review.</td></tr>
 <tr><td><b>2. Contained trial</b><br>2031 to 2035</td><td>Closed outdoor tanks at one site with no protected status, beside matching saltmarsh tanks. No seed release, and a removal plan before anything is planted. Measure waves, sediment, carbon, wildlife and spread risk.</td><td>Research consortium, with Natural England advising and an independent panel</td><td>£1m to £2m</td></tr>
 <tr class="gate"><td colspan="4">Gate 3, 2035: do mangroves clearly add something native habitats cannot, at acceptable ecological risk? Public report and consultation.</td></tr>
-<tr><td><b>3. Decide</b><br>2035 onward</td><td>If yes, one licensed pilot where native options fall short. If no, close the programme and keep the data.</td><td>Environment Agency, Defra, Natural England</td><td>Decided then</td></tr>
+<tr><td><b>3. Decide</b><br>2035 onward</td><td>If yes, consider a separate application for one pilot where native options fall short. If no, close the programme and keep the data.</td><td>Environment Agency, Defra, Natural England</td><td>Decided then</td></tr>
 </table></div>
 <h3>Stop rules, agreed in advance</h3>
 <ul>
@@ -183,9 +291,9 @@ li{margin-bottom:6px}
 <h3>Does this distract from restoring saltmarsh?</h3>
 <p>It should not. Saltmarsh works in England now and should be scaled up whatever this research finds. This needs separate, much smaller funding.</p>
 <h3>Can mangroves survive in England?</h3>
-<p>Not reliably today, as far as we know. The open question is whether the hardiest plants could survive the climate of 2070 to 2100. Stage 0 is a cheap way to find out if that is worth testing.</p>
+<p>Not reliably today, as far as we know. The open question is whether the hardiest plants could survive the climate of 2070 to 2100. Stage 0 uses climate models to find out if that is worth testing.</p>
 <h3>Is a non-native species too risky?</h3>
-<p>It could be, and San Diego shows why. Nothing is released under this plan. Planting outside a trial would need a licence and public consultation, after 2035.</p>
+<p>It could be, and San Diego shows why. Nothing is released under this plan. We would seek separate regulatory approval and public consultation before considering any outdoor release after 2035.</p>
 <h3>What if the answer is no?</h3>
 <p>Then a small sum has settled the question, and the findings are public for everyone working on mangroves, including in the UK Overseas Territories that have them.</p>
 </div></section>
@@ -211,6 +319,8 @@ li{margin-bottom:6px}
 <li id="r5">Beard (2006). <a href="https://researchcommons.waikato.ac.nz/handle/10289/12773">PhD thesis on the southern limits of <i>Avicennia</i> in New Zealand</a>. University of Waikato.</li>
 <li id="r6">Australian Institute of Marine Science. <a href="https://www.aims.gov.au/sites/default/files/AIMS%20Mangroves%20of%20Queensland%20-%20Grey%20Mangrove.pdf">Mangroves of Queensland: Grey Mangrove</a>.</li>
 <li id="r7">Smithsonian Environmental Research Center, NEMESIS database. <a href="https://invasions.si.edu/nemesis/species_summary/506840"><i>Avicennia marina</i></a>.</li>
+<li id="r8">Australian Government. <a href="https://wetlandinfo.des.qld.gov.au/resources/static/pdf/resources/fact-sheets/profiles/p01867aa.pdf#page=15">Whimbrel feeding and roosting behaviour</a>, p. 15.</li>
+<li id="r9">Osland and colleagues (2022). <a href="https://doi.org/10.1111/gcb.16111">The impacts of mangrove range expansion on wetland ecosystem services in the southeastern United States</a>. <i>Global Change Biology</i>. <a href="https://repository.library.noaa.gov/view/noaa/43126/noaa_43126_DS1.pdf#page=30">Birds section (PDF)</a>.</li>
 </ol>
 </div></section>
 
