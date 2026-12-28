@@ -145,7 +145,9 @@ a:hover{color:var(--pc-accent2);}
 .pc-proj-vote .pc-proj-title{font-size:clamp(22px,2.6vw,30px);}
 .pc-proj-group{grid-column:1 / -1;padding:18px 2px 0;}
 .pc-proj-group p{max-width:70ch;margin:6px 0 0;}
-.pc-news{margin:0 0 26px;padding:20px 24px;border-radius:16px;border:1px solid var(--pc-line);border-left:4px solid var(--pc-accent);background:rgba(255,255,255,0.85);color:var(--pc-ink);}
+.pc-news{margin:0;padding:20px 24px;border-radius:16px;border:1px solid var(--pc-line);border-left:4px solid var(--pc-accent);background:rgba(255,255,255,0.85);color:var(--pc-ink);}
+.pc-news-top{padding:28px 28px 0;}
+.pc-news-top .pc-news{max-width:1060px;margin:0 auto;position:relative;z-index:1;}
 .pc-news-kicker{display:block;font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--pc-accent);}
 .pc-news h3{font-family:var(--pc-head);font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-0.01em;margin:8px 0 10px;}
 .pc-news p{margin:0 0 10px;font-size:15.5px;line-height:1.55;color:var(--pc-dim);max-width:78ch;text-wrap:pretty;}
@@ -202,8 +204,18 @@ a:hover{color:var(--pc-accent2);}
 <div style="position:relative;z-index:2;">
 <!-- SITE HEADER -->
 <div id="pc-site-header"></div>
+<!-- LATEST NEWS -->
+<div class="pc-news-top">
+<aside class="pc-news" id="us-strikes-cuba" aria-labelledby="us-strikes-cuba-title">
+<span class="pc-news-kicker">Latest news · 28 December 2026</span>
+<h3 id="us-strikes-cuba-title">US strikes Cuba</h3>
+<p>Word appeared on Instagram that the United States had bombed Cuba. A quick check confirmed it is being reported by the <a href="https://www.bbc.com/news/live/c3y0xv8jlpgwt" rel="noopener" target="_blank">BBC</a>, <a href="https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates" rel="noopener" target="_blank">The Guardian</a>, and the <a href="https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e" rel="noopener" target="_blank">Financial Times</a>.</p>
+<p class="pc-news-quote">Reality is satire, satire is reality. We do not know what to think, but bombs rarely bring democracy and prosperity — unless you are the military-industrial complex.</p>
+<div class="pc-news-links"><a href="https://uswars.planetarycouncil.org/" rel="noopener" target="_blank">uswars.planetarycouncil.org ↗</a><a href="https://trumpisms.planetarycouncil.org/" rel="noopener" target="_blank">trumpisms.planetarycouncil.org ↗</a></div>
+</aside>
+</div>
 <!-- HERO / INTRO -->
-<section id="top" style="padding:104px 28px 76px;">
+<section id="top" style="padding:56px 28px 76px;">
 <div style="max-width:1060px;margin:0 auto;position:relative;">
 <div style="position:absolute;right:-24px;top:-56px;width:min(42vw,420px);aspect-ratio:1;opacity:calc(var(--pc-rings-op)*0.4);pointer-events:none;animation:pc-spin 120s linear infinite;animation-play-state:var(--pc-play);">
 <svg height="100%" viewbox="0 0 200 200" width="100%"><g fill="none" stroke="var(--pc-accent)" stroke-width="0.8"><circle cx="100" cy="100" r="34"></circle><circle cx="134" cy="100" r="34"></circle><circle cx="66" cy="100" r="34"></circle><circle cx="117" cy="70.6" r="34"></circle><circle cx="117" cy="129.4" r="34"></circle><circle cx="83" cy="70.6" r="34"></circle><circle cx="83" cy="129.4" r="34"></circle></g></svg>
@@ -294,13 +306,6 @@ a:hover{color:var(--pc-accent2);}
 <p style="margin:0 0 14px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--pc-dim);line-height:1.7;">We are building in public · We welcome criticism, especially constructive criticism · Obstacle-driven development</p>
 <h2 class="pc-section-title">Publications and projects</h2>
 <p class="pc-priority">The vote is our primary objective. Climate is a threat multiplier, but right now we are in the middle of the threat: ending war is the absolute priority, so the world can focus on climate. That is why the war work comes first.</p>
-<aside class="pc-news" id="us-strikes-cuba" aria-labelledby="us-strikes-cuba-title">
-<span class="pc-news-kicker">28 December 2026 · 10:47 UK time</span>
-<h3 id="us-strikes-cuba-title">US strikes Cuba</h3>
-<p>At 10:47 UK time, word appeared on Instagram that the United States had bombed Cuba. A quick check confirmed it is being reported by the <a href="https://www.bbc.com/news/live/c3y0xv8jlpgwt" rel="noopener" target="_blank">BBC</a>, <a href="https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates" rel="noopener" target="_blank">The Guardian</a>, and the <a href="https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e" rel="noopener" target="_blank">Financial Times</a>.</p>
-<p class="pc-news-quote">Reality is satire, satire is reality. We do not know what to think, but bombs rarely bring democracy and prosperity — unless you are the military-industrial complex.</p>
-<div class="pc-news-links"><a href="https://uswars.planetarycouncil.org/" rel="noopener" target="_blank">uswars.planetarycouncil.org ↗</a><a href="https://trumpisms.planetarycouncil.org/" rel="noopener" target="_blank">trumpisms.planetarycouncil.org ↗</a></div>
-</aside>
 <div class="pc-proj" id="publications">
 <a class="pc-proj-vote" href="/vote/"><span class="pc-proj-kicker">Primary objective</span><span class="pc-proj-title">Vote</span><p>Have your say in the new system. Ten questions, and an I VOTED badge when you finish.</p></a>
 <a class="pc-proj-wide" href="/publications/hamas-deproscription.html"><span class="pc-proj-kicker">Diplomacy · Law · Press release 1 December 2026</span><span class="pc-proj-title">Hamas Deproscription</span><p>We are in the business of global diplomacy, so we need to be able to speak with everyone who is part of the conflict. Planetary Council is taking part in the legal process to deproscribe Hamas in the UK, under the Terrorism Act 2000.</p><span class="pc-war">War</span></a>
