@@ -143,6 +143,8 @@ a:hover{color:var(--pc-accent2);}
 .pc-proj-vote{grid-column:1 / -1;border:1.5px solid #15803d !important;}
 .pc-proj-vote .pc-proj-kicker{color:#15803d;}
 .pc-proj-vote .pc-proj-title{font-size:clamp(22px,2.6vw,30px);}
+.pc-articles-trio{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px;}
+@media (max-width:860px){.pc-articles-trio{grid-template-columns:1fr;}}
 .pc-proj-group{grid-column:1 / -1;padding:18px 2px 0;}
 .pc-proj-group p{max-width:70ch;margin:6px 0 0;}
 .pc-news{margin:0;padding:20px 24px;border-radius:16px;border:1px solid var(--pc-line);border-left:4px solid var(--pc-accent);background:rgba(255,255,255,0.85);color:var(--pc-ink);}
@@ -351,7 +353,12 @@ a:hover{color:var(--pc-accent2);}
 <!-- ARTICLES -->
 <section id="articles" style="padding:44px 28px 60px;border-top:1px solid var(--pc-line);scroll-margin-top:64px">
 <div style="max-width:1060px;margin:0 auto">
-<h2 class="pc-section-title">Articles</h2>
+<h2 class="pc-section-title">Articles and publications</h2>
+<div class="pc-proj pc-articles-trio" id="why-we-believe">
+<a href="/publications/moon-landing.html"><span class="pc-proj-kicker">Evidence · December 2026</span><span class="pc-proj-title">Why We Believe the Moon Landing Happened</span><p>A world watching, mirrors on the Moon that still return laser pulses, and landing sites photographed from orbit by several space agencies.</p></a>
+<a href="/publications/flat-earth.html"><span class="pc-proj-kicker">Evidence · December 2026</span><span class="pc-proj-title">Why We Believe the Earth Is Not Flat</span><p>Shadows, ships over the horizon, changing stars and a 2,200-year-old measurement. Six reasons, most of which you can check yourself.</p></a>
+<a href="/publications/climate-change.html"><span class="pc-proj-kicker">Evidence · December 2026</span><span class="pc-proj-title">Why We Believe Climate Change Is Happening</span><p>The evidence that the planet is warming and that we are causing it, and why the action has to match the scale of the problem.</p></a>
+</div>
 <div class="pc-proj" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
 <a href="/publications/reality-distortion-field.html"><span class="pc-proj-kicker">Essay · December 2026</span><span class="pc-proj-title">Reality Distortion Field</span><p>Who tells the most powerful person in the room they’re wrong? From Steve Jobs and Elon Musk to Stalingrad and the Kremlin.</p></a>
 <a href="/publications/emergent-goal-inversion.html"><span class="pc-proj-kicker">Meta-crisis · Research proposal · December 2026</span><span class="pc-proj-title">Emergent Goal Inversion</span><p>When agents who genuinely share a goal collectively produce its opposite. Individual alignment is not sufficient. Collective alignment must be engineered.</p></a>
