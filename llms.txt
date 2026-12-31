@@ -53,7 +53,7 @@ Six proposals about Claude's Constitution, in one 42-page PDF: a legacy test
 before any action, asking for a second opinion, hard limits, broad and
 diverse input, impossible dilemmas. Independent, not affiliated with
 Anthropic. Fact-check it.
-https://planetarycouncil.org/publications/Claude-Constitution-Reflection.pdf
+https://planetarycouncil.org/publications/claude-constitution-reflections.pdf
 Original: https://github.com/anthropics/claude-constitution/issues/19
 January and December 2026 versions side by side: https://claudeconstitution.planetarycouncil.org
 
