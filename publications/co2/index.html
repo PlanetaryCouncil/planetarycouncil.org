@@ -13,6 +13,15 @@
 section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bold;font-size:22px;padding:13px 4px}header{justify-content:center;font-size:19px}.rabbit{margin:0 auto 16px}.rabbit svg{width:86px}.speech{font-size:23px}h1{margin:12px auto 18px}.pair{margin-bottom:22px}footer{margin:25px auto}footer a{margin:0 10px;font-size:16px}button+button{margin-left:9px;background:#fffdf4;color:#153d36;box-shadow:0 0 0 2px #153d36}button+button:hover{background:#d8f1dc}button{min-width:0}#note{font-size:15px;margin:18px auto 0}button:disabled{opacity:.5;cursor:default}
 @media(max-width:650px){.pair{grid-template-columns:1fr;gap:12px}.pair section{width:100%;max-width:410px;margin:auto}.rabbit svg{width:60px}.speech{font-size:17px}.gas{font-size:18px;padding:6px}header{font-size:16px}h1{font-size:30px;margin:6px 0 10px}.world{max-height:305px}h2{font-size:20px}button{font-size:15px;padding:10px 16px}footer a{display:block;margin:10px}}
 @media(max-width:730px){.wide{display:none}} .world{color:#de6260}.world.rich{color:#bc302c}.rich .through{display:none}.rise{transition:transform .55s;transform-origin:0 91px}.rich .rise{transform:scaleY(1.36)}.rich .extraGas{display:inline}.extraGas{display:none}.beam{stroke-dasharray:8 7;animation:drift 1.2s linear infinite}@keyframes drift{to{stroke-dashoffset:-30}}.caption9{font-size:clamp(18px,2vw,22px);margin:13px auto 5px}.key9{font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:9px auto 15px}.key9 span{display:flex;align-items:center;gap:5px}.key9 i{height:5px;width:23px;border-radius:4px}#note{margin:9px auto 16px} @media(prefers-reduced-motion:reduce){.beam{animation:none}.rise{transition:none}}
+
+.hit,.emit,.halo,.energy,.returning{animation-duration:3.6s;animation-iteration-count:infinite;animation-timing-function:linear}
+.hit{animation-name:hit}.emit{animation-name:emit}.halo{animation-name:flash}.energy,.returning{stroke-dasharray:14 110;opacity:0}.energy{animation-name:inbound}.returning{animation-name:outbound}
+@keyframes hit{0%,34%{opacity:1}43%,94%{opacity:.27}100%{opacity:1}}
+@keyframes emit{0%,45%{opacity:.18}52%,89%{opacity:1}100%{opacity:.18}}
+@keyframes flash{0%,28%,64%,100%{opacity:0}36%,47%{opacity:1}}
+@keyframes inbound{0%{stroke-dashoffset:14;opacity:1}34%{stroke-dashoffset:-100;opacity:1}35%,100%{opacity:0}}
+@keyframes outbound{0%,48%{stroke-dashoffset:14;opacity:0}49%{opacity:1}88%{stroke-dashoffset:-100;opacity:1}89%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hit,.emit,.halo,.energy,.returning{animation:none}.halo{opacity:.65}}
 </style>
 <main><header><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#185443"/><path d="M20 33V18Q11 20 8 10Q20 9 20 20Q22 6 33 7Q32 19 20 20" fill="#dcf58c" stroke="#dcf58c" stroke-width="2"/></svg>CO₂ Demonstration Center</header>
 <h1>Why more CO₂ makes Earth hotter</h1>
@@ -34,8 +43,8 @@ section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bol
 <div class="speech">“To avoid allegations of foreign influence,<br class="wide"> <strong>we use thermometers from multiple countries.</strong>”</div></div>
 <div class="pair" id="pair" aria-live="polite"></div>
 <div class="key9"><span><i style="background:#ffda30"></i>Sunlight in</span><span><i style="background:#e88c05"></i>Heat out or back down</span><span><svg width="36" height="18" viewBox="-18 -9 36 18"><circle cx="-11" r="6" fill="#d94735"/><circle cx="11" r="6" fill="#d94735"/><circle r="7" fill="#203748"/></svg>CO₂</span></div>
-<p class="caption9">Follow the gold arrows. Some heat escapes. The air sends some back down.<br><b>With more CO₂, less heat escapes at first.</b></p>
-<p id="note">The arrows show how heat moves in the atmosphere. The thermometer levels are examples only.</p>
+<p class="caption9">Follow the gold arrows. Some heat escapes. CO₂ absorbs some.<br>The air gives off heat in all directions, including back down.<br><b>With more CO₂, less heat escapes at first.</b></p>
+<p id="note">The glow marks absorption. The arrows show examples of heat moving through the air. The thermometer levels are examples only.</p>
 <button id="swap">Swap sides</button><button id="match">Match the air</button>
 
 <section style="background:#e5f3e8;margin:28px auto 10px;padding:20px;max-width:760px;border-radius:18px"><h2 style="padding:0">See it for yourself</h2><p style="margin:10px auto 14px">Watch a candle through a tube. As CO₂ fills the tube, the flame fades from a special camera’s view. The candle is still burning outside the tube. Less infrared light reaches the camera.</p>
@@ -43,7 +52,7 @@ section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bol
 <details><summary>What would the thermometers tell us?</summary>
 <p>Start with ordinary air in both greenhouses. Check all eight thermometers together first. Compare each pair in matching spots out of direct sunlight.</p>
 <p>The drawing exaggerates the molecules and shows one possible outcome. Both greenhouses receive the same sunlight. A real test may show no detectable temperature difference. Swap sides and ask whether any temperature difference follows the gas. Even if all four pairs agree, the readings alone can’t tell you why the temperature changed.</p>
-<p>The greenhouse outlines frame the comparison. The arrows show what happens in the air. They do not show heat passing through real glass. A closed greenhouse also stays warm because the glass keeps warm air from blowing away.</p>
+<p>CO₂ does not act like a mirror. It absorbs infrared light. Energy can pass between molecules, and the air emits infrared light in all directions. The animation shows these steps in slow motion. The greenhouse outlines frame the comparison. The arrows show what happens in the air. They do not show heat passing through real glass. A closed greenhouse also stays warm because the glass keeps warm air from blowing away.</p>
 <p>Keep this a virtual comparison. Never release CO₂ into a greenhouse people enter.</p></details>
 <footer><a href="/#publications">Planetary Council publications</a><a href="scales.html">Greenhouse &amp; planetary scales</a><a href="experiment.html">See infrared absorption</a></footer>
 <script>
@@ -60,20 +69,21 @@ function house(i){return `<section><h2>Greenhouse ${i+1}</h2>
 <g fill="none" stroke="#ffda30" stroke-width="7" stroke-linecap="round">
 <path d="M46 6L45 220M65 3L86 76M81-9L96 32"/></g>
 <path fill="#ffda30" d="M44 237L35 217H55ZM90 92L76 77L95 71ZM100 47L86 32L103 27Z"/>
-${[110,210,310,410].map((x,j)=>{
-const up=j===3?'M410 228V160':'M'+x+' 228V-55'
-const back=j===3?'M393 133Q348 139 348 143V214':'M192 50Q147 64 147 140V214'
-const draw=(d,x,y,down)=>`<g><path d="${d}" fill="none" stroke="#9b5107" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffac0a" stroke-width="7"/><path d="${d}" fill="none" stroke="#fff79c" stroke-width="5" class="beam"/><path transform="translate(${x} ${y}) scale(1 ${down?-1:1})" d="M0-21L-13 3H13Z" fill="#ffbd11" stroke="#9b5107" stroke-width="2.5" stroke-linejoin="round"/></g>`
-if(j===3)return draw(up,410,160,false)+draw(back,348,214,true)
-if(j===1)return `<g class="through">${draw(up,x,-55,false)}</g><g class="extraGas">${draw('M210 228V72',210,72,false)}${draw(back,147,214,true)}</g>`
-return draw(up,x,-55,false)
-}).join('')}
-<use href="#mol${i}" transform="translate(410 132) rotate(24)"/>
-<use href="#mol${i}" transform="translate(274 66) rotate(-18)"/>
 <g class="extraGas">
-${[[210,43,-16],[265,97,18],[181,94,-30],[247,189,76],[365,98,16],[62,131,5],[248,133,-30]].map(([x,y,a])=>`<use href="#mol${i}" transform="translate(${x} ${y}) rotate(${a}) scale(.86)"/>`).join('')}
+${[[265,97,18],[247,189,76],[338,93,16],[62,131,5],[248,133,-30]].map(([x,y,a])=>`<use href="#mol${i}" transform="translate(${x} ${y}) rotate(${a}) scale(.86)"/>`).join('')}
 </g>
-
+<use href="#mol${i}" transform="translate(274 66) rotate(-18)"/>
+${[110,210,310,410].map((x,j)=>{
+const draw=(d,tx,ty,angle,phase='')=>`<g class="${phase}"><path d="${d}" fill="none" stroke="#9b5107" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffac0a" stroke-width="7"/><path d="${d}" pathLength="100" fill="none" stroke="#fffbd1" stroke-width="5" class="${phase==='hit'?'energy':phase==='emit'?'returning':'beam'}"/><path transform="translate(${tx} ${ty}) rotate(${angle})" d="M0-19L-11 3H11Z" fill="#ffbd11" stroke="#9b5107" stroke-width="2.5" stroke-linejoin="round"/></g>`
+const escape=()=>draw('M'+x+' 228V-55',x,-55,0)
+if(j===0||j===2)return escape()
+const y=j===1?59:128,down=x-63
+const node=`<g transform="translate(${x} ${y})"><circle class="halo" r="25" fill="#fff38c" stroke="#ffac0a" stroke-width="3"/><circle r="21" fill="#fff8dd" stroke="#b65800" stroke-width="2"/><use href="#mol${i}"/></g>`
+const rays=draw('M'+x+' 228V'+(y+40),x,y+40,0,'hit')+
+draw('M'+x+' '+y+' Q'+down+' '+y+' '+down+' '+(y+50)+'V214',down,214,180,'emit')+
+draw('M'+x+' '+y+'l-31 -41',x-31,y-41,-37,'emit')+node
+return j===1?`<g class="through">${escape()}</g><g class="extraGas">${rays}</g>`:rays
+}).join('')}
 ${labels.map((l,j)=>`<g transform="translate(${79+j*100.5} 131)">
 
 <g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
@@ -81,9 +91,9 @@ ${labels.map((l,j)=>`<g transform="translate(${79+j*100.5} 131)">
 <path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
 <text y="127" style="font-size:22px;fill:#153d36">${l}</text></g>`).join('')}
 <g id="tank${i}" transform="translate(483 290)" style="display:none" stroke="#183e3a" stroke-width="3.5" stroke-linejoin="round">
-<path d="M-6-132H-19Q-37-132-37-150V-155Q-37-165-52-165" stroke-width="9" fill="none"/>
-<path d="M-6-132H-19Q-37-132-37-150V-155Q-37-165-52-165" stroke="#88bbce" stroke-width="4" fill="none"/>
-<circle cx="-52" cy="-165" r="7" fill="#f5bb56"/>
+<path d="M-6-132H-25Q-35-132-35-120V-98Q-35-88-52-88" stroke-width="9" fill="none"/>
+<path d="M-6-132H-25Q-35-132-35-120V-98Q-35-88-52-88" stroke="#88bbce" stroke-width="4" fill="none"/>
+<circle cx="-52" cy="-88" r="7" fill="#f5bb56"/>
 <ellipse cy="3" rx="39" ry="7" stroke="none" fill="#699a56"/>
 <rect x="-8" y="-142" width="16" height="23" fill="#f5bb56"/>
 <rect x="-17" y="-146" width="34" height="8" rx="3" fill="#eb654a"/>
