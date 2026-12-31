@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does more CO₂ warm Earth?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf4;color:#153d36;font:18px/1.45 "Trebuchet MS",Arial,sans-serif}main{max-width:1090px;margin:auto;text-align:center;padding:0 22px 46px}header{display:flex;align-items:center;padding:22px 0;gap:10px;font-weight:bold;font-size:17px}header svg{width:37px}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;line-height:1.06;margin:16px 0 10px}p{margin:8px auto 20px;max-width:720px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 20px}section{border-radius:24px;background:#102d48;color:white;overflow:hidden;position:relative}h2{font-size:clamp(20px,2.4vw,28px);margin:0;padding-top:18px;line-height:1.16}.world{display:block;width:100%}.caption{font-weight:bold;padding:14px 4px;font-size:clamp(18px,2vw,23px);background:#c7efde;color:#123e32}.extra .caption{background:#ffcf91;color:#692c20}.extra .air{opacity:1}.air{opacity:0;transition:opacity .35s}.extra .escape{opacity:0}.escape{transition:opacity .35s}.flow{stroke-dasharray:10 11;animation:travel 1.5s linear infinite}@keyframes travel{to{stroke-dashoffset:-42}}button{background:#154b3b;color:white;font:inherit;font-weight:bold;padding:12px 24px;border:0;border-radius:36px;cursor:pointer;box-shadow:0 4px #092d22}button:hover{background:#21664e}#why{font-size:clamp(21px,2.5vw,29px);letter-spacing:-.025em;margin:21px auto 14px;font-weight:bold;line-height:1.24}.key{display:flex;justify-content:center;gap:22px;font-size:16px;flex-wrap:wrap}.key span:before{content:"";display:inline-block;border-radius:50%;background:#ffcf43;width:13px;height:13px;margin-right:7px}.key span+span:before{background:#ff785d}details{max-width:760px;margin:25px auto 0;padding:17px 0 0;border-top:1px solid #b8d1c9;text-align:left}summary{font-weight:bold;cursor:pointer}a{color:#145749}small{display:block;color:#44645d;font-size:14px;margin:20px auto 0}svg text{fill:white;font-family:Arial,sans-serif;font-weight:bold;text-anchor:middle;font-size:20px}@media(max-width:620px){main{padding:0 10px 36px}header{padding:14px 3px;font-size:15px}header svg{width:29px}.pair{gap:7px;margin:18px 0}section{border-radius:14px}.caption{font-size:16px;min-height:68px;display:grid;place-items:center;padding:6px}h2{font-size:18px;padding:13px 0 7px}.key{gap:13px;font-size:14px}body{font-size:16px}svg text{font-size:29px}.world{height:auto}h1{margin-top:10px}details{padding-inline:7px}}@media(prefers-reduced-motion:reduce){.flow{animation:none}.air,.escape{transition:none}}
+</style>
+<main><a href="./" style="display:inline-block;margin-top:12px">CO₂ Demonstration Center</a><header><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#185443"/><path d="M20 33V18Q11 20 8 10Q20 9 20 20Q22 6 33 7Q32 19 20 20" fill="#dcf58c" stroke="#dcf58c" stroke-width="2"/></svg>CO₂ Demonstration Center</header>
+<h1>Same sun. Why warmer?</h1><p>Imagine two Earths. They start at the same temperature.<br>Both get the same amount of sunlight.</p>
+<div class="key"><span>Sunlight coming in</span><span>Heat going out</span></div>
+<div class="pair" id="pair"></div>
+<button id="toggle">Remove extra CO₂</button>
+<div aria-live="polite"><p id="why"></p></div>
+<small>Illustration of the first moments after adding CO₂. The arrows show direction, not amounts.</small>
+<details><summary>What does CO₂ actually do?</summary><p>Warm ground gives off invisible light called infrared. CO₂ absorbs some of it. The air also gives off infrared in all directions, including back toward the ground.</p><p>Think of a blanket. Your body makes the heat. The blanket slows how fast you lose it. On Earth, the Sun supplies the energy and CO₂ slows the loss of heat to space.</p><p>As Earth warms, it sends more energy out. Eventually, as much energy leaves as arrives, but Earth is warmer.</p><a href="https://scied.ucar.edu/learning-zone/how-climate-works/greenhouse-effect">Read about the greenhouse effect</a></details>
+<details><summary>Can I see CO₂ absorbing infrared?</summary><p>Yes. A special camera can show a flame fading behind CO₂. The flame stays outside the gas and keeps burning. The camera measures light, not the temperature of a room.</p><p><a href="https://www.youtube.com/watch?v=Ot5n9m4whaw">Watch the real experiment</a> · <a href="experiment.html">Try the illustrated experiment</a></p></details>
+<script>
+function world(i){
+return `<section id="earth${i}"><h2>Less CO₂</h2>
+<svg class="world" viewBox="0 0 460 320" aria-hidden="true">
+<defs><linearGradient id="space${i}" x2="0" y2="1"><stop stop-color="#102d48"/><stop offset=".54" stop-color="#19496c"/><stop offset="1" stop-color="#5fb5da"/></linearGradient>
+<clipPath id="earthclip${i}"><circle cx="230" cy="670" r="430"/></clipPath></defs>
+<rect width="460" height="320" fill="url(#space${i})"/>
+${Array.from({length:30},(_,k)=>'<circle cx="'+(k*147%459)+'" cy="'+(k*41%185+8)+'" r="'+(k%3*.55+.7)+'" fill="#e7ffff" opacity=".63"/>').join('')}
+<g transform="translate(82 69)"><circle r="36" fill="#ffcf43" stroke="#fff0a6" stroke-width="6"/><circle r="51" fill="none" stroke="#ffe071" stroke-width="11" stroke-dasharray="5 21.7" stroke-linecap="round"/></g>
+<path d="M103 119L153 218" stroke="#ffd550" stroke-width="10" class="flow"/><path d="M161 235L136 215L162 202Z" fill="#ffd550"/>
+<circle cx="230" cy="670" r="451" fill="#acf1ff" opacity=".2"/>
+<circle cx="230" cy="670" r="430" fill="#1787c8" stroke="#a5eeff" stroke-width="6"/>
+<g clip-path="url(#earthclip${i})" fill="#83cf75"><path d="M-4 278L72 222L220 240L193 263L135 269L121 292L84 285L49 330H0ZM278 235L367 236L459 309L430 324L365 292L365 278L324 279Z"/><path d="M176 312L203 278L251 271L291 290L260 321Z" fill="#a6dc68"/></g>
+<g fill="none" stroke="#ff8167" stroke-width="8" class="flow"><path d="M228 224V47"/><path d="M318 232V157"/><path class="escape" d="M318 157V47"/><path class="air" d="M340 153Q398 158 393 239"/></g>
+<g fill="#ff8167"><path d="M228 25l-14 26h28Z"/><path class="escape" d="M318 25l-14 26h28Z"/><path class="air" d="M393 261l-14-26h28Z"/></g>
+<g class="air"><rect x="270" y="115" width="96" height="48" rx="24" fill="#ece7ff"/><text x="318" y="148" style="fill:#473784;font-size:29px">CO₂</text></g>
+</svg><div class="caption">More heat escapes</div></section>`}
+document.getElementById('pair').innerHTML=world(0)+world(1)
+let extra=true
+const button=document.getElementById('toggle'),right=document.getElementById('earth1')
+function show(){
+right.classList.toggle('extra',extra)
+right.querySelector('h2').textContent=extra?'More CO₂':'Less CO₂'
+for(const [n,e] of document.querySelectorAll('.caption').entries())e.textContent=extra?(n?'Less heat escapes':'More heat escapes'):'Same heat loss'
+button.textContent=extra?'Remove extra CO₂':'Add CO₂ on the right'
+document.getElementById('why').textContent=extra?'The Earth on the right loses heat more slowly. So it warms up.':'Same sunlight. Same heat loss. Both stay equally warm.'
+}
+button.onclick=()=>{extra=!extra;show()};show()
+</script></main></html>

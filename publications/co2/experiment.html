@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The disappearing flame | CO₂ Demonstration Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.45 "Trebuchet MS",Arial,sans-serif;background:#fffdf4;color:#173d34}main{width:min(1160px,95%);margin:auto;text-align:center;padding-bottom:50px}header{display:flex;align-items:center;justify-content:space-between;padding:19px 0;font-size:17px;font-weight:bold}header span{display:flex;align-items:center;gap:9px}button{font:inherit;font-weight:bold;color:inherit;cursor:pointer;border:0;border-radius:40px;background:#fffdf4;padding:10px 21px;box-shadow:0 0 0 1.5px #183e35,0 4px #183e35}button:hover{background:#ffdf81}button:active{transform:translateY(3px);box-shadow:0 0 0 2px}button:focus-visible,[role=button]:focus-visible{outline:4px solid #265bd5}header button{font-size:15px;box-shadow:none;border:1px solid #8ca79c}h1{font-size:clamp(36px,5vw,66px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 10px}p{margin:6px auto 18px;max-width:720px}#scene{display:block;width:100%;border-radius:26px;margin:24px 0 0;background:#b3e7fa}svg text{font-family:inherit;font-weight:bold;fill:#173d34;text-anchor:middle}svg [role=button]{cursor:pointer}svg [role=button]:hover .label{fill:#ffe079}#bunny{transition:transform .65s ease}.bubble{animation:burp 1s ease-out both}@keyframes burp{from{transform:translate(568px,388px) scale(.1)}to{transform:translate(560px,263px) scale(1)}}.wind{animation:breeze 3s infinite linear;stroke-dasharray:18 9}@keyframes breeze{to{stroke-dashoffset:-108}}.actions{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0}.gold{background:#ffce57}.dark{background:#174c3c;color:white}.dark:hover{background:#26664f}article{margin:26px auto 0;max-width:800px}h2{font-size:28px;letter-spacing:-.04em;line-height:1.15;margin:0 0 10px}details{max-width:770px;margin:12px auto;text-align:left;padding:15px 0;border-top:1px solid #bdd1c6}summary{font-weight:bold;cursor:pointer}details p{margin:14px 0}a{color:#096455}dialog{max-width:min(92%,590px);border:0;border-radius:20px;background:#fffdf4;color:inherit;text-align:left;padding:32px}dialog::backdrop{background:#12362ca6}li{margin-bottom:12px}#sky{width:100%;max-width:550px}#phone{display:none}
+@media(max-width:650px){body{font-size:16px}header{font-size:14px;text-align:left;padding:12px 0}header span{max-width:170px}header button,button{padding:9px 12px;font-size:14px}h1{margin-top:8px}#scene{margin-top:15px;border-radius:14px}.actions{gap:10px;margin:14px 0}#phone{display:flex;gap:15px;justify-content:space-around;margin:12px 0 20px}h2{font-size:23px}article{margin-top:20px}dialog{padding:22px}}
+@media(prefers-reduced-motion:reduce){#bunny{transition:none}.wind,.bubble{animation:none}.bubble{transform:translate(560px,263px)}}
+ 
+.mode{display:flex;gap:5px;justify-content:center;border-radius:35px;width:fit-content;margin:auto;padding:5px;background:#e4efe7}.mode button{background:transparent;box-shadow:none}.mode [aria-pressed=true]{background:#164837;color:white}.mode button:hover{box-shadow:inset 0 0 0 2px #669b83}
+header a{font-size:15px;font-weight:bold}#scene{margin-top:15px}h1{margin-top:4px}article{margin-top:18px}.tip{font-size:14px;margin:9px auto;color:#48625a}.actions{margin:16px auto 24px}.zoom{max-width:770px;margin:26px auto;background:#17394b;border-radius:20px;padding:22px;color:white}.zoom svg{width:100%;max-width:490px}.zoom p{margin:0 auto}.zoom text{fill:white}.leftO,.rightO{transform-box:fill-box;transform-origin:center}.leftO{animation:shake .22s infinite alternate}.rightO{animation:shake .22s infinite alternate-reverse}@keyframes shake{to{transform:translateX(9px)}}.packet{animation:fly 2s infinite}@keyframes fly{0%{transform:translateX(-65px)}65%{opacity:1}80%,100%{transform:translateX(105px);opacity:0}}@media(prefers-reduced-motion:reduce){.zoom *{animation:none}}@media(max-width:650px){.tip{font-size:13px}header a{max-width:126px;text-align:right}.zoom{padding:14px}}
+</style>
+<main><header><span><svg width="39" height="39" viewBox="0 0 40 40" style="flex-shrink:0"><circle cx="20" cy="20" r="20" fill="#185443"/><path d="M20 33V18Q11 20 8 10Q20 9 20 20Q22 6 33 7Q32 19 20 20" fill="#dcf58c" stroke="#dcf58c" stroke-width="2"/></svg>CO₂ Demonstration Center</span><a href="https://www.youtube.com/watch?v=Ot5n9m4whaw" target="_blank" rel="noopener">Watch the real experiment</a></header>
+<a href="./">Back to greenhouses</a><h1>Can you hide a flame with CO₂?</h1>
+<p>Both candles are OUTSIDE, behind the rooms. We compare light, not room temperature.</p>
+<div class="mode"><button id="eyes" onclick="mode(false)">Your eyes</button><button id="ir" onclick="mode(true)">Infrared camera</button></div>
+<svg id="scene" viewBox="0 0 1120 485" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Two sealed rooms. Compare the flames seen through the gas.">
+<defs><radialGradient id="light"><stop stop-color="#fff577"/><stop offset=".46" stop-color="#ff9530" stop-opacity=".7"/><stop offset="1" stop-color="#ff5e0a" stop-opacity="0"/></radialGradient>
+<linearGradient id="skyblue" x2="0" y2="1"><stop stop-color="#94dbfa"/><stop offset="1" stop-color="#e9faf3"/></linearGradient>
+<g id="cloud" fill="#fffef6"><rect x="-77" y="-14" width="154" height="29" rx="15"/><circle cx="-37" cy="-14" r="21"/><circle cy="-22" r="34"/><circle cx="38" cy="-10" r="18"/></g>
+<g id="tree"><path fill="#438d63" d="M-31 0Q-49-19-21-81Q0-136 22-81Q60 15 0 10Z"/><path d="M0 24V-65M0-26L-15-43M0-40L14-58" fill="none" stroke="#265f47" stroke-width="5" stroke-linecap="round"/></g>
+<g id="plant" stroke="#205039" stroke-width="3" stroke-linejoin="round"><path d="M0 0V-90" fill="none"/><path fill="#429649" d="M0-21Q-53-24-48-61Q-10-60 0-21M0-44Q41-46 40-79Q4-77 0-44M0-65Q-30-82-18-107Q11-98 0-65"/><path fill="#9ccf4b" d="M0-13Q37-49 48-30Q38-5 0-13M0-51Q-49-63-35-86Q-10-83 0-51M0-82Q7-114 31-109Q35-88 0-82"/><path d="M-30-4H30L22 34H-22Z" fill="#d57042"/><rect x="-34" y="-10" width="68" height="12" rx="3" fill="#ff9761"/></g>
+<g id="flower"><g fill="#fffefa"><circle cy="-5" r="4"/><circle cy="5" r="4"/><circle cx="-5" r="4"/><circle cx="5" r="4"/></g><circle r="3.6" fill="#ffb72d"/></g>
+</defs>
+<rect width="1120" height="365" fill="url(#skyblue)"/>
+<g transform="translate(560 75)" fill="#ffcf43"><circle r="47" stroke="#ffec9c" stroke-width="9"/><circle r="65" fill="none" stroke="#fff3b2" stroke-width="11" stroke-dasharray="5 29" stroke-linecap="round"/></g>
+<use href="#cloud" transform="translate(101 80) scale(.83)"/><use href="#cloud" transform="translate(984 78)"/><use href="#cloud" transform="translate(398 54) scale(.48)"/><use href="#cloud" transform="translate(700 87) scale(.56)"/>
+<path fill="#84bf88" d="M0 199Q176 92 428 234T900 206Q1012 152 1120 178V380H0"/>
+<path fill="#abda78" d="M0 256Q200 306 450 210T900 246L1120 215V485H0"/>
+<g id="trees"></g><path fill="#86c656" d="M0 322Q268 289 539 335T1120 317V485H0"/>
+<path fill="#a3d95c" d="M0 420Q248 337 620 389T1120 365V485H0"/>
+<g id="meadow"></g><g id="houses"></g>
+<g id="bunny" style="transform:translate(370px,441px)" stroke="#263e34" stroke-width="3.3" fill="#fffef6">
+<ellipse rx="34" ry="7" fill="#407934" stroke="none" opacity=".45"/><ellipse cy="-23" rx="20" ry="24"/><circle cx="-19" cy="-15" r="9"/><ellipse cx="-9" cy="-4" rx="12" ry="6"/><ellipse cx="14" cy="-4" rx="12" ry="6"/>
+<ellipse cx="-10" cy="-79" rx="9" ry="26" transform="rotate(-10 -10 -79)"/><ellipse cx="11" cy="-80" rx="9" ry="27" transform="rotate(10 11 -80)"/><path d="M-11-75l-3-18M11-75l3-18" stroke="#ffb1a0" stroke-width="6" stroke-linecap="round"/>
+<ellipse cy="-52" rx="26" ry="23"/><path fill="#ff914d" d="M-15-33Q0-28 15-33L5-17Z"/><g fill="#24362c" stroke="none"><circle cx="-9" cy="-53" r="3"/><circle cx="11" cy="-53" r="3"/><path d="M-4-48H6L1-43Z"/></g></g>
+<g id="cow" role="button" tabindex="0" aria-label="Make the cow burp" transform="translate(568 441)" stroke="#283c32" stroke-width="4" stroke-linejoin="round" fill="#fffdf2">
+<ellipse rx="94" ry="10" fill="#598e3f" stroke="none"/><path d="M51-83Q94-90 86-41" fill="none"/><path d="M86-52q-10 9 1 23q10-13-1-23" fill="#243d32"/>
+<path d="M-49-39V0H-33L-26-36M30-38L36 0H53V-50"/><ellipse cy="-60" rx="71" ry="42"/><path d="M-45-92Q-8-113 8-96Q-16-49-45-92M66-72Q24-69 35-31Q76-36 66-72" fill="#263b34"/>
+<path d="M-43-45V1H-25L-19-36M19-37L21 1H39L42-46"/><path d="M-43-6h18M21-6h18" stroke-width="10"/>
+<g id="head" transform="translate(-55 -83)"><path d="M-31-17Q-68-39-62-15Q-50 2-28-8M31-17Q68-39 62-15Q50 2 28-8" fill="#253b33"/><path d="M-17-31Q-38-32-35-53Q-26-40-12-41M17-31Q38-32 35-53Q26-40 12-41" fill="#ffe5a5"/><rect x="-38" y="-40" width="76" height="81" rx="32"/><path d="M-36-17Q-32-43-7-38Q3-1-36 4Z" fill="#223b32"/><circle cx="-19" cy="-11" r="5" stroke="white" fill="#152f28"/><circle cx="18" cy="-11" r="4" fill="#152f28"/><ellipse cy="22" rx="41" ry="24" fill="#ffa8a2"/><path d="M-17 17v4M17 17v4" stroke-width="7" stroke-linecap="round"/><path d="M-7 30Q0 36 7 30" fill="none"/></g></g>
+<g id="puff" visibility="hidden" pointer-events="none"><path d="M-35 22L-53 56L0 20" fill="white"/><rect x="-82" y="-41" width="164" height="76" rx="34" fill="white"/><text y="-9" font-size="23">BURP!</text><text y="17" font-size="20">Methane · CH₄</text></g>
+</svg>
+
+<p class="tip">Illustration · The colours show what a special camera sees, not room temperature.</p>
+<div class="actions"><button class="dark" onclick="swap()">Swap gases</button><button id="equal" onclick="equalise()">Match the air</button><button class="gold" onclick="burp()">Burp the cow</button></div>
+<article aria-live="polite"><h2 id="result"></h2><p id="explain"></p></article>
+<p><a href="https://www.youtube.com/watch?v=Ot5n9m4whaw" target="_blank" rel="noopener">See the real candle test with Iain Stewart</a></p>
+<div class="zoom"><h2>Where did the light go?</h2>
+<svg viewBox="0 0 460 114" role="img" aria-label="Infrared energy absorbed by a vibrating carbon dioxide molecule">
+<path class="packet" d="M60 51q10-34 20 0t20 0t20 0t20 0" stroke="#ffba51" stroke-width="6" fill="none"/>
+<path d="M240 51H370" stroke="#eee" stroke-width="13"/>
+<circle class="leftO" cx="236" cy="51" r="28" fill="#fa6553"/><circle cx="300" cy="51" r="33" stroke="#a1bace" stroke-width="2" fill="#1e2834"/><circle class="rightO" cx="366" cy="51" r="28" fill="#fa6553"/>
+<text x="93" y="108">Infrared</text><text x="300" y="108">One CO₂ molecule</text></svg>
+<p>CO₂ absorbs certain kinds of infrared light. The molecule vibrates. It can pass energy to nearby molecules when they collide. The gas also gives off infrared in all directions.</p></div>
+<details><summary>How do I know the candle is still burning?</summary>
+<p>Switch back to “Your eyes”. The flame sits outside the sealed space, so the extra CO₂ cannot reach it. Swap gases and the dim image follows the CO₂. Match the air and both images look alike.</p>
+<p>The cartoon shows the prediction. In the <a href="https://edu.rsc.org/feature/global-warming-can-you-demonstrate-the-greenhouse-effect/3007361.article">filmed experiment described by the Royal Society of Chemistry</a>, the sealed space is a tube. A camera sensitive to the right infrared wavelengths watches a candle through the gas.</p>
+<p>Imagine a clear path through each room with windows that pass the selected infrared light. Ordinary glass and most household thermal cameras won’t work for this. The illustration assumes enough CO₂ to strongly absorb light near 4.3 micrometres. It doesn’t predict how much a small change in room CO₂ would do.</p>
+<p><b>Never fill a room with CO₂.</b> High concentrations can cause unconsciousness or death. Keep this a virtual experiment.</p></details>
+<details id="earth"><summary>So how does CO₂ warm Earth?</summary><p>Plants use CO₂ to grow. CO₂ also absorbs invisible light called infrared. Both things happen at once.</p>
+<svg id="sky" viewBox="0 0 500 193" role="img" aria-label="Sunlight warms the ground. Some infrared escapes to space. Greenhouse gases absorb some and emit infrared in every direction."><rect width="500" height="193" rx="18" fill="#163950"/><circle cx="50" cy="37" r="22" fill="#ffda52"/><path d="M0 168Q250 130 500 168V193H0" fill="#7bb865"/><path d="M62 63L111 143l-17-9m17 9v-20" stroke="#ffda52" stroke-width="5" fill="none"/><path d="M218 141V20l-9 14m9-14l9 14M350 142V99l-8 12m8-12l8 12M373 62l31-41-14 4m14-4v16M380 93l46 46-16-4m16 4l-3-16" stroke="#ff9267" fill="none" stroke-width="4"/><rect x="302" y="62" width="121" height="31" rx="14" fill="#eeeaff"/><text x="362" y="84" font-size="18">CO₂ + CH₄</text><g style="font-size:16px"><text x="139" y="54" style="fill:white">Sunlight</text><text x="271" y="45" style="fill:white">Infrared</text><text x="250" y="178">Warm ground</text></g></svg>
+<p>Sunlight warms the ground. The warm ground gives off infrared. Some escapes to space. CO₂ and methane absorb some, and the air sends infrared out in all directions, including back down.</p><p>Add more greenhouse gas and at first less energy escapes to space. Earth warms until it gives off as much energy as it takes in again.</p><p>A glass roof mostly keeps warm air from blowing away. Earth has no glass roof. This test shows absorption, not how hot a room gets. For Earth’s cooling, another CO₂ band near 15 micrometres matters especially.</p>
+<a href="https://scied.ucar.edu/learning-zone/how-climate-works/greenhouse-effect">Explore Earth’s greenhouse effect</a></details>
+<details><summary>Can I check the CO₂ part without buying anything?</summary><p>Look at a <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&amp;Type=IR-SPEC">real infrared measurement of CO₂</a>. On the graph marked “Transmittance”, find the dip near 2,350 cm⁻¹. Less light gets through there than near 2,560 cm⁻¹. The missing light tells you what CO₂ absorbs.</p><p>These are lab data you can inspect. You haven’t measured the gas yourself. A blind walk between rooms can’t do that job.</p></details>
+<script>
+const $=id=>document.getElementById(id)
+$('trees').innerHTML=[15,78,480,625,1010,1104].map((x,i)=>'<use href="#tree" transform="translate('+x+' '+(284+i%3*10)+') scale('+(i%2?1.3:.94)+')"/>').join('')
+$('meadow').innerHTML=Array.from({length:56},(_,i)=>'<g transform="translate('+((i*173)%1110+8)+' '+(360+i*47%120)+')">'+(i%3?'<path d="M-6-5L0 1L5-8" stroke="#6aaf43" stroke-width="3" fill="none"/>':'<use href="#flower"/>')+'</g>').join('')
+
+let rich=1,ir=false,same=false
+function mode(on){ir=on;draw()}
+function swap(){rich=1-rich;same=false;draw()}
+function equalise(){same=!same;draw()}
+function say(title,msg){$('result').textContent=title;$('explain').textContent=msg}
+function draw(){
+$('puff').setAttribute('visibility','hidden')
+$('eyes').setAttribute('aria-pressed',!ir);$('ir').setAttribute('aria-pressed',ir)
+$('equal').textContent=same?'Add CO₂ again':'Match the air'
+$('houses').innerHTML=[0,1].map(i=>{
+let extra=!same&&rich===i,dim=extra&&ir
+return `<g transform="translate(${i?855:265} 0)">
+<ellipse cy="358" rx="217" ry="17" fill="#558a40"/>
+<g stroke="#214e40" stroke-width="7" stroke-linejoin="round">
+<path d="M-201 352V174L0 76L201 174V352Z" fill="${ir?'#233157':'#c7eff2'}"/>
+<path d="M-210 177L0 70L210 177V190H-210Z" fill="#87cdc5"/>
+<path d="M-104 183L0 72L104 183M0 74V190M-117 190V352M117 190V352" fill="none" stroke-width="5"/>
+<path d="M-204 352H204" stroke-width="13"/>
+</g>
+<path d="M-180 275l46-62m-24 65l21-29M138 281l45-60m-24 69l25-33" stroke="white" stroke-width="9" opacity=".36"/>
+<rect x="-142" y="119" width="284" height="61" rx="15" fill="#fffdf4" stroke="#214e40" stroke-width="5"/>
+<text y="160" font-size="34">${i?'B':'A'} · ${extra?'Extra CO₂':'Room air'}</text>
+<g opacity="${dim?.08:1}">
+<rect x="-24" y="297" width="48" height="48" rx="6" fill="${ir?'#52468b':'#fffaf0'}" stroke="${ir?'#634b98':'#766253'}" stroke-width="3"/>
+<circle cy="252" r="78" fill="url(#light)"/>
+<path d="M0 297C-50 288-26 252-11 236Q2 222-1 201C26 220 48 288 0 297" fill="${ir?'#ffdc38':'#ff772b'}"/>
+<path d="M0 294Q-24 284 1 245Q26 284 0 294" fill="#fffed1"/>
+<path d="M0 303L-3 283" stroke="#50362f" stroke-width="4"/></g>
+</g>`}).join('')
+if(same)say('Same air. Same view.','Both rooms contain ordinary air. Add extra CO₂ again and compare the flames in infrared.')
+else if(ir)say('Flame '+(rich?'B':'A')+' is still burning.','Extra CO₂ absorbs much of the infrared light on its way to the camera. Swap gases and watch the dim image switch sides.')
+else say('You can see both flames.','CO₂ lets visible light through. Switch to the infrared camera. Can you still see both?')
+}
+function burp(){let p=$('puff');p.classList.remove('bubble');p.getBoundingClientRect();p.setAttribute('visibility','visible');p.classList.add('bubble');say('Most cow methane comes out in burps.','Methane absorbs infrared too, at different wavelengths. This cow is outside. Nothing changed in either room.')}
+$('cow').onclick=burp;$('cow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burp()}}
+draw()
+</script></html>
