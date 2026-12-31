@@ -51,29 +51,14 @@ section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bol
 </g></svg>
 
 <div class="speech">“To avoid allegations of foreign influence,<br class="wide"> <strong>we use thermometers from multiple countries.</strong>”</div></div>
-<p class="comparison" aria-live="polite">Same sun.<br>Same greenhouses.<br><strong id="difference">The only difference is CO₂.</strong></p>
-<div class="pair" id="pair" aria-live="polite"></div>
-<div class="key9"><span><i style="background:#ffda30"></i>Visible sunlight</span><span><i style="background:#ec392a"></i>Infrared light</span><span><svg width="36" height="18" viewBox="-18 -9 36 18"><circle cx="-11" r="6" fill="#d94735"/><circle cx="11" r="6" fill="#d94735"/><circle r="7" fill="#203748"/></svg>CO₂</span></div>
-<p class="caption9"><b>Same sunlight in.</b> The yellow rays warm the ground. With extra CO₂, the air absorbs a little more of the Sun’s infrared light on the way down.</p>
-<p class="caption9"><b>Less heat out.</b> The warm ground gives off infrared light. With more CO₂, less heat escapes at first. That’s what warms Earth.</p>
-<p id="note">A flash shows where energy is absorbed. The arrows and thermometer levels are illustrations, not measurements.</p>
-<button id="swap">Swap sides</button><button id="match">Match the air</button>
-
-<section style="background:#e5f3e8;margin:28px auto 10px;padding:20px;max-width:760px;border-radius:18px"><h2 style="padding:0">See it for yourself</h2><p style="margin:10px auto 14px">Watch a candle through a tube. As CO₂ fills the tube, the flame fades from a special camera’s view. The candle is still burning outside the tube. Less infrared light reaches the camera.</p>
-<a href="https://www.youtube.com/watch?v=Ot5n9m4whaw"><b>Watch the real experiment</b></a> &nbsp; · &nbsp; <a href="planet.html">Compare two Earths</a></section>
-<details><summary>What would the thermometers tell us?</summary>
-<p>Start with ordinary air in both greenhouses. Check all eight thermometers together first. Compare each pair in matching spots out of direct sunlight.</p>
-<p>The drawing exaggerates the molecules and shows one possible outcome. Both greenhouses receive the same sunlight. A real test may show no detectable temperature difference. Swap sides and ask whether any temperature difference follows the gas. Even if all four pairs agree, the readings alone can’t tell you why the temperature changed.</p>
-<p>The Sun gives off visible light and infrared light. The much cooler ground gives off almost all its energy as infrared light. More of that light falls in the range that CO₂ absorbs. That’s why extra CO₂ changes how heat escapes more than it changes how sunlight gets in. CO₂ does not act like a mirror. It absorbs infrared light. Energy can pass between molecules, and the air emits infrared light in all directions. The animation shows these steps in slow motion. The greenhouse outlines frame the comparison. The arrows show what happens in the air. They do not show heat passing through real glass. A closed greenhouse also stays warm because the glass keeps warm air from blowing away.</p>
-<p>Keep this a virtual comparison. Never release CO₂ into a greenhouse people enter.</p></details>
-<footer><a href="/#publications">Planetary Council publications</a><a href="scales.html">Greenhouse &amp; planetary scales</a><a href="experiment.html">See infrared absorption</a></footer>
-<script>
-const labels=['US','EU','China','Russia']
-function house(i){return `<g class="world" id="panel${i}" role="img" transform="translate(530 0) scale(${i?1:-1} 1)">
+<p class="comparison">Same sun.<br>Same greenhouses.<br><strong>The only difference is CO₂.</strong></p>
+<div class="pair" id="pair"><svg class="scene" viewBox="0 -258 1060 578" role="group" aria-label="One Sun sends equal sunlight to both greenhouses">
+<rect y="-258" width="1060" height="578" fill="#a3deef"/>
+<g class="world" id="panel0" aria-label="Normal air with four thermometers." role="img" transform="translate(530 0) scale(-1 1)">
 <path d="M0 221Q129 119 227 221T530 189V320H0" fill="#77b985"/><path d="M0 270Q250 243 530 264V320H0" fill="#b2dc78"/>
 <g stroke="#245b4b" stroke-width="6" stroke-linejoin="round"><path d="M9 289V113L230 20L431 113V289Z" class="glass" fill="#ebfcf4" fill-opacity=".66"/><path fill="none" d="M9 113H431M129 289V113L230 20L331 113V289M230 20V289"/><path d="M4 116L230 16L444 118" fill="none" stroke-width="10"/></g>
 
-<defs><g id="mol${i}" stroke="#fff" stroke-width="1.2"><circle cx="-11" r="6.6" fill="#d94735"/><circle cx="11" r="6.6" fill="#d94735"/><circle r="7.5" fill="#203748"/></g></defs>
+<defs><g id="mol0" stroke="#fff" stroke-width="1.2"><circle cx="-11" r="6.6" fill="#d94735"/><circle cx="11" r="6.6" fill="#d94735"/><circle r="7.5" fill="#203748"/></g></defs>
 <g fill="none" stroke-linecap="round">
 <path d="M7-127L36 262" stroke="#a16b00" stroke-width="13"/>
 <path d="M7-127L36 262" stroke="#ffda30" stroke-width="10"/>
@@ -90,31 +75,86 @@ function house(i){return `<g class="world" id="panel${i}" role="img" transform="
 <path d="M0 321V381" class="beam" stroke="#ffad93" stroke-width="3"/>
 <path d="M0 394L-7 379H7Z" fill="#e13c33"/>
 <g class="through"><path d="M0 402V451" stroke="#ba3233" stroke-width="5"/><path d="M0 402V451" class="beam" stroke="#ffad93" stroke-width="3"/><path d="M0 466L-7 450H7Z" fill="#e13c33"/></g>
-<g transform="translate(0 310)"><circle class="halo" r="21" fill="#ffb293" stroke="#f44332" stroke-width="2"/><use href="#mol${i}"/></g>
-<g class="extraGas" transform="translate(0 402)"><circle class="halo" r="19" fill="#ffb293" stroke="#f44332" stroke-width="2"/><use href="#mol${i}" transform="scale(.9)"/></g>
+<g transform="translate(0 310)"><circle class="halo" r="21" fill="#ffb293" stroke="#f44332" stroke-width="2"/><use href="#mol0"/></g>
+<g class="extraGas" transform="translate(0 402)"><circle class="halo" r="19" fill="#ffb293" stroke="#f44332" stroke-width="2"/><use href="#mol0" transform="scale(.9)"/></g>
 </g>
 <g class="extraGas">
-${[[279,97,18],[338,93,16]].map(([x,y,a])=>`<use href="#mol${i}" transform="translate(${x} ${y}) rotate(${a}) scale(.86)"/>`).join('')}
+<use href="#mol0" transform="translate(279 97) rotate(18) scale(.86)"/><use href="#mol0" transform="translate(338 93) rotate(16) scale(.86)"/>
 </g>
-<use href="#mol${i}" transform="translate(276 66) rotate(-18)"/>
-${[157,211,310,410].map((x,j)=>{
-const draw=(d,tx,ty,angle,phase='')=>`<g class="${phase}"><path d="${d}" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f44332" stroke-width="7"/><path d="${d}" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="${phase==='hit'?'energy':phase==='emit'?'returning':'beam'}"/><path transform="translate(${tx} ${ty}) rotate(${angle})" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g>`
-const escape=()=>draw('M'+x+' 228V-55',x,-55,0)
-if(j===0||j===2)return escape()
-const y=j===1?59:128,down=j===1?247:x-63
-const node=`<g transform="translate(${x} ${y})"><circle class="halo" r="25" fill="#ffb293" stroke="#f44332" stroke-width="3"/><circle r="21" fill="#fff8dd" stroke="#b02925" stroke-width="2"/><use href="#mol${i}"/></g>`
-const rays=draw('M'+x+' 228V'+(y+40),x,y+40,0,'hit')+
-draw('M'+x+' '+y+' Q'+down+' '+y+' '+down+' '+(y+50)+'V214',down,214,180,'emit')+
-draw('M'+x+' '+y+'l-31 -41',x-31,y-41,-37,'emit')+node
-return j===1?`<g class="through">${escape()}</g><g class="extraGas">${rays}</g>`:rays
-}).join('')}
-${labels.map((l,j)=>`<g transform="translate(${79+j*100.5} 131) scale(${i?1:-1} 1)">
+<use href="#mol0" transform="translate(276 66) rotate(-18)"/>
+<g class=""><path d="M157 228V-55" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M157 228V-55" fill="none" stroke="#f44332" stroke-width="7"/><path d="M157 228V-55" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="beam"/><path transform="translate(157 -55) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="through"><g class=""><path d="M211 228V-55" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 228V-55" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 228V-55" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="beam"/><path transform="translate(211 -55) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g></g><g class="extraGas"><g class="hit"><path d="M211 228V99" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 228V99" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 228V99" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="energy"/><path transform="translate(211 99) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M211 59 Q247 59 247 109V214" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 59 Q247 59 247 109V214" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 59 Q247 59 247 109V214" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(247 214) rotate(180)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M211 59l-31 -41" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 59l-31 -41" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 59l-31 -41" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(180 18) rotate(-37)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g transform="translate(211 59)"><circle class="halo" r="25" fill="#ffb293" stroke="#f44332" stroke-width="3"/><circle r="21" fill="#fff8dd" stroke="#b02925" stroke-width="2"/><use href="#mol0"/></g></g><g class=""><path d="M310 228V-55" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M310 228V-55" fill="none" stroke="#f44332" stroke-width="7"/><path d="M310 228V-55" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="beam"/><path transform="translate(310 -55) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="hit"><path d="M410 228V168" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M410 228V168" fill="none" stroke="#f44332" stroke-width="7"/><path d="M410 228V168" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="energy"/><path transform="translate(410 168) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M410 128 Q347 128 347 178V214" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M410 128 Q347 128 347 178V214" fill="none" stroke="#f44332" stroke-width="7"/><path d="M410 128 Q347 128 347 178V214" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(347 214) rotate(180)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M410 128l-31 -41" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M410 128l-31 -41" fill="none" stroke="#f44332" stroke-width="7"/><path d="M410 128l-31 -41" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(379 87) rotate(-37)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g transform="translate(410 128)"><circle class="halo" r="25" fill="#ffb293" stroke="#f44332" stroke-width="3"/><circle r="21" fill="#fff8dd" stroke="#b02925" stroke-width="2"/><use href="#mol0"/></g>
+<g transform="translate(79 131) scale(-1 1)">
 
 <g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
 <path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
 <path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
-<text class="label" x="${!i&&j===0?-6:0}" y="127" style="font-size:22px;fill:#153d36">${labels[i?j:3-j]}</text></g>`).join('')}
-<g id="tank${i}" transform="translate(483 290)" style="display:none" stroke="#183e3a" stroke-width="3.5" stroke-linejoin="round">
+<text class="label" x="-6" y="127" style="font-size:22px;fill:#153d36">Russia</text></g><g transform="translate(179.5 131) scale(-1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">China</text></g><g transform="translate(280 131) scale(-1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">EU</text></g><g transform="translate(380.5 131) scale(-1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">US</text></g>
+</g><g class="world rich" id="panel1" aria-label="Extra CO₂, connected tank and higher illustrative thermometer readings." role="img" transform="translate(530 0) scale(1 1)">
+<path d="M0 221Q129 119 227 221T530 189V320H0" fill="#77b985"/><path d="M0 270Q250 243 530 264V320H0" fill="#b2dc78"/>
+<g stroke="#245b4b" stroke-width="6" stroke-linejoin="round"><path d="M9 289V113L230 20L431 113V289Z" class="glass" fill="#ebfcf4" fill-opacity=".66"/><path fill="none" d="M9 113H431M129 289V113L230 20L331 113V289M230 20V289"/><path d="M4 116L230 16L444 118" fill="none" stroke-width="10"/></g>
+
+<defs><g id="mol1" stroke="#fff" stroke-width="1.2"><circle cx="-11" r="6.6" fill="#d94735"/><circle cx="11" r="6.6" fill="#d94735"/><circle r="7.5" fill="#203748"/></g></defs>
+<g fill="none" stroke-linecap="round">
+<path d="M7-127L36 262" stroke="#a16b00" stroke-width="13"/>
+<path d="M7-127L36 262" stroke="#ffda30" stroke-width="10"/>
+<path d="M7-127L36 262" class="beam" stroke="#fff9bd" stroke-width="5"/>
+</g>
+<ellipse cx="38" cy="287" rx="28" ry="10" class="halo" fill="#fff39c" stroke="#f4a318" stroke-width="3"/>
+<path fill="#ffda30" d="M38 283L24 259L48 257Z" stroke="#a16b00" stroke-width="2.5" stroke-linejoin="round"/>
+<g transform="translate(0 -170) rotate(-18.6)">
+<path d="M0 48V287" stroke="#9c2731" stroke-width="8"/>
+<path d="M0 48V287" stroke="#ff5440" stroke-width="5"/>
+<path d="M0 48V287" pathLength="100" class="energy" stroke="#fff1cc" stroke-width="4"/>
+<path d="M0 293L-9 278H9Z" fill="#ff5540" stroke="#972331" stroke-width="2"/>
+<path d="M0 321V381" stroke="#ba3233" stroke-width="5"/>
+<path d="M0 321V381" class="beam" stroke="#ffad93" stroke-width="3"/>
+<path d="M0 394L-7 379H7Z" fill="#e13c33"/>
+<g class="through"><path d="M0 402V451" stroke="#ba3233" stroke-width="5"/><path d="M0 402V451" class="beam" stroke="#ffad93" stroke-width="3"/><path d="M0 466L-7 450H7Z" fill="#e13c33"/></g>
+<g transform="translate(0 310)"><circle class="halo" r="21" fill="#ffb293" stroke="#f44332" stroke-width="2"/><use href="#mol1"/></g>
+<g class="extraGas" transform="translate(0 402)"><circle class="halo" r="19" fill="#ffb293" stroke="#f44332" stroke-width="2"/><use href="#mol1" transform="scale(.9)"/></g>
+</g>
+<g class="extraGas">
+<use href="#mol1" transform="translate(279 97) rotate(18) scale(.86)"/><use href="#mol1" transform="translate(338 93) rotate(16) scale(.86)"/>
+</g>
+<use href="#mol1" transform="translate(276 66) rotate(-18)"/>
+<g class=""><path d="M157 228V-55" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M157 228V-55" fill="none" stroke="#f44332" stroke-width="7"/><path d="M157 228V-55" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="beam"/><path transform="translate(157 -55) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="through"><g class=""><path d="M211 228V-55" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 228V-55" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 228V-55" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="beam"/><path transform="translate(211 -55) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g></g><g class="extraGas"><g class="hit"><path d="M211 228V99" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 228V99" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 228V99" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="energy"/><path transform="translate(211 99) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M211 59 Q247 59 247 109V214" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 59 Q247 59 247 109V214" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 59 Q247 59 247 109V214" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(247 214) rotate(180)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M211 59l-31 -41" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M211 59l-31 -41" fill="none" stroke="#f44332" stroke-width="7"/><path d="M211 59l-31 -41" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(180 18) rotate(-37)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g transform="translate(211 59)"><circle class="halo" r="25" fill="#ffb293" stroke="#f44332" stroke-width="3"/><circle r="21" fill="#fff8dd" stroke="#b02925" stroke-width="2"/><use href="#mol1"/></g></g><g class=""><path d="M310 228V-55" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M310 228V-55" fill="none" stroke="#f44332" stroke-width="7"/><path d="M310 228V-55" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="beam"/><path transform="translate(310 -55) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="hit"><path d="M410 228V168" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M410 228V168" fill="none" stroke="#f44332" stroke-width="7"/><path d="M410 228V168" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="energy"/><path transform="translate(410 168) rotate(0)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M410 128 Q347 128 347 178V214" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M410 128 Q347 128 347 178V214" fill="none" stroke="#f44332" stroke-width="7"/><path d="M410 128 Q347 128 347 178V214" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(347 214) rotate(180)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g class="emit"><path d="M410 128l-31 -41" fill="none" stroke="#972331" stroke-width="10" stroke-linecap="round"/><path d="M410 128l-31 -41" fill="none" stroke="#f44332" stroke-width="7"/><path d="M410 128l-31 -41" pathLength="100" fill="none" stroke="#ffc2a5" stroke-width="5" class="returning"/><path transform="translate(379 87) rotate(-37)" d="M0-19L-11 3H11Z" fill="#fa4434" stroke="#972331" stroke-width="2.5" stroke-linejoin="round"/></g><g transform="translate(410 128)"><circle class="halo" r="25" fill="#ffb293" stroke="#f44332" stroke-width="3"/><circle r="21" fill="#fff8dd" stroke="#b02925" stroke-width="2"/><use href="#mol1"/></g>
+<g transform="translate(79 131) scale(1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">US</text></g><g transform="translate(179.5 131) scale(1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">EU</text></g><g transform="translate(280 131) scale(1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">China</text></g><g transform="translate(380.5 131) scale(1 1)">
+
+<g transform="translate(-3 11) scale(.74)" stroke="#163e3c" stroke-width="3.5"><rect x="-9" y="5" width="18" height="87" rx="9" fill="white"/><circle cy="91" r="16" fill="currentColor"/>
+<path class="rise" d="M0 91V44" stroke="currentColor" stroke-linecap="round" stroke-width="10"/>
+<path d="M14 12h7m-7 11h4m-4 11h7m-7 11h4m-4 11h7m-7 11h4" stroke-width="2.6"/></g>
+<text class="label" x="0" y="127" style="font-size:22px;fill:#153d36">Russia</text></g>
+<g id="tank1" transform="translate(483 290)" stroke="#183e3a" stroke-width="3.5" stroke-linejoin="round">
 <path d="M-6-132H-25Q-35-132-35-120V-98Q-35-88-52-88" stroke-width="9" fill="none"/>
 <path d="M-6-132H-25Q-35-132-35-120V-98Q-35-88-52-88" stroke="#88bbce" stroke-width="4" fill="none"/>
 <circle cx="-52" cy="-88" r="7" fill="#f5bb56"/>
@@ -125,31 +165,22 @@ ${labels.map((l,j)=>`<g transform="translate(${79+j*100.5} 131) scale(${i?1:-1} 
 <path d="M-18-13V-95Q-18-107-10-108" stroke="#b6ebf4" stroke-width="7" fill="none" stroke-linecap="round"/>
 <rect x="-31" y="-9" width="62" height="11" rx="3" fill="#376475"/>
 <rect x="-30" y="-86" width="60" height="43" rx="4" fill="#fffdf4"/>
-<text transform="scale(${i?1:-1} 1)" y="-56" stroke="none" style="font-size:24px;fill:#153d36">CO₂</text>
-</g></g>`}
-document.getElementById('pair').innerHTML=`<svg class="scene" viewBox="0 -258 1060 578" role="group" aria-label="One Sun sends equal sunlight to both greenhouses">
-<rect y="-258" width="1060" height="578" fill="#a3deef"/>
-${house(0)}${house(1)}
+<text transform="scale(1 1)" y="-56" stroke="none" style="font-size:24px;fill:#153d36">CO₂</text>
+</g></g>
 <g transform="translate(530 -170)"><circle r="48" fill="#ffcc32" stroke="#fff29f" stroke-width="7"/><circle r="66" fill="none" stroke="#ffe078" stroke-width="13" stroke-dasharray="5 29.56" stroke-linecap="round"/></g>
 <text class="name" x="223" y="-162">Greenhouse 1</text><text class="name" x="837" y="-162">Greenhouse 2</text>
-</svg><div class="readouts"><div class="gas" id="gas0"></div><div class="gas" id="gas1"></div></div>`
-const swap=document.getElementById('swap'),match=document.getElementById('match')
-let side=1,same=false
-function render(){
-for(let i=0;i<2;i++){
-let extra=!same&&side===i,gas=document.getElementById('gas'+i)
-gas.textContent=extra?'Air with extra CO₂':'Normal air'
-gas.classList.toggle('more',extra)
-const tank=document.getElementById('tank'+i)
-document.getElementById('panel'+i).classList.toggle('rich',extra)
-tank.style.display=extra?'inline':'none'
-document.getElementById('panel'+i).setAttribute('aria-label','Four thermometers labelled US, EU, China and Russia. '+(extra?'Extra CO₂, connected tank, warmer example readings. Fewer heat arrows reach the sky.':'Normal air. More heat arrows reach the sky.'))
-}
-document.getElementById('difference').textContent=same?'Same CO₂ level.':'The only difference is CO₂.'
-swap.disabled=same
-match.textContent=same?'Restore extra CO₂':'Match the air'
-}
-swap.onclick=()=>{side=1-side;render()}
-match.onclick=()=>{same=!same;render()}
-render()
-</script></main></html>
+</svg><div class="readouts"><div class="gas" id="gas0">Normal air</div><div class="gas" id="gas1">Air with extra CO₂</div></div></div>
+<div class="key9"><span><i style="background:#ffda30"></i>Visible sunlight</span><span><i style="background:#ec392a"></i>Infrared light</span><span><svg width="36" height="18" viewBox="-18 -9 36 18"><circle cx="-11" r="6" fill="#d94735"/><circle cx="11" r="6" fill="#d94735"/><circle r="7" fill="#203748"/></svg>CO₂</span></div>
+<p class="caption9"><b>Same sunlight in.</b> The yellow rays warm the ground. With extra CO₂, the air absorbs a little more of the Sun’s infrared light on the way down.</p>
+<p class="caption9"><b>Less heat out.</b> The warm ground gives off infrared light. With more CO₂, less heat escapes at first. That’s what warms Earth.</p>
+<p id="note">A flash shows where energy is absorbed. The arrows and thermometer levels are illustrations, not measurements.</p>
+
+<section style="background:#e5f3e8;margin:28px auto 10px;padding:20px;max-width:760px;border-radius:18px"><h2 style="padding:0">See it for yourself</h2><p style="margin:10px auto 14px">Watch a candle through a tube. As CO₂ fills the tube, the flame fades from a special camera’s view. The candle is still burning outside the tube. Less infrared light reaches the camera.</p>
+<a href="https://www.youtube.com/watch?v=Ot5n9m4whaw"><b>Watch the real experiment</b></a> &nbsp; · &nbsp; <a href="planet.html">Compare two Earths</a></section>
+<details><summary>What would the thermometers tell us?</summary>
+<p>Start with ordinary air in both greenhouses. Check all eight thermometers together first. Compare each pair in matching spots out of direct sunlight.</p>
+<p>The drawing exaggerates the molecules and shows one possible outcome. Both greenhouses receive the same sunlight. A real test may show no detectable temperature difference. Even if all four pairs agree, the readings alone can’t tell you why the temperature changed.</p>
+<p>The Sun gives off visible light and infrared light. The much cooler ground gives off almost all its energy as infrared light. More of that light falls in the range that CO₂ absorbs. That’s why extra CO₂ changes how heat escapes more than it changes how sunlight gets in. CO₂ does not act like a mirror. It absorbs infrared light. Energy can pass between molecules, and the air emits infrared light in all directions. The animation shows these steps in slow motion. The greenhouse outlines frame the comparison. The arrows show what happens in the air. They do not show heat passing through real glass. A closed greenhouse also stays warm because the glass keeps warm air from blowing away.</p>
+<p>Keep this a virtual comparison. Never release CO₂ into a greenhouse people enter.</p></details>
+<footer><a href="/#publications">Planetary Council publications</a><a href="scales.html">Greenhouse &amp; planetary scales</a><a href="experiment.html">See infrared absorption</a></footer>
+</main></html>
