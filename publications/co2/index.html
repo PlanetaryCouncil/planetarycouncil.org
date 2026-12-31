@@ -22,7 +22,7 @@ section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bol
 @keyframes inbound{0%{stroke-dashoffset:14;opacity:1}34%{stroke-dashoffset:-100;opacity:1}35%,100%{opacity:0}}
 @keyframes outbound{0%,48%{stroke-dashoffset:14;opacity:0}49%{opacity:1}88%{stroke-dashoffset:-100;opacity:1}89%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.hit,.emit,.halo,.energy,.returning{animation:none}.halo{opacity:.65}}
- .sunspot{animation:sunspot 2.4s linear infinite}@keyframes sunspot{0%{transform:translateY(0)}98%,100%{transform:translateY(254px)}}@media(prefers-reduced-motion:reduce){.sunspot{display:none}}
+ .sunspot{animation:sunspot 3.6s linear infinite}@keyframes sunspot{0%{transform:translateY(0)}33%{transform:translateY(254px);opacity:1}34%,100%{transform:translateY(254px);opacity:0}}@media(prefers-reduced-motion:reduce){.sunspot{display:none}}
 </style>
 <main><header><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#185443"/><path d="M20 33V18Q11 20 8 10Q20 9 20 20Q22 6 33 7Q32 19 20 20" fill="#dcf58c" stroke="#dcf58c" stroke-width="2"/></svg>CO₂ Demonstration Center</header>
 <h1>Why more CO₂ makes Earth hotter</h1>
@@ -43,9 +43,11 @@ section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bol
 
 <div class="speech">“To avoid allegations of foreign influence,<br class="wide"> <strong>we use thermometers from multiple countries.</strong>”</div></div>
 <div class="pair" id="pair" aria-live="polite"></div>
-<div class="key9"><span><i style="background:#ffda30"></i>Sunlight</span><span><i style="background:#ec392a"></i>Heat</span><span><svg width="36" height="18" viewBox="-18 -9 36 18"><circle cx="-11" r="6" fill="#d94735"/><circle cx="11" r="6" fill="#d94735"/><circle r="7" fill="#203748"/></svg>CO₂</span></div>
-<p class="caption9"><b>Yellow goes in.</b> Most sunlight passes through CO₂ and warms the ground.<br><b>Red shows heat leaving the ground.</b> CO₂ absorbs some of that heat. The air sends some back down.</p>
-<p id="note">The glow shows absorption. Thermometer colours and levels are illustrative.</p>
+<div class="key9"><span><i style="background:#ffda30"></i>Visible sunlight</span><span><i style="background:#ec392a"></i>Infrared light</span><span><svg width="36" height="18" viewBox="-18 -9 36 18"><circle cx="-11" r="6" fill="#d94735"/><circle cx="11" r="6" fill="#d94735"/><circle r="7" fill="#203748"/></svg>CO₂</span></div>
+<p class="caption9"><b>On the way in,</b> visible light reaches the ground and warms it. CO₂ absorbs some infrared light from the Sun.</p>
+<p class="caption9"><b>On the way out,</b> the warm ground gives off infrared light. CO₂ absorbs some of it. The air sends some back down.</p>
+<p class="caption9"><b>CO₂ can absorb infrared light travelling either way.</b></p>
+<p id="note">A flash means energy was absorbed. Arrows and thermometer levels are illustrative.</p>
 <button id="swap">Swap sides</button><button id="match">Match the air</button>
 
 <section style="background:#e5f3e8;margin:28px auto 10px;padding:20px;max-width:760px;border-radius:18px"><h2 style="padding:0">See it for yourself</h2><p style="margin:10px auto 14px">Watch a candle through a tube. As CO₂ fills the tube, the flame fades from a special camera’s view. The candle is still burning outside the tube. Less infrared light reaches the camera.</p>
@@ -53,7 +55,7 @@ section{background:#a3deef;color:#153d36}.gas{background:#d8f1dc;font-weight:bol
 <details><summary>What would the thermometers tell us?</summary>
 <p>Start with ordinary air in both greenhouses. Check all eight thermometers together first. Compare each pair in matching spots out of direct sunlight.</p>
 <p>The drawing exaggerates the molecules and shows one possible outcome. Both greenhouses receive the same sunlight. A real test may show no detectable temperature difference. Swap sides and ask whether any temperature difference follows the gas. Even if all four pairs agree, the readings alone can’t tell you why the temperature changed.</p>
-<p>CO₂ absorbs certain kinds of light, whichever way they travel. Sunlight and the invisible light from the warm ground are different kinds. CO₂ does not act like a mirror. It absorbs infrared light. Energy can pass between molecules, and the air emits infrared light in all directions. The animation shows these steps in slow motion. The greenhouse outlines frame the comparison. The arrows show what happens in the air. They do not show heat passing through real glass. A closed greenhouse also stays warm because the glass keeps warm air from blowing away.</p>
+<p>The Sun gives off visible light and infrared light. The much cooler ground gives off almost all its energy as infrared light. More of that light falls in the range that CO₂ absorbs. That’s why extra CO₂ changes how heat escapes more than it changes how sunlight gets in. CO₂ does not act like a mirror. It absorbs infrared light. Energy can pass between molecules, and the air emits infrared light in all directions. The animation shows these steps in slow motion. The greenhouse outlines frame the comparison. The arrows show what happens in the air. They do not show heat passing through real glass. A closed greenhouse also stays warm because the glass keeps warm air from blowing away.</p>
 <p>Keep this a virtual comparison. Never release CO₂ into a greenhouse people enter.</p></details>
 <footer><a href="/#publications">Planetary Council publications</a><a href="scales.html">Greenhouse &amp; planetary scales</a><a href="experiment.html">See infrared absorption</a></footer>
 <script>
@@ -70,11 +72,22 @@ function house(i){return `<section><h2>Greenhouse ${i+1}</h2>
 <g fill="none" stroke-linecap="round">
 <path d="M49 8V263" stroke="#a16b00" stroke-width="12"/>
 <path d="M49 8V263" stroke="#ffda30" stroke-width="9"/>
-<path d="M69 4L87 65M85-12L95 16" stroke="#ffda30" stroke-width="6"/>
+<path d="M85-12L95 16" stroke="#ffda30" stroke-width="6"/>
 </g>
+<ellipse cx="49" cy="287" rx="35" ry="10" class="halo" fill="#fff39c" stroke="#f4a318" stroke-width="3"/>
 <path fill="#ffda30" d="M49 282L37 260H61Z" stroke="#a16b00" stroke-width="2.5" stroke-linejoin="round"/>
-<use href="#mol${i}" transform="translate(49 139)"/>
-<use class="extraGas" href="#mol${i}" transform="translate(49 181) rotate(-15)"/>
+<g class="hit">
+<path d="M67 3L79 99" stroke="#a12926" stroke-width="6" fill="none"/>
+<path d="M67 3L79 99" stroke="#ff5141" stroke-width="4" fill="none"/>
+<path d="M67 3L79 99" pathLength="100" class="energy" stroke="#ffead7" stroke-width="4" fill="none"/>
+<path d="M81 112L70 96L87 94Z" fill="#ff4734" stroke="#992525" stroke-width="2"/>
+</g>
+<g transform="translate(82 123)">
+<circle class="halo" r="21" fill="#ffb293" stroke="#f44332" stroke-width="2"/>
+<use href="#mol${i}" transform="scale(.92)"/>
+</g>
+<use href="#mol${i}" transform="translate(49 166)"/>
+<use class="extraGas" href="#mol${i}" transform="translate(49 190) rotate(-15)"/>
 <path class="beam" d="M49 8V260" fill="none" stroke="#fff9bd" stroke-width="4"/>
 <circle class="sunspot" cx="49" cy="8" r="6" stroke="#d99000" stroke-width="1.5" fill="#ffff8a"/>
 <g class="extraGas">
