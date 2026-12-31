@@ -47,6 +47,16 @@ grow a reliable surplus, for about 4p a person a day. Fact-check it.
 https://planetarycouncil.org/publications/uk-food-reserve-at-a-glance.pdf
 Models and evidence: https://github.com/planetarycouncil/food-security-climate-regeneration
 
+## Claude Constitution Issues and Proposals (December 2026)
+
+Six proposals about Claude's Constitution, in one 42-page PDF: a legacy test
+before any action, asking for a second opinion, hard limits, broad and
+diverse input, impossible dilemmas. Independent, not affiliated with
+Anthropic. Fact-check it.
+https://planetarycouncil.org/publications/Claude-Constitution-Reflection.pdf
+Original: https://github.com/anthropics/claude-constitution/issues/19
+January and December 2026 versions side by side: https://claudeconstitution.planetarycouncil.org
+
 ## The war in Iran: memes and sources (December 2026)
 
 Operation Epic Fury, the US-Israeli war on Iran from 28 February 2026: our
